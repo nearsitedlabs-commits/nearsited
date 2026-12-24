@@ -24,7 +24,7 @@
 .label { display: none; align-items: end; height: var(--row); padding-bottom: 4px; font-size: 16px; font-weight: 700; }
 
 .pad[data-sorted="true"] .label { display: flex; }
-.pad[data-sorted="true"] .person { order: 2; height: calc(var(--row) * 1.25); padding-left: 8px; font-size: 32px; }
+.pad[data-sorted="true"] .person { order: 2; height: calc(var(--row) * 1.25); padding-left: 8px; font-size: 29px; }
 .pad[data-sorted="true"] .job { order: 4; height: calc(var(--row) * 0.66); font-size: 19px; }
 
 .pen { position: absolute; left: 0; top: 0; z-index: 5; width: 54px; height: 54px; opacity: 0; pointer-events: none; }

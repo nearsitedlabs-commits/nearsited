@@ -34,9 +34,9 @@ function pace(night: NightMessage[], minutes: number) {
   return near ? 0.3 : 1.9;
 }
 
-type NightDeskProps = { children: React.ReactNode; messages: NightMessage[]; label: string; sample: string };
+type NightDeskProps = { title: string; messages: NightMessage[]; label: string; sample: string };
 
-export function NightDesk({ children, messages, label, sample }: NightDeskProps) {
+export function NightDesk({ title, messages, label, sample }: NightDeskProps) {
   const [minutes, setMinutes] = useState(0);
   const [helped, setHelped] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -101,8 +101,8 @@ export function NightDesk({ children, messages, label, sample }: NightDeskProps)
 
   return (
     <div className={s.night} data-dark={dark} data-helped={helped}>
-      {children}
-      <section className={s.desk} aria-label={label}>
+      <section className={s.desk} id="night" aria-label={label}>
+        <h2>{title}</h2>
         <div className={s.time}>
           <p className={s.clock} aria-hidden="true">{clock(Math.floor(minutes / 5) * 5)}</p>
           <div className={s.status}>

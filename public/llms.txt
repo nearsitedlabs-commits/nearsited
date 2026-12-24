@@ -1,19 +1,15 @@
 # NearSited Labs
 
-> Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.
+> WhatsApp and email follow-up for training institutes in Dubai. Fees, dates and reminders go out on time, and your counsellors talk to people who are ready.
 
 ## What it does
 
-- Answers repeated questions using the business's own prices and hours
-- Takes booking and course enquiries and passes the details to the team
-- Drafts quotes, matches supplier invoices to orders and sends fee reminders
-- Collects job application details and prepares daily reports
-- Hands complaints, urgent messages and decisions to a person
-
-## Pages
-
-- Clinics: https://nearsited.io/clinics
-- Training institutes: https://nearsited.io/training-institutes
+- Answers course questions using the institute's own fees and dates
+- Follows up students who go quiet, then stops
+- Collects enrolment details and passes them to a counsellor
+- Sends fee and class reminders
+- Prepares a weekly report of enquiries, trials and sign-ups
+- Hands complaints, refunds and course advice to a person
 
 ## Terms
 

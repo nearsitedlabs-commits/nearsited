@@ -27,8 +27,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "NearSited Labs: automation for small businesses in Dubai",
-  description: "Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.",
+  title: "NearSited Labs: enquiry follow-up for training institutes in Dubai",
+  description: "WhatsApp and email follow-up for training institutes in Dubai. Fees, dates and reminders go out on time, and your counsellors talk to people who are ready.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/logo-labs.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "NearSited Labs: automation for small businesses in Dubai",
-    description: "Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.",
+    title: "NearSited Labs: enquiry follow-up for training institutes in Dubai",
+    description: "WhatsApp and email follow-up for training institutes in Dubai. Fees, dates and reminders go out on time, and your counsellors talk to people who are ready.",
     url: "https://nearsited.io",
     siteName: "NearSited Labs",
     locale: "en_US",
@@ -55,8 +55,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NearSited Labs: automation for small businesses in Dubai",
-    description: "Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.",
+    title: "NearSited Labs: enquiry follow-up for training institutes in Dubai",
+    description: "WhatsApp and email follow-up for training institutes in Dubai. Fees, dates and reminders go out on time, and your counsellors talk to people who are ready.",
   },
   other: {
     "msvalidate.01": "2E11934A84FAB57D254458C58A88DA8D",
@@ -101,7 +101,7 @@ export default function RootLayout({
                 name: "NearSited Labs automation setup",
                 serviceType: "Business process automation",
                 areaServed: "Dubai",
-                description: "Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.",
+                description: "WhatsApp and email follow-up for training institutes in Dubai. Fees, dates and reminders go out on time, and your counsellors talk to people who are ready.",
                 provider: { "@id": "https://nearsited.io/#organization" },
               },
             ]),

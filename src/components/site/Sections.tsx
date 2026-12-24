@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BUILT, CLINICS, CONTACT, DUTIES, INSTITUTES, QUESTIONS, STEPS, TEAM, WHATSAPP_URL } from "./content";
+import { BUILT, CONTACT, DUTIES, QUESTIONS, STEPS, TEAM, WHATSAPP_URL } from "./content";
 import { DubaiTime } from "./DubaiTime";
 import s from "./site.module.css";
 
@@ -24,9 +24,9 @@ export function Header() {
       <Link href="/" className={s.brand}><Mark />NearSited Labs</Link>
       <nav aria-label="Main">
         <a href="#jobs">What we automate</a>
-        <Link href={`/${CLINICS.slug}`}>{CLINICS.name}</Link>
-        <Link href={`/${INSTITUTES.slug}`}>{INSTITUTES.name}</Link>
+        <a href="#night">After hours</a>
         <a href="#start">How we start</a>
+        <a href="#questions">Questions</a>
         <a className={s.navButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
       </nav>
     </header>
@@ -42,24 +42,6 @@ export function Intro({ title, text }: { title: string[]; text: string }) {
         <WhatsAppLink>Message us on WhatsApp</WhatsAppLink>
       </div>
     </div>
-  );
-}
-
-export function Doors() {
-  return (
-    <section className={s.doors} aria-labelledby="doors-title">
-      <h2 id="doors-title">See it in your business</h2>
-      <div className={s.doorRow}>
-        {[CLINICS, INSTITUTES].map((n) => (
-          <Link key={n.slug} href={`/${n.slug}`} className={s.door}>
-            <span className={s.doorSheet}><b>{n.name}</b><span>{n.door}</span><u>See a night at the desk</u></span>
-          </Link>
-        ))}
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={s.door}>
-          <span className={s.doorSheet}><b>Something else</b><span>Tell us the job that eats your week. We’ll say whether it can be automated.</span><u>Tell us on WhatsApp</u></span>
-        </a>
-      </div>
-    </section>
   );
 }
 
@@ -156,7 +138,7 @@ export function Footer() {
       <p className={s.footerLine}><DubaiTime /> <span>You can still message us.</span></p>
       <WhatsAppLink>Message us on WhatsApp</WhatsAppLink>
       <div className={s.footerEnd}>
-        <p>NearSited Labs, Dubai. Automation for small businesses.</p>
+        <p>NearSited Labs, Dubai. Automation for training institutes.</p>
         <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></p>
       </div>
     </footer>

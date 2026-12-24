@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/pricing", destination: "/", permanent: false },
       { source: "/signup", destination: "/", permanent: false },
+      { source: "/training-institutes", destination: "/", permanent: false },
+      { source: "/clinics", destination: "/", permanent: false },
     ];
   },
 
