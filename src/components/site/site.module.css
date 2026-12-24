@@ -134,6 +134,8 @@ body:has(.site) { background: #121a63; }
 .built > div > div { padding: 20px 0 22px; border-top: var(--rule) solid var(--ink); }
 .built h3 { font-family: var(--font-condensed), sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; }
 .built p { max-width: 40em; }
+.built > div > div:last-child { border-bottom: var(--rule) solid var(--ink); }
+.built .memberNote { width: fit-content; margin-top: 14px; padding: 12px 18px 14px; background: var(--yellow); border: var(--rule) solid var(--ink); font-family: var(--font-hand), cursive; font-size: 22px; line-height: 1.25; transform: rotate(-1deg); }
 .built .note { padding-top: 16px; border-top: var(--rule) solid var(--ink); max-width: none; }
 
 /* Who does what */

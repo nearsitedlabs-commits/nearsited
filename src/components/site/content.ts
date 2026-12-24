@@ -211,6 +211,16 @@ export const DUTIES: { moment: string; system: string; team: string }[] = [
   { moment: "A complaint, or “a person, please”", system: "Alerts you and steps back", team: "Takes over" },
 ];
 
+export const TEAM = [
+  {
+    name: "Maya",
+    role: "AI assistant",
+    text: "Writes our emails and follow-ups. She’s software, not a person, and she’s an example of what we build.",
+    note: "Got an email from us? I probably wrote it, and Adin checked it first.",
+  },
+  { name: "Adin", role: "Manager", text: "Takes the calls, visits your business and builds your system." },
+];
+
 export const BUILT = [
   { name: "Rental Desk", text: "Answers car rental enquiries on WhatsApp. It works out the price from the firm’s own rate card, then hands the booking to staff." },
   { name: "NearSited", text: "Finds local businesses, checks how well their websites work and drafts a pitch for each one." },

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BUILT, CLINICS, CONTACT, DUTIES, INSTITUTES, QUESTIONS, STEPS, WHATSAPP_URL } from "./content";
+import { BUILT, CLINICS, CONTACT, DUTIES, INSTITUTES, QUESTIONS, STEPS, TEAM, WHATSAPP_URL } from "./content";
 import { DubaiTime } from "./DubaiTime";
 import s from "./site.module.css";
 
@@ -58,6 +58,23 @@ export function Doors() {
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={s.door}>
           <span className={s.doorSheet}><b>Something else</b><span>Tell us the job that eats your week. We’ll say whether it can be automated.</span><u>Tell us on WhatsApp</u></span>
         </a>
+      </div>
+    </section>
+  );
+}
+
+export function Team() {
+  return (
+    <section className={s.built} aria-labelledby="team-title">
+      <h2 id="team-title">Who you’ll hear from</h2>
+      <div>
+        {TEAM.map((t) => (
+          <div key={t.name}>
+            <h3>{t.name}, {t.role}</h3>
+            <p>{t.text}</p>
+            {t.note && <p className={s.memberNote}>{t.note}</p>}
+          </div>
+        ))}
       </div>
     </section>
   );

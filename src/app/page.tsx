@@ -1,7 +1,7 @@
 import type { Viewport } from "next";
 import { HOME_TASKS } from "@/components/site/content";
 import { JobPicker } from "@/components/site/JobPicker";
-import { Built, Doors, Duties, Footer, Header, Intro, Questions, Start } from "@/components/site/Sections";
+import { Built, Doors, Duties, Footer, Header, Intro, Questions, Start, Team } from "@/components/site/Sections";
 import { SiteShell } from "@/components/site/SiteShell";
 import { StampDesk } from "@/components/site/StampDesk";
 
@@ -20,6 +20,7 @@ export default function Home() {
         <JobPicker tasks={HOME_TASKS} title="Which job eats the most time?" note="Sample names, prices and dates. Yours would use your own." />
         <Doors />
         <Duties />
+        <Team />
         <Built />
         <Start />
         <Questions />

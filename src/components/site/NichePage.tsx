@@ -1,7 +1,7 @@
 import type { Niche } from "./content";
 import { JobPicker } from "./JobPicker";
 import { NightDesk } from "./NightDesk";
-import { Duties, Footer, Header, Intro, Questions, Start } from "./Sections";
+import { Duties, Footer, Header, Intro, Questions, Start, Team } from "./Sections";
 import { SiteShell } from "./SiteShell";
 
 /** One business type: its own night, its own jobs, the same offer. */
@@ -15,6 +15,7 @@ export function NichePage({ niche }: { niche: Niche }) {
         </NightDesk>
         <JobPicker tasks={niche.tasks} title="Which job eats the most time?" note="Sample names, prices and dates. Yours would use your own." />
         <Duties />
+        <Team />
         <Start />
         <Questions />
       </main>
