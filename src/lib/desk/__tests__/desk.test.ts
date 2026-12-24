@@ -192,3 +192,20 @@ describe("your own details", () => {
   });
   it("works with any number of courses", () => { for (const n of [1, 2, 3]) expect(startDesk(NOW, withDetails("X", SAMPLE.courses.slice(0, n))).students.length).toBe(11); });
 });
+
+describe("names and reasons", () => {
+  it("doesn't mistake a feeling for a name", () => {
+    for (const t of ["I want a refund this is terrible", "i am sick", "this is urgent"]) expect(you(tell(fresh(), t)).name, t).toBeUndefined();
+    expect(you(tell(fresh(), "Hi, this is Sara")).name).toBe("Sara");
+  });
+  it("keeps the reason when it's given in one word", () => {
+    expect(you(tell(fresh(), "ielts", "no thanks", "the timing"))).toMatchObject({ stage: "no", reason: "timing" });
+  });
+});
+
+describe("waiting for a name", () => {
+  it("doesn't take 'cancel' or 'i will pay cash' as a name", () => {
+    for (const t of ["cancel", "i will pay cash"]) expect(you(tell(fresh(), "ielts", "saturday", "yes", t)).name, t).toBeUndefined();
+  });
+  it("answers 'what time'", () => expect(understand("what time", SAMPLE).intents).toContain("dates"));
+});

@@ -4,13 +4,15 @@ const has = (text: string, ...patterns: RegExp[]) => patterns.some((p) => p.test
 const word = (w: string) => new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu");
 
 export const EMAIL = /[^\s@<>,;:()]+@[^\s@<>,;:()]+\.[a-z]{2,}/i;
-const NOT_NAMES = /\b(yes|yeah|ok|okay|sure|no|not|thanks|thank|please|hello|hi|hey|here|done|interested|looking|asking|going|sorry|busy|late|sick|fine|good|ready|new|student|working|from|coming|trying|free|unable|sure|still|email|mail|name|join|course|class|wait|sec|minute|later|tomorrow|today|what|why|how|when|where|who|can|do|is|it|the|you|your)\b/i;
+const NOT_NAMES = /\b(i|pay|cash|card|bank|transfer|cancel|wrong|number|both|later|week|month|terrible|awful|bad|great|perfect|expensive|cheap|urgent|important|nice|happy|unhappy|angry|disappointed|confused|about|regarding|yes|yeah|ok|okay|sure|no|not|thanks|thank|please|hello|hi|hey|here|done|interested|looking|asking|going|sorry|busy|late|sick|fine|good|ready|new|student|working|from|coming|trying|free|unable|sure|still|email|mail|name|join|course|class|wait|sec|minute|later|tomorrow|today|what|why|how|when|where|who|can|do|is|it|the|you|your)\b/i;
 
 const title = (v: string) => v.trim().replace(/\s+/g, " ").replace(/(^|[\s'’-])(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
 function readName(text: string, waiting: boolean): string | undefined {
   const said = /(?:my name(?:'s|’s| is)|name\s*[:=-]|this is|i am|i['’]?m)\s+(\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,3})/iu.exec(text)?.[1];
   const tidy = (v: string) => v.replace(/\s+(and|my|email|mail|here|from|is|i)\b.*$/i, "").trim();
-  if (said && tidy(said) && !NOT_NAMES.test(tidy(said))) return title(tidy(said));
+  // "This is terrible" and "I am sick" aren't names. A name after those words has a capital letter.
+  const sure = /name(?:'s|’s| is|\s*[:=-])/i.test(text) || waiting || /^\p{Lu}/u.test(said ?? "");
+  if (said && sure && tidy(said) && !NOT_NAMES.test(tidy(said))) return title(tidy(said));
   if (!waiting) return;
   const rest = tidy(text.replace(EMAIL, " ").replace(/\b(my\s+)?(name|e-?mail)(\s+(is|address))?\b|\band\b|[,:;\n.!-]/gi, " ").replace(/\s+/g, " ").trim());
   return /^\p{L}[\p{L}\p{M}'’ ]{1,48}$/u.test(rest) && rest.split(" ").length <= 4 && !NOT_NAMES.test(rest) ? title(rest) : undefined;
@@ -37,7 +39,7 @@ export function understand(raw: string, institute: Institute, student?: Student)
   if (m.email || (asked === "details" && m.name)) found.add("details");
 
   // Always a person's decision. These win over everything else.
-  if (has(t, /\b(stop|unsubscribe|remove me)\b(?!.*\b(class|course)\b)/, /(don'?t|do not|no more) (message|text|contact|whatsapp)/, /leave me alone/)) return { ...m, intents: ["stop"] };
+  if (has(t, /\b(stop|unsubscribe|remove me)\b(?!.*\b(class|course)\b)/, /\bwrong number\b/, /(don'?t|do not|no more) (message|text|contact|whatsapp)/, /leave me alone/)) return { ...m, intents: ["stop"] };
   if (has(t, /\brefund/, /money back/)) found.add("refund");
   if (has(t, /\bcomplain/, /\b(terrible|awful|worst|horrible|disappointed|unacceptable|rude|useless|scam|cheated|angry|not happy|unhappy|could be better|too fast|didn'?t like)\b/)) found.add("complaint");
   if (has(t, /\b(speak|talk|chat) (to|with) (a |an |the |some)?(person|human|someone|somebody|manager|agent|real|staff|one|counsell?or|adviser|advisor)/, /\b(real person|human|call me|phone me|give me a call|ring me|can (someone|somebody|you) call)\b/, /\bmanager\b/)) found.add("person");
@@ -60,7 +62,7 @@ export function understand(raw: string, institute: Institute, student?: Student)
   if (has(t, /\b(instal?lments?|two parts|part payment|monthly|split|half now)\b/)) found.add("instalments");
   if (has(t, /\b(how long|duration|how many (weeks|months|hours|classes|days))\b/)) found.add("length");
   if (has(t, /\b(what|which|list|all|other|any other) (are the |are your |other )?(courses?|classes|programs?|programmes?)\b(?!.*\b(best|good|right|suit|should)\b)/, /courses? (do you|you) (have|offer|teach)/)) found.add("courses");
-  if (has(t, /\b(when|start|starts|starting|dates?|schedule|timings?|next batch|batch)\b/) && !found.has("delay") && !found.has("absent")) found.add("dates");
+  if (has(t, /\b(when|start|starts|starting|dates?|schedule|timings?|next batch|batch|(what|which) (time|times|days?))\b/) && !found.has("delay") && !found.has("absent")) found.add("dates");
   if (m.slot && has(t, /\b(is there|do (you|u) have|have you|any)\b/)) found.add("dates");
   if (has(t, /\b(details?|explain|more info(rmation)?|brochure)\b/) && (m.course || student?.course) && !found.size && !m.email) { found.add("fee"); found.add("dates"); }
   if (has(t, /\b(trial|demo class|try (a|one|it)|sit in|sample class)\b/)) found.add("trial");
@@ -90,6 +92,10 @@ export function understand(raw: string, institute: Institute, student?: Student)
     else if (/^(hi+|hello|hey|salam|assalam\w*|good (morning|evening|afternoon))\b/.test(t) || (asked === "slot" && m.slot && !t.includes("?")) || ((m.course || m.slot) && onlyNames(t, institute.courses.flatMap((c) => c.words)))) found.add("hello");
     else if (m.goal && asked === "goal") found.add("yes");
   }
+  // "The timing" after "Was it the fee, the timing or something else?" is an answer, not a question.
+  if (asked === "why-no" && m.reason && !text.includes("?") && ![...found].some((i) => ["join", "person", "complaint", "refund"].includes(i))) return { ...m, intents: ["no"] };
+  // "Cancel" or "I will pay cash" isn't a name, even when we've just asked for one.
+  if (m.name && !/name/i.test(text) && !/^\p{Lu}/u.test(m.email ? "" : text) && ["no", "think", "pay", "fee", "dates", "instalments", "fact", "person", "complaint", "refund", "discount", "change", "who"].some((i) => found.has(i as Intent)) && !/\b(i am|i'?m|this is)\b/i.test(text)) { m.name = undefined; if (!m.email) found.delete("details"); }
   m.intents = found.size ? [...found] : ["unknown"];
   return m;
 }
