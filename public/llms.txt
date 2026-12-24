@@ -1,14 +1,19 @@
 # NearSited Labs
 
-> WhatsApp replies, follow-ups and reminders set up for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.
+> Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.
 
 ## What it does
 
-- Replies to enquiries on the business's own WhatsApp number, including after hours
-- Collects booking requests and course enquiries for the team
-- Follows up people who asked but didn't book or enrol
-- Sends appointment, class and check-up reminders
-- Passes the conversation to a person when someone asks for one
+- Answers repeated questions using the business's own prices and hours
+- Takes booking and course enquiries and passes the details to the team
+- Drafts quotes, matches supplier invoices to orders and sends fee reminders
+- Collects job application details and prepares daily reports
+- Hands complaints, urgent messages and decisions to a person
+
+## Pages
+
+- Clinics: https://nearsited.io/clinics
+- Training institutes: https://nearsited.io/training-institutes
 
 ## Terms
 

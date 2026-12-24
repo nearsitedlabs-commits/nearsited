@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT, DUTIES, QUESTIONS, STEPS, WHATSAPP_URL } from "./content";
+import { BUILT, CLINICS, CONTACT, DUTIES, INSTITUTES, QUESTIONS, STEPS, WHATSAPP_URL } from "./content";
 import { DubaiTime } from "./DubaiTime";
 import s from "./site.module.css";
 
@@ -23,24 +23,55 @@ export function Header() {
     <header className={s.header}>
       <Link href="/" className={s.brand}><Mark />NearSited Labs</Link>
       <nav aria-label="Main">
-        <a href="#how-it-works">How it works</a>
+        <a href="#jobs">What we automate</a>
+        <Link href={`/${CLINICS.slug}`}>{CLINICS.name}</Link>
+        <Link href={`/${INSTITUTES.slug}`}>{INSTITUTES.name}</Link>
         <a href="#start">How we start</a>
-        <a href="#questions">Questions</a>
         <a className={s.navButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
       </nav>
     </header>
   );
 }
 
-export function Intro() {
+export function Intro({ title, text }: { title: string[]; text: string }) {
   return (
     <div className={s.intro}>
-      <h1><span>Your front desk goes home at six.</span> <span>Your customers keep messaging.</span></h1>
+      <h1>{title.map((line) => <span key={line}>{line} </span>)}</h1>
       <div>
-        <p>We set up WhatsApp replies, follow-ups and reminders for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.</p>
+        <p>{text}</p>
         <WhatsAppLink>Message us on WhatsApp</WhatsAppLink>
       </div>
     </div>
+  );
+}
+
+export function Doors() {
+  return (
+    <section className={s.doors} aria-labelledby="doors-title">
+      <h2 id="doors-title">See it in your business</h2>
+      <div className={s.doorRow}>
+        {[CLINICS, INSTITUTES].map((n) => (
+          <Link key={n.slug} href={`/${n.slug}`} className={s.door}>
+            <span className={s.doorSheet}><b>{n.name}</b><span>{n.door}</span><u>See a night at the desk</u></span>
+          </Link>
+        ))}
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={s.door}>
+          <span className={s.doorSheet}><b>Something else</b><span>Tell us the job that eats your week. We’ll say whether it can be automated.</span><u>Tell us on WhatsApp</u></span>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function Built() {
+  return (
+    <section className={s.built} aria-labelledby="built-title">
+      <h2 id="built-title">Already built</h2>
+      <div>
+        {BUILT.map((b) => <div key={b.name}><h3>{b.name}</h3><p>{b.text}</p></div>)}
+        <p className={s.note}>These are our own products, not client work.</p>
+      </div>
+    </section>
   );
 }
 
@@ -78,7 +109,7 @@ export function Start() {
         </div>
         <div className={s.receipt}>
           <div className={s.stub}><h3>Half to start</h3><p>You get a fixed price before you decide.</p></div>
-          <div className={s.stub}><h3>Half when it’s live</h3><p>You pay the rest once it’s answering your customers.</p></div>
+          <div className={s.stub}><h3>Half when it’s live</h3><p>You pay the rest once it’s doing the job.</p></div>
           <div className={s.stub}>
             <h3>Setup fee back if it isn’t working</h3>
             <p>We agree in writing what “working” means. If it isn’t doing that after the first month, we refund the setup fee.</p>

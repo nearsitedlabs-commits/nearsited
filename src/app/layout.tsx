@@ -27,8 +27,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "NearSited Labs: WhatsApp replies and follow-ups for Dubai clinics and institutes",
-  description: "WhatsApp replies, follow-ups and reminders set up for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.",
+  title: "NearSited Labs: automation for small businesses in Dubai",
+  description: "Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/logo-labs.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "NearSited Labs: WhatsApp replies and follow-ups for Dubai clinics and institutes",
-    description: "WhatsApp replies, follow-ups and reminders set up for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.",
+    title: "NearSited Labs: automation for small businesses in Dubai",
+    description: "Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.",
     url: "https://nearsited.io",
     siteName: "NearSited Labs",
     locale: "en_US",
@@ -55,8 +55,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NearSited Labs: WhatsApp replies and follow-ups for Dubai clinics and institutes",
-    description: "WhatsApp replies, follow-ups and reminders set up for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.",
+    title: "NearSited Labs: automation for small businesses in Dubai",
+    description: "Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.",
   },
   other: {
     "msvalidate.01": "2E11934A84FAB57D254458C58A88DA8D",
@@ -99,9 +99,9 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@type": "Service",
                 name: "NearSited Labs automation setup",
-                serviceType: "Business messaging automation",
+                serviceType: "Business process automation",
                 areaServed: "Dubai",
-                description: "WhatsApp replies, follow-ups and reminders set up for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.",
+                description: "Enquiries, bookings, quotes, invoices and reports, automated for small businesses in Dubai. Your people keep the parts that need a person.",
                 provider: { "@id": "https://nearsited.io/#organization" },
               },
             ]),

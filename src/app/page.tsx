@@ -1,30 +1,30 @@
 import type { Viewport } from "next";
-import localFont from "next/font/local";
-import { NightDesk } from "@/components/site/NightDesk";
-import { Duties, Footer, Header, Intro, Questions, Start } from "@/components/site/Sections";
-import { ThreeCopies } from "@/components/site/ThreeCopies";
-import s from "@/components/site/site.module.css";
-
-const gothic = localFont({ src: "../fonts/special-gothic.woff2", weight: "400 700", variable: "--font-gothic", display: "swap" });
-const condensed = localFont({ src: "../fonts/special-gothic-condensed.woff2", weight: "400", variable: "--font-condensed", display: "swap" });
-const hand = localFont({ src: "../fonts/gochi-hand.woff2", weight: "400", variable: "--font-hand", display: "swap" });
+import { HOME_TASKS } from "@/components/site/content";
+import { JobPicker } from "@/components/site/JobPicker";
+import { Built, Doors, Duties, Footer, Header, Intro, Questions, Start } from "@/components/site/Sections";
+import { SiteShell } from "@/components/site/SiteShell";
+import { StampDesk } from "@/components/site/StampDesk";
 
 export const viewport: Viewport = { themeColor: "#dfe5fb" };
 
 export default function Home() {
   return (
-    <div className={`${s.site} ${gothic.variable} ${condensed.variable} ${hand.variable}`}>
+    <SiteShell>
       <main>
-      <NightDesk>
         <Header />
-        <Intro />
-      </NightDesk>
-        <ThreeCopies />
+        <Intro
+          title={["Hand us the work", "your team keeps repeating."]}
+          text="We automate enquiries, bookings, quotes, invoices and reports for small businesses in Dubai. Your people keep the parts that need a person."
+        />
+        <StampDesk />
+        <JobPicker tasks={HOME_TASKS} title="Which job eats the most time?" note="Sample names, prices and dates. Yours would use your own." />
+        <Doors />
         <Duties />
+        <Built />
         <Start />
         <Questions />
       </main>
       <Footer />
-    </div>
+    </SiteShell>
   );
 }

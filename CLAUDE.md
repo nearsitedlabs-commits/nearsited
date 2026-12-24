@@ -22,12 +22,13 @@ Goal: walk an agency rep into a prospect meeting with real scores, ranked issues
 
 ## Home page: NearSited Labs (Dec 2026)
 nearsited.io is now the NearSited Labs automation site. The lead finder is paused and its old landing page is at `/lead-finder` (noindex).
-- Files: `src/app/page.tsx` and `src/components/site/`. All wording, sample data and contact details are in `content.ts`; all styling is in `site.module.css`.
+- Positioning: general automation studio on the home page, one page per business type for outreach (`/clinics`, `/training-institutes`). To add one: add a `Niche` in `content.ts`, a page file like `src/app/clinics/page.tsx`, the sitemap entry and the `NO_NOTICE` entry in `CookieConsent.tsx`.
+- Files: `src/components/site/`. All wording, sample data and contact details are in `content.ts`. `StampDesk` = home hero, `NightDesk` = business-page hero, `JobPicker` = the three copies, `Sections` = the rest.
 - **The design rules below do NOT apply to the home page.** They cover the lead-finder app only.
 - Look: a message pad with carbon copies. White = customer's copy, yellow = team's copy, pink = follow-up copy. Keep those meanings. Everything else is ink blue `#1b2a9b`. Square corners.
 - Type: Special Gothic, Special Gothic Condensed One for headlines, Gochi Hand only for things "written" on a slip. Self-hosted in `src/fonts/`.
-- Motion: the night plays once when seen; the copies tear apart when a message is picked. Don't add scroll fade-ins.
-- Copy: plain words, no prices for our service, no promised results, sample data labelled as made up.
+- Motion: GSAP. Each animation explains something: the stamp shows what gets done and what needs the owner, the copies show who gets what, the night shows waiting. Plays once, always has Pause, respects reduced motion. Don't add scroll fade-ins.
+- Copy: British spelling, plain words, no prices for our service, no promised results, sample data labelled as made up.
 
 ---
 

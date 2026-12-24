@@ -1,0 +1,39 @@
+/* The hero's stamping desk. Four places: came in, being handled, done, needs you.
+ * One row on wide screens, two by two on phones. StampDesk.tsx reads the cell positions. */
+.wrap { padding: 28px var(--gutter) 72px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; margin-bottom: 26px; }
+.caption { font-size: 21px; font-weight: 600; line-height: 1.3; }
+.bar button { flex: none; min-height: 48px; padding: 0 18px; border: 2px solid currentColor; font-size: 17px; font-weight: 600; cursor: pointer; }
+
+.stage { --slip-h: 146px; --slip-top: 70px; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cell { position: relative; height: 262px; padding: 10px 12px; background: #cbd5f8; }
+.cell[data-cell="done"], .cell[data-cell="you"] { height: 280px; }
+.cell p { position: absolute; left: 12px; right: 12px; bottom: 8px; display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; }
+.cell b { font-family: var(--font-condensed), sans-serif; font-weight: 400; font-size: 34px; line-height: 0.8; font-variant-numeric: tabular-nums; }
+
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.slip { position: absolute; left: 9px; top: var(--slip-top); width: calc((100% - 16px) / 2 - 18px); height: var(--slip-h); padding: 9px 12px; background: #fff; border: 2px solid var(--ink); will-change: transform; }
+.kind { padding-bottom: 5px; border-bottom: 2px solid var(--ink); font-size: 16px; font-weight: 700; white-space: nowrap; }
+.text { margin-top: 8px; font-family: var(--font-hand), cursive; font-size: 20px; line-height: 1.1; }
+.mark { position: absolute; right: 8px; bottom: 7px; padding: 3px 9px 4px; border: 3px solid var(--ink); font-family: var(--font-condensed), sans-serif; font-size: 25px; line-height: 1; background: #fff; transform: rotate(-6deg); opacity: 0; }
+.slip[data-you="true"][data-stamped="true"], .slip[data-you="true"][data-stamped="true"] .mark { background: var(--yellow); }
+
+.stampSlot { position: absolute; z-index: 50; left: calc(50% + 8px); top: calc(var(--slip-top) + var(--slip-h) - 78px); width: calc((100% - 16px) / 2); display: grid; justify-items: end; padding-right: 14px; pointer-events: none; }
+.stamp { width: 76px; height: 76px; overflow: visible; fill: var(--ink); }
+.pad { fill: var(--pink); }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (min-width: 900px) {
+  .wrap { padding-top: 24px; }
+  .bar { min-height: 52px; margin-bottom: 22px; }
+  .stage { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; --slip-h: 144px; --slip-top: 84px; }
+  .cell, .cell[data-cell="done"], .cell[data-cell="you"] { height: 322px; padding: 14px 18px; }
+  .cell p { left: 18px; right: 18px; bottom: 12px; font-size: 19px; }
+  .cell b { font-size: 44px; }
+  .slip { left: 18px; width: calc((100% - 60px) / 4 - 36px); padding: 12px 16px; }
+  .kind { font-size: 18px; }
+  .text { font-size: 25px; }
+  .mark { font-size: 32px; right: 12px; bottom: 11px; }
+  .stampSlot { left: calc((100% - 60px) / 4 + 20px); top: calc(var(--slip-top) + var(--slip-h) - 98px); width: calc((100% - 60px) / 4); padding-right: 26px; }
+  .stamp { width: 96px; height: 96px; }
+}

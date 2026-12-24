@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { NIGHT, NIGHT_LENGTH } from "./content";
+import { NIGHT_LENGTH, type NightMessage } from "./content";
 import s from "./site.module.css";
 
-const PLAY_MS = 11000;
+const PLAY_MS = 9000;
 const TICKS = ["6pm", "9pm", "12am", "3am", "6am", "9am"];
 /** Hand-placed so the slips look dropped on a desk, not dealt from a machine. */
 const TILT = [-3, 2, -1.5, 3.5, 2.5, -2.5, 1.5, -3.5];
@@ -15,20 +15,28 @@ function clock(minutes: number) {
   return `${hour % 12 || 12}:${String(total % 60).padStart(2, "0")} ${hour < 12 ? "am" : "pm"}`;
 }
 
-function summary(count: number, minutes: number, helped: boolean) {
+function summary(night: NightMessage[], count: number, minutes: number, helped: boolean) {
   if (count === 0) return "The front desk has just gone home.";
   if (helped) {
-    const urgent = NIGHT.slice(0, count).filter((m) => m.first).length;
+    const urgent = night.slice(0, count).filter((m) => m.first).length;
     const all = count === 1 ? "1 message, answered." : `${count} messages, all answered.`;
     if (!urgent) return `${all} Nothing urgent so far.`;
     return `${all} ${urgent === 1 ? "1 person needs" : `${urgent} people need`} your team first.`;
   }
-  const hours = Math.floor((minutes - NIGHT[0].at) / 60);
+  const hours = Math.floor((minutes - night[0].at) / 60);
   const wait = hours < 1 ? "less than an hour" : hours === 1 ? "an hour" : `${hours} hours`;
-  return `${count} ${count === 1 ? "person is" : "people are"} waiting. Omar has waited ${wait}.`;
+  return `${count} ${count === 1 ? "person is" : "people are"} waiting. ${night[0].name} has waited ${wait}.`;
 }
 
-export function NightDesk({ children }: { children: React.ReactNode }) {
+/** Time races through the quiet hours and slows down as each message lands. */
+function pace(night: NightMessage[], minutes: number) {
+  const near = night.some((m) => minutes >= m.at - 4 && minutes < m.at + 16);
+  return near ? 0.42 : 1.9;
+}
+
+type NightDeskProps = { children: React.ReactNode; messages: NightMessage[]; label: string; sample: string };
+
+export function NightDesk({ children, messages, label, sample }: NightDeskProps) {
   const [minutes, setMinutes] = useState(0);
   const [helped, setHelped] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -64,7 +72,7 @@ export function NightDesk({ children }: { children: React.ReactNode }) {
     let frame = 0;
     let last = performance.now();
     const tick = (now: number) => {
-      const next = Math.min(NIGHT_LENGTH, minutesRef.current + ((now - last) / PLAY_MS) * NIGHT_LENGTH);
+      const next = Math.min(NIGHT_LENGTH, minutesRef.current + ((now - last) / PLAY_MS) * NIGHT_LENGTH * pace(messages, minutesRef.current));
       last = now;
       move(next);
       if (next >= NIGHT_LENGTH) setPlaying(false);
@@ -72,7 +80,7 @@ export function NightDesk({ children }: { children: React.ReactNode }) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing]);
+  }, [playing, messages]);
 
   const toggle = () => {
     touched.current = true;
@@ -84,19 +92,19 @@ export function NightDesk({ children }: { children: React.ReactNode }) {
     touched.current = true;
     setHelped(value);
     // Asking for the difference before the night is over jumps to the morning.
-    if (minutesRef.current < NIGHT[0].at) move(NIGHT_LENGTH);
+    if (minutesRef.current < messages[0].at) move(NIGHT_LENGTH);
   };
 
-  const arrived = NIGHT.filter((m) => m.at <= minutes).length;
+  const arrived = messages.filter((m) => m.at <= minutes).length;
   const dark = minutes > 60 && minutes < 745;
-  const text = summary(arrived, minutes, helped);
+  const text = summary(messages, arrived, minutes, helped);
 
   return (
     <div className={s.night} data-dark={dark} data-helped={helped}>
       {children}
-      <section className={s.desk} aria-label="One night at a clinic’s front desk">
+      <section className={s.desk} aria-label={label}>
         <div className={s.time}>
-          <p className={s.clock} aria-hidden="true">{clock(minutes)}</p>
+          <p className={s.clock} aria-hidden="true">{clock(Math.floor(minutes / 5) * 5)}</p>
           <div className={s.status}>
             <p className={s.summary}>{text}</p>
             <div className={s.switch} role="group" aria-label="Compare the night">
@@ -130,7 +138,7 @@ export function NightDesk({ children }: { children: React.ReactNode }) {
         </div>
 
         <ul className={s.slips} ref={slipsRef}>
-          {NIGHT.map((m, i) => {
+          {messages.map((m, i) => {
             const here = m.at <= minutes;
             return (
               <li
@@ -150,7 +158,7 @@ export function NightDesk({ children }: { children: React.ReactNode }) {
             );
           })}
         </ul>
-        <p className={s.note}>A made-up night at a made-up clinic.</p>
+        <p className={s.note}>{sample}</p>
       </section>
     </div>
   );

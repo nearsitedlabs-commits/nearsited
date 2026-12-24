@@ -7,6 +7,8 @@ import { X } from "lucide-react";
 
 const COOKIE_CONSENT_KEY = "nearsited_cookie_consent";
 
+const NO_NOTICE = new Set(["/", "/clinics", "/training-institutes"]);
+
 type ConsentChoice = "accepted" | "declined" | "dismissed";
 
 export function CookieConsent() {
@@ -44,8 +46,8 @@ export function CookieConsent() {
 
   return (
     <AnimatePresence>
-      {/* The home page has no analytics, so it needs no cookie notice. */}
-      {visible && pathname !== "/" && (
+      {/* These public pages have no analytics, so they need no cookie notice. */}
+      {visible && !NO_NOTICE.has(pathname) && (
         <motion.div
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
