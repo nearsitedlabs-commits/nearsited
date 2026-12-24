@@ -6,7 +6,7 @@ export const CONTACT = {
 } as const;
 
 export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
-  "Hi Adin, I saw nearsited.io. There is a job my team keeps repeating. Can you take a look?",
+  "Hi, I saw nearsited.io. There is a job my team keeps repeating. Can you take a look?",
 )}`;
 
 /** The night runs from 6pm to 9am. Times are minutes after 6pm. */

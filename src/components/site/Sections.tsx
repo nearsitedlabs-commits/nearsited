@@ -139,7 +139,7 @@ export function Footer() {
       <p className={s.footerLine}><DubaiTime /> <span>You can still message us.</span></p>
       <WhatsAppLink>Message us on WhatsApp</WhatsAppLink>
       <div className={s.footerEnd}>
-        <p>NearSited Labs is run by Adin Sheik in Dubai. You deal with him directly.</p>
+        <p>NearSited Labs, Dubai. Automation for small businesses.</p>
         <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></p>
       </div>
     </footer>
