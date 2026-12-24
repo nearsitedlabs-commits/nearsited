@@ -1,0 +1,14 @@
+.main { min-height: 82vh; }
+.text { max-width: 42em; padding: 24px var(--gutter) 88px; box-sizing: content-box; }
+.text h1 { font-size: clamp(50px, 7vw, 92px); line-height: 0.96; }
+.text h2[class], .text h2 { margin-top: 44px; font-size: 34px !important; line-height: 1.05; }
+.text p { margin-top: 14px; font-size: 18px; }
+.text ul { margin-top: 14px; border-top: 2px solid var(--ink); list-style: none; }
+.text li { padding: 12px 0; border-bottom: 1px solid var(--ink); }
+.text li b { display: block; }
+.text a { text-decoration: underline; text-underline-offset: 4px; }
+.text a[data-button] { margin-top: 14px; text-decoration: none; }
+.updated { font-weight: 600; }
+.end { padding: 24px var(--gutter) 32px; background: var(--night); color: var(--white); font-size: 16px; }
+.end p { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.end a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }

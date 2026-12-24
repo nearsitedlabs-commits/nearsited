@@ -7,7 +7,8 @@ import { X } from "lucide-react";
 
 const COOKIE_CONSENT_KEY = "nearsited_cookie_consent";
 
-const NO_NOTICE = new Set(["/", "/example"]);
+/** Only the paused lead finder app has accounts, so only its pages show the notice. */
+const APP = /^\/(lead-finder|login|signup|dashboard|admin|share|reset-password)(\/|$)/;
 
 type ConsentChoice = "accepted" | "declined" | "dismissed";
 
@@ -46,8 +47,7 @@ export function CookieConsent() {
 
   return (
     <AnimatePresence>
-      {/* These public pages have no analytics, so they need no cookie notice. */}
-      {visible && !NO_NOTICE.has(pathname) && (
+            {visible && APP.test(pathname) && (
         <motion.div
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -64,7 +64,7 @@ export function CookieConsent() {
                 <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-tertiary)]">
                   Essential + analytics cookies.{" "}
                   <a
-                    href="/privacy"
+                    href="/lead-finder/privacy"
                     className="underline underline-offset-2 transition-colors hover:text-[var(--color-accent)]"
                   >
                     Privacy Policy

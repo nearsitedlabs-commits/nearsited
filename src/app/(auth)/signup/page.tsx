@@ -287,9 +287,9 @@ function SignupPageContent() {
         {/* Legal */}
         <p className="text-center text-[11px] leading-relaxed text-[var(--color-text-tertiary)]">
           By signing up you agree to the{" "}
-          <a href="/terms" className="hover:text-[var(--color-text-secondary)] underline underline-offset-2">Terms</a>
+          <a href="/lead-finder/terms" className="hover:text-[var(--color-text-secondary)] underline underline-offset-2">Terms</a>
           {" "}and{" "}
-          <a href="/privacy" className="hover:text-[var(--color-text-secondary)] underline underline-offset-2">Privacy policy</a>
+          <a href="/lead-finder/privacy" className="hover:text-[var(--color-text-secondary)] underline underline-offset-2">Privacy policy</a>
           .
         </p>
       </form>

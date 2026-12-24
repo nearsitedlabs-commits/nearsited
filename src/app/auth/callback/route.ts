@@ -16,6 +16,8 @@ const SAFE_REDIRECT_PREFIXES = [
   "/signup",
   "/pricing",
   "/privacy",
+  "/lead-finder/privacy",
+  "/lead-finder/terms",
   "/terms",
   "/share/",
   "/reset-password",

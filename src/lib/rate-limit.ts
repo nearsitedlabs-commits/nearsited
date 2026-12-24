@@ -49,6 +49,10 @@ export const shareTokenLimiter = createLimiter(60, "60 s", "@upstash/ratelimit/s
 // Anonymous Quick Audit: 3 requests per 7 days per IP
 export const anonymousAuditLimiter = createLimiter(3, "7 d", "@upstash/ratelimit/quick-audit");
 
+// Front desk demo: per visitor, and a daily ceiling for everyone together so the AI bill can't run away
+export const deskLimiter = createLimiter(20, "60 s", "@upstash/ratelimit/desk");
+export const deskDailyLimiter = createLimiter(400, "1 d", "@upstash/ratelimit/desk-day");
+
 // Helper to get identifier from request (prefers user ID, falls back to IP)
 export function getRateLimitIdentifier(request: NextRequest, userId?: string): string {
   if (userId) return userId;

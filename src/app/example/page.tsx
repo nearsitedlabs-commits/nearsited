@@ -23,6 +23,7 @@ export const metadata: Metadata = {
 export default async function ExamplePage({ searchParams }: Props) {
   const { name, course, named } = readLink(await searchParams);
   const message = named ? `Hi Adin, we tried the example for ${name}.` : "Hi Adin, we tried the example.";
+  const demo = named ? `/demo?${new URLSearchParams({ for: name, course })}` : "/demo";
   return (
     <SiteShell>
       <main>
@@ -32,6 +33,11 @@ export default async function ExamplePage({ searchParams }: Props) {
           <p>You play the student. Watch what your team gets, and what happens without them. The people, fees and dates are all made up.</p>
         </div>
         <Example name={name} course={course} />
+        <section className={s.tryit} aria-labelledby="try-title">
+          <h2 id="try-title">Now ask it your own questions</h2>
+          <p>This page follows a script. The working version answers whatever you type.</p>
+          <Link className={shared.button} href={demo}>Try the working version</Link>
+        </section>
         <Parts title={named ? `Which parts would help ${name}?` : "Which parts would help you?"} intro={message} />
         <section className={s.needs} aria-labelledby="needs-title">
           <h2 id="needs-title">What we’d need from you</h2>

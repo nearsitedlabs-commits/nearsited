@@ -9,7 +9,7 @@ Workflow: **discover** local businesses → **classify** web presence → **audi
 Goal: walk an agency rep into a prospect meeting with real scores, ranked issues, and a written pitch — in under 2 minutes.
 
 ## Environment
-- Stack: Next.js 16.2.6 (App Router, Turbopack) · TypeScript · Tailwind · Supabase (DB+Auth+Storage) · Gemini 2.5 Flash · ScreenshotCore · Google Places/PageSpeed · **jsPDF** · **lucide-react** · **Radix UI** · **recharts**. **[v2]** Playwright · job queue · worker server.
+- Stack: Next.js 16.5.3 (App Router, Turbopack) · TypeScript · Tailwind · Supabase (DB+Auth+Storage) · Gemini 3.5 Flash-Lite · ScreenshotCore · Google Places/PageSpeed · **jsPDF** · **lucide-react** · **Radix UI** · **recharts**. **[v2]** Playwright · job queue · worker server.
 - **Project root: `c:/Projects/nearsited`** — all npm commands run here.
 - Dev server: `npm run dev` → localhost:3000. Env changes need a restart.
 - Theme: **dark** (near-black navy `#0a0e12`, sage green accent `#8A9777`). CSS variables in [`src/app/globals.css`](src/app/globals.css).
@@ -26,7 +26,10 @@ nearsited.io is now the NearSited Labs automation site. The lead finder is pause
 - Story: one system for the admin around a student, from first message to next course. Seven parts (`PARTS` in `content.ts`): take all of them or only some. Never sell it as only a chatbot or only one job. Following up old enquiries is an optional extra, limited to about six months of WhatsApp chats.
 - Files: `src/components/site/`. All wording, sample data and contact details are in `content.ts`. `FrontDesk` = home hero, `TwoWays` = the timeline, `JobPicker` = the three copies, `Report` = the Monday page, `Worth` = the sum on the visitor's own numbers, `Parts` = tick the parts you need, `Sections` = the rest.
 - `/example?for=<name>&course=<course>` is the sample we send to someone who says yes (noindex): play one student through six stages, read the Monday page, tick the parts. Script: `example.ts`. It stays scripted, labelled as a sample, and never lists real leads: this repo is public.
-- **The design rules below do NOT apply to the home page or `/example`.** They cover the lead-finder app only.
+- `/demo?for=<name>&course=<course>&fee=<AED>` is the working system (noindex). Engine: `src/lib/desk/` (no screen, network or database code). `understand.ts` = word rules, `ai.ts` = Gemini sorts the message into fixed labels, `engine.ts` = every answer, fee and date, from `institute.ts`. **The AI never writes the answer**; keep it that way. Screens: `src/components/site/demo/`. Visitors get the AI only while the Upstash limits work; the owner's key link always does. Only the key's fingerprint is in `access.ts`.
+- `/api/webhooks/whatsapp` is the same engine on WhatsApp. It answers 404 until `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET` and `WHATSAPP_VERIFY_TOKEN` are set. Tested only against a stand-in, not yet with Meta.
+- Claims on the site must match what can be built: missed calls and Instagram depend on the institute's setup, recordings are for online classes only, attendance is ticked by the trainer.
+- **The design rules below do NOT apply to the home page, `/example` or `/demo`.** They cover the lead-finder app only.
 - Look: a message pad with carbon copies. White = customer's copy, yellow = team's copy, pink = follow-up copy. Keep those meanings. Everything else is ink blue `#1b2a9b`. Square corners.
 - Type: Special Gothic, Special Gothic Condensed One for headlines, Gochi Hand only for things "written" on a slip. Self-hosted in `src/fonts/`.
 - Motion: GSAP. Each animation explains something: a morning's messages are handled one by one until only the ones that need a person are left, the copies show who gets what, the timeline follows one student to the next course, by hand and with the system. Plays once, can be replayed or skipped, respects reduced motion. Don't add scroll fade-ins.
@@ -248,7 +251,7 @@ Settings      /dashboard/settings  ✅
 ## External APIs (verified July 2026)
 
 ### Gemini — `gemini-2.5-flash`
-- ⚠️ Model status: `gemini-1.5-flash` = dead; `gemini-2.0-flash` = deprecated June 2026; `gemini-2.5-flash` = **alive GA, recommended**. Define once: `const GEMINI_MODEL = "gemini-2.5-flash"` in [`src/lib/gemini.ts`](src/lib/gemini.ts).
+- ⚠️ Model status (Dec 2026): `gemini-2.5-flash` was retired on 1 December and Google reroutes it to `gemini-3.5-flash-lite`, which we now name directly. Older mentions below are history. Define once: `const GEMINI_MODEL = "gemini-3.5-flash-lite"` in [`src/lib/gemini.ts`](src/lib/gemini.ts).
 - Endpoint: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`
 - Auth: **header** `x-goog-api-key: process.env.GEMINI_API_KEY` (NOT query param).
 - Multimodal: `parts:[{ inline_data:{ mime_type:"image/png", data:<base64> } }, { text:<prompt> }]`. For UX, send multiple `inline_data` frame parts in one call.

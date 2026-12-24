@@ -68,7 +68,7 @@ export function LegalPage({ title, lastUpdated, dateModified = "2026-06-08", toc
       <div className="border-b border-[var(--color-border-subtle)]">
         <div className="mx-auto max-w-[1000px] flex items-center justify-between px-6 py-4">
           <Link
-            href="/"
+            href="/lead-finder"
             className="text-sm text-[var(--color-text-tertiary)] transition-colors hover:text-[var(--color-text-secondary)]"
           >
             ← Nearsited

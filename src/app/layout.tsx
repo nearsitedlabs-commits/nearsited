@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "NearSited",
+    title: "NearSited Labs",
   },
   robots: { index: true, follow: true },
   alternates: { canonical: "https://nearsited.io" },

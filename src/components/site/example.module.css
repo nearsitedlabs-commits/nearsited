@@ -48,6 +48,10 @@
 .ink { display: inline-block; animation: write 420ms ease-out both; }
 .empty { padding-top: 14px; font-size: 17px; }
 
+/* The way into /demo. */
+.tryit { padding: 72px var(--gutter); background: var(--yellow); }
+.tryit p { max-width: 36em; margin: 16px 0 24px; font-size: 19px; }
+
 .needs { padding: 72px var(--gutter); background: var(--white); }
 .needs ul { display: grid; gap: 0; margin: 28px 0; list-style: none; }
 .needs li { padding: 18px 0; border-top: 2px solid var(--ink); }

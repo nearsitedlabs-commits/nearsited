@@ -10,11 +10,13 @@ export const midnight = (at: number, days = 0) => Math.floor((at + DUBAI) / DAY)
 export const atTime = (at: number, days: number, hour: number, minute = 0) => midnight(at, days) + hour * HOUR + minute * 60_000;
 const weekday = (at: number) => new Date(at + DUBAI).getUTCDay();
 
-const show = (at: number, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", ...options }).format(at);
-export const dayName = (at: number) => show(at, { weekday: "long" });
-export const dateText = (at: number) => show(at, { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
-export const shortDate = (at: number) => show(at, { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
-export const clockText = (at: number) => show(at, { hour: "numeric", minute: "2-digit", hour12: true }).replace(":00", "").replace(/\s/g, "").toLowerCase();
+/** Made once each: building a date formatter is slow, and the demo writes hundreds of dates. */
+const format = (options: Intl.DateTimeFormatOptions) => { const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", ...options }); return (at: number) => f.format(at); };
+const weekdayOnly = format({ weekday: "long" }), long = format({ weekday: "long", day: "numeric", month: "long" }), short = format({ weekday: "short", day: "numeric", month: "short" }), clock = format({ hour: "numeric", minute: "2-digit", hour12: true });
+export const dayName = (at: number) => weekdayOnly(at);
+export const dateText = (at: number) => long(at).replace(",", "");
+export const shortDate = (at: number) => short(at).replace(",", "");
+export const clockText = (at: number) => clock(at).replace(":00", "").replace(/\s/g, "").toLowerCase();
 export const money = (amount: number) => `AED ${amount.toLocaleString("en-GB")}`;
 
 export const SLOTS: Record<Slot, { label: string; days: string; hour: number; minute: number; first: number }> = {

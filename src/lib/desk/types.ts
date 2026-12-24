@@ -28,7 +28,7 @@ export type Meaning = {
 
 export type Stage = "asking" | "joining" | "enrolled" | "finished" | "quiet" | "no" | "stopped";
 export type From = "student" | "system" | "team";
-export type Message = { at: number; from: From; text: string; /** Sent by the clock, not as an answer. */ auto?: boolean; pay?: number };
+export type Message = { at: number; from: From; text: string; /** Sent by the clock, not as an answer. */ auto?: boolean; pay?: number; /** The original, when the answer was translated. */ english?: string };
 export type JobKind = "ask-again" | "last-ask" | "form-left" | "class" | "fee-due" | "fee-late" | "fee-team" | "finish" | "next-course";
 export type Job = { at: number; kind: JobKind };
 export type Payment = { amount: number; due: number; paid?: number };

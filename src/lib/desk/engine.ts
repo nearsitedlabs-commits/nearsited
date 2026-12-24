@@ -58,6 +58,8 @@ function towardsSeat(desk: Desk, s: Student): { text: string; pay?: number } {
   return { text: `${thank(s)} I’m holding a seat for you in the ${c.name} class that starts on ${dateText(s.start)}. The first payment is ${money(now)}. Here’s the link.`, pay: now };
 }
 
+const askTeam = (text: string) => `Answer: “${text.length > 90 ? `${text.slice(0, 90).trimEnd()}…` : text}”`;
+
 /** What the system says back. Every fee, date and fact comes from the institute's own list. */
 function answer(desk: Desk, s: Student, m: Meaning, text: string): { text: string; pay?: number } | undefined {
   const is = (i: Meaning["intents"][number]) => m.intents.includes(i);
@@ -127,6 +129,7 @@ function answer(desk: Desk, s: Student, m: Meaning, text: string): { text: strin
   if (is("dates") && !(is("join") && c && s.slot)) { out.push(s.stage === "enrolled" && s.start ? `Your first class is on ${dateText(s.start)} at ${clockText(s.start)}.` : dateLine(desk, s)); info = true; }
   if (is("instalments") && !is("discount")) { out.push(c ? partsText(c) : HALVES); info = true; }
   if (is("fact")) for (const f of desk.institute.facts) if (m.facts?.includes(f.id)) { out.push(f.answer); info = true; }
+  if (info && is("unknown")) { need(desk, s, askTeam(text)); out.push("I’m not sure about the other part, so I’ve asked the team."); }
   if (is("trial") || (asked === "trial" && is("yes"))) {
     need(desk, s, "Pick a day for a free trial class");
     s.asked = undefined;
@@ -168,7 +171,7 @@ function answer(desk: Desk, s: Student, m: Meaning, text: string): { text: strin
     }
     if (out.length) return { text: out.join(" ") };
   }
-  need(desk, s, `Answer: “${text.length > 90 ? `${text.slice(0, 90).trimEnd()}…` : text}”`);
+  need(desk, s, askTeam(text));
   return { text: `I’m not sure about that one, so I’ve asked the team instead of guessing. Someone will reply here ${when}.` };
 }
 
@@ -282,9 +285,9 @@ function run(desk: Desk, s: Student, kind: JobKind) {
 }
 
 export const JOB_LABELS: Record<JobKind, string> = {
-  "ask-again": "Asked again, politely",
-  "last-ask": "Asked one last time",
-  "form-left": "Reminded about the first payment",
+  "ask-again": "A polite follow-up",
+  "last-ask": "One last follow-up",
+  "form-left": "First payment reminder",
   class: "Class reminder",
   "fee-due": "Payment reminder",
   "fee-late": "Second payment reminder",
@@ -309,6 +312,22 @@ export function moveTo(before: Desk, to: number): Desk {
 }
 
 export const nextFor = (desk: Desk, id: string) => desk.students.find((s) => s.id === id)?.jobs[0];
+
+/** For the demo: skips ahead, and the made-up students answer their reminders like real people mostly do. */
+export function skipTo(before: Desk, to: number, you: string): Desk {
+  let desk = before;
+  for (let guard = 0; guard < 500; guard++) {
+    const next = desk.students.flatMap((s) => (s.jobs[0] ? [{ id: s.id, ...s.jobs[0] }] : [])).sort((a, b) => a.at - b.at)[0];
+    if (!next || next.at > to) break;
+    desk = moveTo(desk, next.at);
+    if (next.id === you) continue;
+    const talk = (text: string) => { desk = receive(desk, next.id, text, understand(text, desk.institute, desk.students.find((s) => s.id === next.id))); };
+    if (next.kind === "fee-due") desk = pay(desk, next.id);
+    if (next.kind === "class") talk("Yes, see you there");
+    if (next.kind === "ask-again" && next.id === "yusuf") { talk("Yes, I’d like to join"); talk("yusuf@example.com"); desk = pay(desk, next.id); }
+  }
+  return moveTo(desk, to);
+}
 
 /** What a person on the team can do. */
 export function teamSay(before: Desk, id: string, text: string): Desk {

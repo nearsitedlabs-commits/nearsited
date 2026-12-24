@@ -12,6 +12,9 @@ import type { EnvValidationResult } from "../env";
 
 const ENV = process.env as Record<string, string | undefined>;
 
+/** Added to the required list after these tests were written. */
+const MORE = ["DODO_PRODUCT_SOLO_MONTHLY", "DODO_PRODUCT_SOLO_ANNUAL", "DODO_PRODUCT_AGENCY_MONTHLY", "DODO_PRODUCT_AGENCY_ANNUAL", "DODO_PRODUCT_SCALE_MONTHLY", "DODO_PRODUCT_SCALE_ANNUAL", "SCREENSHOT_API_KEY", "RESEND_API_KEY", "ADMIN_EMAIL"];
+
 /** Remove all env vars that validateEnv cares about — gives each test a clean slate. */
 function clearEnv(): void {
   delete ENV.NEXT_PUBLIC_SUPABASE_URL;
@@ -24,6 +27,7 @@ function clearEnv(): void {
   delete ENV.GOOGLE_PLACES_API_KEY;
   delete ENV.NEXT_PUBLIC_GOOGLE_PLACES_API_KEY;
   delete ENV.GEMINI_API_KEY;
+  for (const name of MORE) delete ENV[name];
   delete ENV.NODE_ENV;
 }
 
@@ -38,6 +42,7 @@ function setAll(): void {
   ENV.UPSTASH_REDIS_REST_TOKEN = "upstash-token";
   ENV.GOOGLE_PLACES_API_KEY = "google-key";
   ENV.GEMINI_API_KEY = "gemini-key";
+  for (const name of MORE) ENV[name] = "set";
 }
 
 /**

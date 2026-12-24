@@ -142,8 +142,8 @@ export function LandingFooter() {
           <div>
             <div className="mb-4 text-[0.7rem] uppercase tracking-[0.12em] text-[var(--color-text-tertiary)]">Legal</div>
             <ul className="space-y-3 text-sm text-[var(--color-text-tertiary)]">
-              <li><Link href="/terms" className="transition [@media(hover:hover)]:hover:text-[var(--color-text-primary)]">Terms</Link></li>
-              <li><Link href="/privacy" className="transition [@media(hover:hover)]:hover:text-[var(--color-text-primary)]">Privacy</Link></li>
+              <li><Link href="/lead-finder/terms" className="transition [@media(hover:hover)]:hover:text-[var(--color-text-primary)]">Terms</Link></li>
+              <li><Link href="/lead-finder/privacy" className="transition [@media(hover:hover)]:hover:text-[var(--color-text-primary)]">Privacy</Link></li>
             </ul>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moveTo, newStudent, nextFor, pay, receive, startDesk, week, handOver, teamSay, soon } from "../engine";
+import { moveTo, newStudent, nextFor, pay, receive, startDesk, week, handOver, skipTo, teamSay, soon } from "../engine";
 import { atTime, DAY, dayName, nextStart, SAMPLE, withDetails } from "../institute";
 import type { Desk, Intent } from "../types";
 import { understand } from "../understand";
@@ -151,6 +151,16 @@ describe("the numbers", () => {
   });
   it("next start is at least ten days away on the right day", () => {
     for (let i = 0; i < 7; i++) { const at = atTime(NOW, i, 12); expect(dayName(nextStart(at, "weekend"))).toBe("Saturday"); expect(nextStart(at, "evening") - at).toBeGreaterThan(9 * DAY); }
+  });
+});
+
+describe("skipping ahead", () => {
+  it("keeps the made-up students believable", () => {
+    const d = skipTo({ ...startDesk(NOW, SAMPLE) }, NOW + 45 * DAY, "you");
+    const w = week(d);
+    expect(w.late.map((x) => x.name)).toEqual(["Meera"]);
+    expect(w.joined).toBe(5);
+    expect(w.joined + w.deciding + w.gone + w.quiet).toBe(11);
   });
 });
 

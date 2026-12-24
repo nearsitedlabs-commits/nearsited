@@ -1,24 +1,16 @@
 {
-  "name": "NearSited",
-  "short_name": "NearSited",
-  "description": "Find local businesses that need websites. Discover opportunities, audit performance, generate pitches.",
-  "start_url": "/dashboard",
-  "display": "standalone",
-  "background_color": "#0a0e12",
-  "theme_color": "#8A9777",
-  "orientation": "portrait-primary",
+  "name": "NearSited Labs",
+  "short_name": "NearSited Labs",
+  "description": "Admin automation for training institutes in Dubai.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#dfe5fb",
+  "theme_color": "#dfe5fb",
   "icons": [
     {
-      "src": "/logo-icon.png",
+      "src": "/logo-labs.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/logo-icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }

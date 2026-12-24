@@ -25,7 +25,7 @@
 @media (min-width: 700px) {
   .page { padding: 28px 32px 26px; }
   .squares { grid-template-columns: repeat(23, 1fr); }
-  .groups > div { grid-template-columns: 13em 1fr; align-items: center; }
+  .groups > div { grid-template-columns: 16em 1fr; align-items: center; }
   .notes { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 1100px) { .section { grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; } }
