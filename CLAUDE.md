@@ -24,7 +24,8 @@ Goal: walk an agency rep into a prospect meeting with real scores, ranked issues
 nearsited.io is now the NearSited Labs automation site. The lead finder is paused and its old landing page is at `/lead-finder` (noindex).
 - Positioning (24 Dec 2026): training institutes in Dubai only. The general version, with its clinic and institute pages, is saved at commit `d4e3ef5`. `/clinics` and `/training-institutes` redirect to `/`. To switch niche: change `content.ts`, the headline in `src/app/page.tsx`, the metadata in `layout.tsx`, `public/llms.txt` and `public/og-image.png`.
 - Files: `src/components/site/`. All wording, sample data and contact details are in `content.ts`. `MondayList` = home hero, `NightDesk` = the after-hours section, `JobPicker` = the three copies, `Sections` = the rest.
-- **The design rules below do NOT apply to the home page.** They cover the lead-finder app only.
+- `/example?for=<name>&course=<course>` is the sample enquiry we send to someone who says yes (noindex). Script: `example.ts`. It stays scripted, labelled as a sample, and never lists real leads: this repo is public.
+- **The design rules below do NOT apply to the home page or `/example`.** They cover the lead-finder app only.
 - Look: a message pad with carbon copies. White = customer's copy, yellow = team's copy, pink = follow-up copy. Keep those meanings. Everything else is ink blue `#1b2a9b`. Square corners.
 - Type: Special Gothic, Special Gothic Condensed One for headlines, Gochi Hand only for things "written" on a slip. Self-hosted in `src/fonts/`.
 - Motion: GSAP. Each animation explains something: the Monday list shows repeated jobs being crossed off until only the ones that need a person are left, the copies show who gets what, the night shows waiting. Plays once, can be replayed or skipped, respects reduced motion. Don't add scroll fade-ins.

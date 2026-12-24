@@ -7,7 +7,7 @@ import { X } from "lucide-react";
 
 const COOKIE_CONSENT_KEY = "nearsited_cookie_consent";
 
-const NO_NOTICE = new Set(["/"]);
+const NO_NOTICE = new Set(["/", "/example"]);
 
 type ConsentChoice = "accepted" | "declined" | "dismissed";
 

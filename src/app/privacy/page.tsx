@@ -14,7 +14,15 @@ const TOC = [
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" lastUpdated="8 June 2026" toc={TOC}>
+    <LegalPage title="Privacy policy" lastUpdated="24 December 2026" toc={TOC}>
+
+      <div className="mb-10 space-y-3 text-base lg:text-body leading-[1.7] text-[var(--color-text-secondary)]">
+        <h2 className="text-lg font-medium text-[var(--color-text-primary)]">NearSited Labs: this website and our emails</h2>
+        <p>If you message us on WhatsApp or by email, we get your contact details and what you write. We use them to reply and to do the work you ask for. We don&rsquo;t sell them.</p>
+        <p>If we emailed or messaged you first, we took your business contact details from your website, your Google listing or a job ad. Reply &ldquo;no&rdquo; and we won&rsquo;t contact you again. Ask us to and we&rsquo;ll delete your details too.</p>
+        <p>The home page and the example page don&rsquo;t have forms, accounts or advertising cookies. What you tap in the example isn&rsquo;t sent to us.</p>
+        <p>The rest of this policy covers the NearSited lead finder app, which is paused. It still applies to anyone who has an account there.</p>
+      </div>
 
       <p className="text-base lg:text-body leading-[1.7] text-[var(--color-text-secondary)]">
         Nearsited is operated by Again Labs, a proprietorship registered in Kerala, India. This policy explains what data we collect, why we collect it, and how we handle it. We built Nearsited as a solo founder product — we have no data-brokering business, no ad network, and no incentive to sell your information.

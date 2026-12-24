@@ -16,7 +16,13 @@ const TOC = [
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of service" lastUpdated="8 June 2026" toc={TOC}>
+    <LegalPage title="Terms of service" lastUpdated="24 December 2026" toc={TOC}>
+
+      <div className="mb-10 space-y-3 text-base lg:text-body leading-[1.7] text-[var(--color-text-secondary)]">
+        <h2 className="text-lg font-medium text-[var(--color-text-primary)]">Working with NearSited Labs</h2>
+        <p>If you hire us to build an automation, the price, the refund and what &ldquo;working&rdquo; means are set out in the written agreement we send you first. That agreement applies, not the terms below.</p>
+        <p>The terms below cover the NearSited lead finder app, which is paused.</p>
+      </div>
 
       <LegalSection id="introduction" heading="1. Introduction">
         <p>

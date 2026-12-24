@@ -1,0 +1,49 @@
+/* /example: the visitor plays the student. White = the chat, yellow = the team's copy, pink = follow-up. */
+.intro { padding: 20px var(--gutter) 32px; }
+.site .intro h1, .intro h1 { font-size: clamp(44px, 6vw, 84px); line-height: 0.98; overflow-wrap: anywhere; }
+.intro p { max-width: 36em; margin-top: 16px; font-size: 19px; }
+
+.board { display: grid; gap: 20px; padding: 0 var(--gutter) 72px; }
+.chat { display: flex; flex-direction: column; padding: 20px; background: var(--white); border: 2px solid var(--ink); }
+.board .sheetTitle { padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-family: var(--font-gothic), Arial, sans-serif; font-size: 21px; font-weight: 700; line-height: 1.25; letter-spacing: 0; }
+
+.log { display: flex; flex-direction: column; gap: 12px; height: 380px; padding: 16px 4px 16px 0; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
+.log li { max-width: 86%; padding: 10px 14px; font-size: 17px; line-height: 1.4; animation: in 260ms ease-out; }
+.student { align-self: flex-end; border: 2px solid var(--ink); background: var(--day); }
+.assistant { align-self: flex-start; background: var(--ink); color: var(--white); }
+.who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.typing { align-self: flex-start; display: flex; gap: 6px; background: var(--ink); }
+.typing i { width: 8px; height: 8px; margin: 6px 0; background: var(--white); animation: blink 900ms infinite; }
+.typing i:nth-child(2) { animation-delay: 150ms; }
+.typing i:nth-child(3) { animation-delay: 300ms; }
+
+.taps { padding-top: 14px; border-top: 2px solid var(--ink); }
+.taps p { font-size: 16px; font-weight: 600; }
+.taps div { display: flex; flex-wrap: wrap; gap: 10px; min-height: 48px; margin-top: 10px; }
+.taps button { min-height: 48px; padding: 6px 16px; border: 2px solid var(--ink); background: var(--white); font-size: 17px; font-weight: 600; cursor: pointer; transition: background-color 150ms, color 150ms; }
+.taps button:active { background: var(--ink); color: var(--white); }
+.taps button[aria-disabled="true"] { cursor: default; color: #6f79bf; border-color: #6f79bf; }
+
+.copies { display: grid; gap: 20px; }
+.flat { min-height: 0; }
+.ink { display: inline-block; animation: write 420ms ease-out both; }
+.empty { padding-top: 14px; font-size: 17px; }
+
+.needs { padding: 72px var(--gutter); background: var(--white); }
+.needs ul { display: grid; gap: 0; margin: 28px 0; list-style: none; }
+.needs li { padding: 18px 0; border-top: 2px solid var(--ink); }
+.needs li b { display: block; }
+.end { padding: 24px var(--gutter) 32px; background: var(--night); color: var(--white); font-size: 16px; }
+.end a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+
+@keyframes in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes blink { 50% { opacity: 0.25; } }
+@keyframes write { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
+
+@media (hover: hover) { .taps button:not([aria-disabled="true"]):hover { background: var(--ink); color: var(--white); } }
+@media (prefers-reduced-motion: reduce) { .log li, .typing i, .ink { animation: none; } }
+@media (min-width: 900px) {
+  .board { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+  .chat { padding: 24px; }
+  .needs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+}
