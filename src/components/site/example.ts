@@ -48,8 +48,8 @@ export function stages(name: string, course: string): Stage[] {
       when: "The day before class",
       say: "Hi Priya, your class is tomorrow at 10am in Room 3. Can you make it?",
       replies: [
-        { tap: "Yes, see you there", say: "Great. Here’s the map, and parking is behind the building.", team: [["Tomorrow", "13 coming"], ["Not coming", "Lin"]], next: "Attendance is saved after class" },
-        { tap: "I can’t come", say: "Thanks for telling me. I’ll send you the recording after class.", team: [["Tomorrow", "12 coming"], ["Not coming", "Priya, Lin"]], next: "The recording goes to both of them" },
+        { tap: "Yes, see you there", say: "Great. Here’s the map, and parking is behind the building.", team: [["Tomorrow", "13 coming"], ["Not coming", "Lin"]], next: "The trainer ticks who came, and the list updates" },
+        { tap: "I can’t come", say: "Thanks for telling me. I’ve told your trainer, and I’ll send you the notes after class.", team: [["Tomorrow", "12 coming"], ["Not coming", "Priya, Lin"]], next: "The trainer’s notes go to both of them" },
       ],
     },
     {

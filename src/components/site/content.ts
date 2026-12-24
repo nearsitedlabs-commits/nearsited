@@ -11,12 +11,12 @@ export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIC
 
 /** The parts of the system. An institute can take all of them or only some. */
 export const PARTS = [
-  { name: "Enquiries", text: "WhatsApp, Instagram, email and missed calls in one list, all answered" },
+  { name: "Enquiries", text: "WhatsApp and email answered, all in one list. Instagram and missed calls too, if your setup allows it" },
   { name: "Follow-ups", text: "People who went quiet are asked again, politely, until they say yes or no" },
   { name: "Enrolment", text: "Forms, documents, seat booking and the payment link" },
   { name: "Fees", text: "Instalment reminders, receipts and a list of who owes what" },
-  { name: "Classes", text: "Reminders, timetable changes, attendance and recordings" },
-  { name: "After the course", text: "Certificates, reviews and the next course" },
+  { name: "Classes", text: "Reminders, timetable changes and an attendance list. Recordings too, for online classes" },
+  { name: "After the course", text: "Certificates ready to sign, review requests and the next course" },
   { name: "Monday page", text: "Enquiries, sign-ups, fees and attendance on one page" },
 ] as const;
 
@@ -30,7 +30,7 @@ export const DESK: DeskMessage[] = [
   { name: "Hassan", text: "I’ll think about it", part: "Follow-ups", result: "Asks again on day 3", later: true },
   { name: "Sara", text: "I’ve filled in the form", part: "Enrolment", result: "Seat held for her" },
   { name: "Nadia", text: "Please call me", result: "Wants a person" },
-  { name: "Lin", text: "I can’t come on Saturday", part: "Classes", result: "Recording sent after", later: true },
+  { name: "Lin", text: "I can’t come on Saturday", part: "Classes", result: "Trainer told, notes sent after", later: true },
   { name: "Omar", text: "Is my certificate ready?", part: "After the course", result: "Yes, ready to collect" },
 ];
 
@@ -110,9 +110,9 @@ export const TASKS: Task[] = [
     name: "Classes",
     ask: "Saturday class, 10am",
     whiteTitle: "The student turns up",
-    reply: "Reminder: your class is tomorrow at 10am in Room 3. Can’t make it? Reply here and we’ll send the recording.",
+    reply: "Reminder: your class is tomorrow at 10am in Room 3. Can’t make it? Reply here and we’ll tell your trainer.",
     team: [["Class", "Saturday"], ["Reminded", "14 students"], ["Can’t come", "Lin"], ["To do", "Nothing"]],
-    next: [["After class", "Recording for Lin"], ["If a class moves", "Everyone is told and asked"]],
+    next: [["After class", "The trainer’s notes, for Lin"], ["If a class moves", "Everyone is told and asked"]],
   },
   {
     name: "After the course",
@@ -149,5 +149,6 @@ export const QUESTIONS = [
   { q: "What if it gets something wrong?", a: "It doesn’t guess fees, offer discounts or promise exam results. When it isn’t sure, it stops and passes the student to your team with everything it knows." },
   { q: "Will students know it’s automated?", a: "Yes. It says so, and anyone can ask for a person at any time." },
   { q: "Do we need a new WhatsApp number?", a: "Usually not. We check your current WhatsApp setup first and tell you if anything has to change." },
+  { q: "Can it catch missed calls and Instagram messages?", a: "Often, but it depends on what you use. Missed calls need a phone system or business line that can share its call list. Instagram only allows automatic replies for a day after someone writes, so we ask for their WhatsApp number early. We check both before you pay anything." },
   { q: "Which languages can it use?", a: "English first, then the languages your students write in. A native speaker checks the messages before they go live." },
 ];

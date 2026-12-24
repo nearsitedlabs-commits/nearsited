@@ -4,12 +4,12 @@
 
 ## The parts
 
-- Enquiries: WhatsApp, Instagram, email and missed calls in one list, all answered with the institute's own fees and dates
+- Enquiries: WhatsApp and email answered with the institute's own fees and dates, all in one list. Instagram and missed calls too, if the institute's setup allows it
 - Follow-ups: people who went quiet are asked again, politely, until they say yes or no
 - Enrolment: forms, documents, seat booking and the payment link
 - Fees: instalment reminders, receipts and a list of who owes what
-- Classes: reminders, timetable changes, attendance and recordings
-- After the course: certificates, reviews and the next course
+- Classes: reminders, timetable changes and an attendance list. Recordings too, for online classes
+- After the course: certificates ready to sign, review requests and the next course
 - Monday page: enquiries, sign-ups, fees and attendance on one page
 
 Complaints, refunds, discounts and course advice always go to a person.
