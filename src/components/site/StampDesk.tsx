@@ -7,14 +7,17 @@ import s from "./stamp.module.css";
 
 /** Resting angles, so the piles look handled. */
 const LEAN = [-3, 2.5, -1.5, 4, 1.5, -4, 3, -2];
-const START = `${DESK_JOBS.length} jobs came in this morning.`;
-const END = "Six done. Two are waiting for a decision only you can make.";
+/** Seconds given to each job. Slow enough to read the slip and the result. */
+const BEAT = 5.1;
+const START = "Five jobs came in. See where they go.";
+const END = "Three are done. Two need you.";
 
 /** Hero: each job slides under the stamp, then lands in Done or Needs you. */
 export function StampDesk() {
   const stage = useRef<HTMLDivElement>(null);
   const timeline = useRef<gsap.core.Timeline | null>(null);
   const [caption, setCaption] = useState(START);
+  const [outcome, setOutcome] = useState("");
   const [landed, setLanded] = useState(0);
   const [status, setStatus] = useState<"playing" | "paused" | "ended">("paused");
 
@@ -38,7 +41,7 @@ export function StampDesk() {
       gsap.set(slips, { clearProps: "transform,zIndex" });
       gsap.set(stamp, { y: rest(), rotation: -5 });
       const tl = gsap.timeline({ paused: true, onComplete: () => { setCaption(END); setStatus("ended"); } });
-      tl.call(() => { setCaption(START); setLanded(0); }, undefined, 0);
+      tl.call(() => { setCaption(START); setOutcome(""); setLanded(0); }, undefined, 0);
 
       DESK_JOBS.forEach((job, i) => {
         const slip = slips[i];
@@ -46,23 +49,26 @@ export function StampDesk() {
         const pile = job.needsYou ? "you" : "done";
         const depth = piles[pile]++;
         const tray = to(pile);
-        const at = 0.5 + i * 1.75;
+        const at = 0.8 + i * BEAT;
         gsap.set(slip, { x: 0, y: -i * 3, rotation: LEAN[i], zIndex: DESK_JOBS.length - i });
         gsap.set(mark, { opacity: 0 });
         slip.dataset.stamped = "false";
+        // Slide over, leave time to read it, stamp, leave time to read the result, file it.
         tl.set(slip, { zIndex: 40 }, at)
-          .to(slip, { x: desk.x, duration: 0.5, ease: "power3.out" }, at)
-          .to(slip, { y: desk.y, rotation: 0, duration: 0.5, ease: "power2.inOut" }, at)
-          .to(stamp, { y: 0, rotation: 0, duration: 0.15, ease: "power4.in" }, at + 0.55)
-          .set(mark, { opacity: 1 }, at + 0.7)
-          .call(() => { slip.dataset.stamped = "true"; setCaption(`${job.kind}. ${job.outcome}`); }, undefined, at + 0.7)
-          .to(slip, { y: desk.y + 5, scale: 0.975, duration: 0.05 }, at + 0.7)
-          .to(slip, { y: desk.y, scale: 1, duration: 0.35, ease: "elastic.out(1, 0.45)" }, at + 0.76)
-          .to(stamp, { y: rest(), rotation: -5, duration: 0.42, ease: "back.out(1.5)" }, at + 0.82)
-          .to(slip, { x: tray.x, duration: 0.5, ease: "power2.inOut" }, at + 1.45)
-          .to(slip, { y: tray.y + depth * 9, rotation: LEAN[(i + 3) % 8], duration: 0.5, ease: "power1.in" }, at + 1.45)
-          .set(slip, { zIndex: 10 + i }, at + 1.95)
-          .call(() => setLanded(i + 1), undefined, at + 1.95);
+          .to(slip, { x: desk.x, duration: 0.8, ease: "power2.inOut" }, at)
+          .to(slip, { y: desk.y, rotation: 0, duration: 0.8, ease: "power2.inOut" }, at)
+          .to(stamp, { y: rest() - 14, duration: 0.3, ease: "power2.out" }, at + 1.65)
+          .to(stamp, { y: 0, rotation: 0, duration: 0.2, ease: "power3.in" }, at + 1.95)
+          .set(mark, { opacity: 1 }, at + 2.15)
+          .call(() => { slip.dataset.stamped = "true"; setOutcome(job.outcome); }, undefined, at + 2.15)
+          .to(slip, { y: desk.y + 5, scale: 0.975, duration: 0.06 }, at + 2.15)
+          .to(slip, { y: desk.y, scale: 1, duration: 0.4, ease: "elastic.out(1, 0.5)" }, at + 2.21)
+          .to(stamp, { y: rest(), rotation: -5, duration: 0.6, ease: "power2.out" }, at + 2.45)
+          .call(() => setOutcome(""), undefined, at + 4.35)
+          .to(slip, { x: tray.x, duration: 0.85, ease: "power2.inOut" }, at + 4.4)
+          .to(slip, { y: tray.y + depth * 9, rotation: LEAN[(i + 3) % 8], duration: 0.85, ease: "power2.inOut" }, at + 4.4)
+          .set(slip, { zIndex: 10 + i }, at + 5.25)
+          .call(() => setLanded(i + 1), undefined, at + 5.15);
       });
       tl.to({}, { duration: 0.6 });
       timeline.current = tl;
@@ -109,7 +115,7 @@ export function StampDesk() {
       </div>
       <div className={s.stage} ref={stage}>
         <div className={s.cell} data-cell="in"><p>Came in</p></div>
-        <div className={s.cell} data-cell="desk"><p>We handle it</p></div>
+        <div className={s.cell} data-cell="desk"><p>We handle it</p><span className={s.outcome}>{outcome}</span></div>
         <div className={s.cell} data-cell="done"><p>Done <b>{landed - waiting}</b></p></div>
         <div className={s.cell} data-cell="you"><p>Needs you <b>{waiting}</b></p></div>
         <div className={s.layer} aria-hidden="true">

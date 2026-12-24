@@ -50,12 +50,9 @@ export type DeskJob = { kind: string; text: string; outcome: string; needsYou?: 
 export const DESK_JOBS: DeskJob[] = [
   { kind: "WhatsApp", text: "How much is whitening?", outcome: "Price sent, Saturday slot offered." },
   { kind: "Supplier invoice", text: "No. 2291, AED 3,150", outcome: "Entered and matched to the order." },
-  { kind: "Booking", text: "Table for 6, Friday 8pm", outcome: "Confirmed, reminder set." },
-  { kind: "Complaint", text: "It arrived broken", outcome: "Photos collected. It’s with you now.", needsYou: true },
-  { kind: "Job application", text: "Receptionist, 4 years", outcome: "Details filled in and saved." },
+  { kind: "Complaint", text: "It arrived broken", outcome: "Photos collected. Your turn to reply.", needsYou: true },
   { kind: "Unpaid fee", text: "Due 1 January", outcome: "Polite reminder sent." },
   { kind: "Quote request", text: "40 staff uniforms", outcome: "Drafted. Waiting for your OK.", needsYou: true },
-  { kind: "Daily report", text: "Tuesday’s sales", outcome: "Added up and on your phone by 9am." },
 ];
 
 /** The job picker. White = what the other person gets, yellow = your team, pink = later. */

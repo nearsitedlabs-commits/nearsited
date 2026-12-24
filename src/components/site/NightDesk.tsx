@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { NIGHT_LENGTH, type NightMessage } from "./content";
 import s from "./site.module.css";
 
-const PLAY_MS = 9000;
+const PLAY_MS = 20000;
 const TICKS = ["6pm", "9pm", "12am", "3am", "6am", "9am"];
 /** Hand-placed so the slips look dropped on a desk, not dealt from a machine. */
 const TILT = [-3, 2, -1.5, 3.5, 2.5, -2.5, 1.5, -3.5];
@@ -31,7 +31,7 @@ function summary(night: NightMessage[], count: number, minutes: number, helped: 
 /** Time races through the quiet hours and slows down as each message lands. */
 function pace(night: NightMessage[], minutes: number) {
   const near = night.some((m) => minutes >= m.at - 4 && minutes < m.at + 16);
-  return near ? 0.42 : 1.9;
+  return near ? 0.3 : 1.9;
 }
 
 type NightDeskProps = { children: React.ReactNode; messages: NightMessage[]; label: string; sample: string };

@@ -49,7 +49,7 @@ export function JobPicker({ tasks, title, note }: { tasks: Task[]; title: string
     const hidden = { clipPath: "inset(-10% 100% -20% 0%)" };
     const written = { clipPath: "inset(-10% -5% -20% 0%)", ease: "none" };
     const tl = gsap.timeline();
-    tl.fromTo(ink(white), hidden, { ...written, duration: 0.09, stagger: 0.035 }, 0)
+    tl.fromTo(ink(white), hidden, { ...written, duration: 0.12, stagger: 0.055 }, 0)
       .fromTo(ink(yellow), hidden, { ...written, duration: 0.28, stagger: 0.09 }, 0.75)
       .fromTo(ink(pink), hidden, { ...written, duration: 0.3, stagger: 0.12 }, 0.95)
       .to(pink, { rotation: 5, duration: 0.16, ease: "power2.in" }, 0.32)
