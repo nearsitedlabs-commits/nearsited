@@ -18,7 +18,7 @@ export function Worth({ name }: { name?: string }) {
   return (
     <section className={s.worth} aria-labelledby="worth-title">
       <div>
-        <h2 id="worth-title">What could {name ? `${name}’s` : "your"} old enquiries be worth?</h2>
+        <h2 id="worth-title">{name ? `What could old enquiries be worth to ${name}?` : "What could your old enquiries be worth?"}</h2>
         <div className={s.fields}>
           {FIELDS.map((f) => (
             <label key={f.key}>
