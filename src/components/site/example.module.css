@@ -1,4 +1,4 @@
-/* /example: the visitor plays the student. White = the chat, yellow = the team's copy, pink = follow-up. */
+/* /example: the visitor plays one student through every stage. White = the chat, yellow = the team's copy, pink = follow-up. */
 .intro { padding: 20px var(--gutter) 32px; }
 .site .intro h1, .intro h1 { font-size: clamp(44px, 6vw, 84px); line-height: 0.98; overflow-wrap: anywhere; }
 .intro p { max-width: 36em; margin-top: 16px; font-size: 19px; }
@@ -10,33 +10,23 @@
 .part[data-tone="white"] { background: var(--white); }
 .part[data-tone="first"] { padding-top: 0; }
 
-/* The old list. A pink slip slides in under each name once that person has been asked again. */
-.old { background: var(--white); border: 2px solid var(--ink); list-style: none; }
-.old li { display: grid; padding: 12px 16px; }
-.old li + li { border-top: 2px solid var(--ink); }
-.old .who2 b { display: block; font-size: 19px; line-height: 1.3; }
-.old .who2 span { font-size: 16px; line-height: 1.35; }
-.back { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms ease-out; }
-.back > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 420ms; }
-.old li[data-on="true"] .back { grid-template-rows: 1fr; }
-.old li[data-on="true"] .back > div { visibility: visible; }
-.back p { margin-top: 10px; padding: 8px 12px 10px; background: var(--pink); font-size: 16px; line-height: 1.35; }
-.back p b { display: block; font-family: var(--font-hand), cursive; font-size: 22px; font-weight: 400; line-height: 1.2; }
-.old li[data-group="call"] .back p { background: var(--yellow); }
-.old li[data-group="no"] .back p { background: none; padding-left: 0; }
-.sent { margin: 0 0 20px; padding: 16px 18px 18px; background: var(--pink); border: 2px solid var(--ink); }
-.sent b { display: block; font-size: 16px; }
-.sent p { max-width: 38em; font-family: var(--font-hand), cursive; font-size: 23px; line-height: 1.25; }
-.act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-height: 56px; margin: 0 0 20px; font-size: 18px; font-weight: 600; }
-.old + .act { margin: 16px 0 0; }
-.act p { font-size: 18px; font-weight: 600; }
-.act a { text-decoration: underline; text-underline-offset: 4px; }
+/* The six stages. Done ones can be opened again. */
+.journey { padding: 0 var(--gutter) 72px; }
+.stages { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: 20px; list-style: none; }
+.stages button { position: relative; min-height: 48px; font-family: var(--font-condensed), sans-serif; font-size: 27px; line-height: 1; cursor: pointer; }
+.stages button:disabled { color: #5d68b8; cursor: default; }
+.stages button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 4px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 300ms ease-out; }
+.stages button[aria-current]::after, .stages button[data-done="true"]::after { transform: scaleX(1); }
+.stages button[data-done="true"]::after { height: 2px; }
+.when { align-self: center; max-width: none !important; padding: 6px 0 0 !important; font-weight: 700; }
+.auto { padding-top: 14px; }
+.taps .onward { background: var(--ink); color: var(--white); }
 
 .board { display: grid; gap: 20px; }
 .chat { display: flex; flex-direction: column; padding: 20px; background: var(--white); border: 2px solid var(--ink); }
 .board .sheetTitle { padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-family: var(--font-gothic), Arial, sans-serif; font-size: 21px; font-weight: 700; line-height: 1.25; letter-spacing: 0; }
 
-.log { display: flex; flex-direction: column; gap: 12px; height: 380px; padding: 16px 4px 16px 0; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
+.log { display: flex; flex-direction: column; gap: 12px; height: 320px; padding: 16px 4px 16px 0; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
 .log li { max-width: 86%; padding: 10px 14px; font-size: 17px; line-height: 1.4; animation: in 260ms ease-out; }
 .student { align-self: flex-end; border: 2px solid var(--ink); background: var(--day); }
 .assistant { align-self: flex-start; background: var(--ink); color: var(--white); }
@@ -70,12 +60,11 @@
 @keyframes write { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
 
 @media (hover: hover) { .taps button:not([aria-disabled="true"]):hover { background: var(--ink); color: var(--white); } }
-@media (prefers-reduced-motion: reduce) { .log li, .typing i, .ink { animation: none; } .back, .back > div { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .log li, .typing i, .ink { animation: none; } }
 @media (min-width: 900px) {
-  .old li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 24px; min-height: 84px; }
-  .back { grid-template-rows: 1fr; opacity: 0; transform: translateX(-24px); transition: opacity 250ms, transform 420ms ease-out; }
-  .old li[data-on="true"] .back { opacity: 1; transform: none; }
-  .back p { margin-top: 0; }
+  .log { height: 400px; }
+  .stages { gap: 0 36px; }
+  .stages button { font-size: 34px; min-height: 56px; }
   .board { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
   .chat { padding: 24px; }
   .needs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }

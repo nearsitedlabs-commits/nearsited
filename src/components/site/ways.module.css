@@ -1,6 +1,6 @@
 /* The timeline. Phone: days go down the page, one lane on each side. Laptop: days go across, one lane above the other. */
 .ways { padding: 88px var(--gutter) 80px; background: var(--night); color: var(--white); }
-.ways h2 { max-width: 14em; margin-bottom: 32px; }
+.ways h2 { max-width: 13em; margin-bottom: 32px; }
 .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .lanes p { font-size: 17px; font-weight: 700; line-height: 1.25; }
 .days { list-style: none; }
@@ -11,25 +11,26 @@
 
 .when span { position: relative; z-index: 1; padding-right: 2px; background: var(--night); }
 
-/* Each lane has its own thread. The busy one runs out after Friday. */
+/* Each lane has its own thread: dotted by hand, solid with the system. */
 .cell { position: relative; min-height: 84px; padding: 4px 0 8px 18px; }
 .cell::before { content: ""; position: absolute; left: 4px; top: 0; bottom: -50px; border-left: 3px solid var(--white); transform: scaleY(0); transform-origin: 50% 0; transition: transform 800ms ease-out; }
 .days li:last-child .cell::before { bottom: 0; }
-.cell[data-gone="true"]::before { border-left: 3px dotted #7f88d6; }
+.cell[data-lane="hand"]::before { border-left: 3px dotted #7f88d6; }
 .days li[data-on="true"] .cell::before { transform: scaleY(1); }
 
-.paper { position: relative; padding: 10px 12px 12px; color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.35; opacity: 0; transform: translateY(-14px); transition: opacity 250ms 250ms, transform 450ms 250ms cubic-bezier(0.2, 0.9, 0.3, 1); }
-.days li[data-on="true"] .paper { opacity: 1; transform: none; }
+.hand { font-size: 17px; line-height: 1.35; }
+.paper, .hand { opacity: 0; transform: translateY(-14px); transition: opacity 250ms 250ms, transform 450ms 250ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.paper { position: relative; padding: 10px 12px 12px; color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.35; }
+.days li[data-on="true"] .paper, .days li[data-on="true"] .hand { opacity: 1; transform: none; }
 .paper[data-kind="student"] { background: var(--white); }
 .paper[data-kind="follow"] { background: var(--pink); }
 .paper[data-kind="team"] { background: var(--yellow); }
-.paper[data-kind="gap"] { padding-left: 4px; background: none; color: var(--white); font-size: 17px; font-weight: 700; }
 
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 36px; }
 .foot button { min-height: 48px; padding: 4px 18px; border: 2px solid currentColor; font-size: 17px; font-weight: 600; cursor: pointer; }
 .foot p { max-width: 34em; font-size: 16px; }
 
-@media (prefers-reduced-motion: reduce) { .when::after, .cell::before, .paper { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .when::after, .cell::before, .paper, .hand { transition: none; } }
 
 @media (min-width: 1000px) {
   .ways h2 { max-width: none; margin-bottom: 44px; }
@@ -42,11 +43,11 @@
   .when::after { content: none; }
   .cell { min-height: 186px; padding: 26px 14px 0 0; }
   .cell::before { left: 0; right: 0; top: 0; bottom: auto; border-left: 0; border-top: 4px solid var(--white); transform: scaleX(0); transform-origin: 0 50%; }
-  .cell[data-gone="true"]::before { border-left: 0; border-top: 4px dotted #7f88d6; }
+  .cell[data-lane="hand"]::before { border-left: 0; border-top: 4px dotted #7f88d6; }
   .days li[data-on="true"] .cell::before { transform: scaleX(1); }
   .cell::after { content: ""; position: absolute; left: 0; top: -6px; width: 16px; height: 16px; background: var(--white); transform: scale(0); transition: transform 250ms 200ms; }
-  .days li[data-on="true"] .cell:not([data-gone="true"])::after { transform: scale(1); }
+  .days li[data-on="true"] .cell[data-lane="system"]::after { transform: scale(1); }
   .days li[data-now="true"] .when { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .paper { font-size: 16px; }
 }
-@media (min-width: 1280px) { .paper { font-size: 17px; } .paper[data-kind="gap"] { font-size: 19px; } }
+@media (min-width: 1280px) { .paper { font-size: 17px; } }

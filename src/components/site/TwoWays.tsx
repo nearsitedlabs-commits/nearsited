@@ -1,18 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { type Moment, TWO_WAYS } from "./content";
+import { TWO_WAYS } from "./content";
 import s from "./ways.module.css";
 
 /** Long enough to read both notes before the next day arrives. */
 const STEP_MS = 2100;
 
-function Note({ moment }: { moment: Moment | null }) {
-  if (!moment) return null;
-  return <p className={s.paper} data-kind={moment.kind}>{moment.text}</p>;
-}
-
-/** One student, followed for 20 days: on the left (or top) nobody chases him, on the right (or below) the system does. */
+/** One student, from first message to next course: by hand on the left (or top), with the system on the right (or below). */
 export function TwoWays() {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -51,15 +46,15 @@ export function TwoWays() {
 
   return (
     <section className={s.ways} id="story" aria-labelledby="story-title">
-      <h2 id="story-title">Same student. Two ways it can go.</h2>
+      <h2 id="story-title">One student, from first message to next course.</h2>
       <div className={s.board}>
-        <div className={s.lanes}><p>When everyone’s busy</p><p>With the system</p></div>
+        <div className={s.lanes}><p>By hand</p><p>With the system</p></div>
         <ol className={s.days} ref={list}>
           {TWO_WAYS.map((d, i) => (
             <li key={d.when} data-on={i < step} data-now={i === step - 1}>
               <button type="button" className={s.when} onClick={() => jump(i + 1)}><span>{d.when}</span></button>
-              <div className={s.cell} data-lane="busy" data-gone={i > 1}><Note moment={d.busy} /></div>
-              <div className={s.cell} data-lane="system"><Note moment={d.system} /></div>
+              <div className={s.cell} data-lane="hand"><p className={s.hand}>{d.hand}</p></div>
+              <div className={s.cell} data-lane="system"><p className={s.paper} data-kind={d.system.kind}>{d.system.text}</p></div>
             </li>
           ))}
         </ol>

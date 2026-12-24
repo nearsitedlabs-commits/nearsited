@@ -27,8 +27,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "NearSited Labs: enquiry follow-up for training institutes in Dubai",
-  description: "For training institutes in Dubai. We ask old course enquiries again, politely, and your counsellors call the ones who reply. Then the same system looks after every new enquiry.",
+  title: "NearSited Labs: admin automation for training institutes in Dubai",
+  description: "One system for training institutes in Dubai. It answers enquiries, follows up, enrols students, chases fees and runs class reminders. Take all of it, or only the parts you need.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/logo-labs.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "NearSited Labs: enquiry follow-up for training institutes in Dubai",
-    description: "For training institutes in Dubai. We ask old course enquiries again, politely, and your counsellors call the ones who reply. Then the same system looks after every new enquiry.",
+    title: "NearSited Labs: admin automation for training institutes in Dubai",
+    description: "One system for training institutes in Dubai. It answers enquiries, follows up, enrols students, chases fees and runs class reminders. Take all of it, or only the parts you need.",
     url: "https://nearsited.io",
     siteName: "NearSited Labs",
     locale: "en_US",
@@ -55,8 +55,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NearSited Labs: enquiry follow-up for training institutes in Dubai",
-    description: "For training institutes in Dubai. We ask old course enquiries again, politely, and your counsellors call the ones who reply. Then the same system looks after every new enquiry.",
+    title: "NearSited Labs: admin automation for training institutes in Dubai",
+    description: "One system for training institutes in Dubai. It answers enquiries, follows up, enrols students, chases fees and runs class reminders. Take all of it, or only the parts you need.",
   },
   other: {
     "msvalidate.01": "2E11934A84FAB57D254458C58A88DA8D",
@@ -101,7 +101,7 @@ export default function RootLayout({
                 name: "NearSited Labs automation setup",
                 serviceType: "Business process automation",
                 areaServed: "Dubai",
-                description: "For training institutes in Dubai. We ask old course enquiries again, politely, and your counsellors call the ones who reply. Then the same system looks after every new enquiry.",
+                description: "One system for training institutes in Dubai. It answers enquiries, follows up, enrols students, chases fees and runs class reminders. Take all of it, or only the parts you need.",
                 provider: { "@id": "https://nearsited.io/#organization" },
               },
             ]),

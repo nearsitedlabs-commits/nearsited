@@ -1,75 +1,102 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { askAgain, type Copy, OLD_LIST } from "./example";
-import { ExampleChat } from "./ExampleChat";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { type Reply, stages } from "./example";
 import { ReportPage } from "./Report";
 import shared from "./site.module.css";
 import s from "./example.module.css";
 
-const TOTAL = OLD_LIST.length;
-const count = (group: string) => OLD_LIST.filter((p) => p.group === group).length;
-
-/** /example: ask the old list again, play the student who replies, then read the owner's Monday page. */
+/** The visitor plays one student through every stage. What the team sees fills in beside it. */
 export function Example({ name, course }: { name: string; course: string }) {
-  const [back, setBack] = useState(0);
-  const [copy, setCopy] = useState<Copy>({});
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const stop = () => { if (timer.current) clearInterval(timer.current); };
+  const list = useMemo(() => stages(name, course), [name, course]);
+  const [stage, setStage] = useState(0);
+  const [answers, setAnswers] = useState<(Reply | undefined)[]>([]);
+  const [typing, setTyping] = useState(false);
+  const log = useRef<HTMLOListElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stop = () => { if (timer.current) clearTimeout(timer.current); };
   useEffect(() => stop, []);
+  useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [answers, typing, stage]);
 
-  const ask = () => {
-    if (back) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setBack(TOTAL); return; }
-    setBack(1);
-    timer.current = setInterval(() => setBack((n) => { if (n + 1 >= TOTAL) stop(); return n + 1; }), 1100);
+  const now = list[stage];
+  const answer = answers[stage];
+  const last = stage === list.length - 1;
+  const finished = last && Boolean(answer) && !typing;
+
+  const tap = (reply: Reply) => {
+    if (typing || answer) return;
+    setAnswers((a) => { const next = [...a]; next[stage] = reply; return next; });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setTyping(true);
+    timer.current = setTimeout(() => setTyping(false), 1000);
   };
+  const onward = () => { if (!typing) setStage(stage + 1); };
+  /** Going back to a stage keeps the answers before it and clears the ones after. */
+  const go = (to: number) => { stop(); setTyping(false); setStage(to); setAnswers((a) => a.slice(0, to)); };
 
-  const priya = !copy.todo ? "Priya: finish her chat above" : copy.todo === "Nothing yet" ? "Priya: not yet, ask in 3 days" : `Priya: ${copy.todo[0].toLowerCase()}${copy.todo.slice(1)}`;
+  const shown = answer && !typing ? answer : undefined;
+  const fees = answers.find((a) => a?.monday)?.monday;
 
   return (
     <>
-      <section className={s.part} data-tone="first" aria-labelledby="old-title">
-        <h2 id="old-title">First, ask them again</h2>
-        <p>{TOTAL} people asked about a {course} course this year and never joined.</p>
-        <div className={s.sent}><b>The message Priya gets</b><p>{askAgain(name, course)}</p></div>
-        <div className={s.act} aria-live="polite">
-          {back < TOTAL
-            ? <button type="button" className={shared.button} onClick={ask} aria-disabled={back > 0}>{back ? "Replies are coming in" : `Ask all ${TOTAL} again`}</button>
-            : <p>All {TOTAL} asked. {count("call")} want to talk.</p>}
-        </div>
-        <ul className={s.old}>
-          {OLD_LIST.map((p, i) => (
-            <li key={p.name} data-on={i < back} data-group={p.group}>
-              <div className={s.who2}><b>{p.name}</b><span>Asked in {p.asked}. {p.why}.</span></div>
-              <div className={s.back}><div><p><b>{p.reply}</b>{p.next}</p></div></div>
-            </li>
+      <section className={s.journey} aria-label="One student, from first message to next course">
+        <ol className={s.stages}>
+          {list.map((x, i) => (
+            <li key={x.part}><button type="button" aria-current={i === stage ? "step" : undefined} data-done={i < stage} disabled={i > stage} onClick={() => go(i)}>{x.part}</button></li>
           ))}
-        </ul>
-        {back === TOTAL && <p className={s.act}><a href="#priya">See how Priya’s chat goes</a></p>}
-      </section>
-
-      <section className={s.part} data-tone="white" id="priya" aria-labelledby="priya-title">
-        <h2 id="priya-title">Then answer the ones who reply</h2>
-        <p>Tap what Priya says. Your counsellor’s copy fills in as you go.</p>
-        <ExampleChat name={name} course={course} copy={copy} setCopy={setCopy} />
+        </ol>
+        <div className={s.board}>
+          <div className={s.chat}>
+            <h2 className={s.sheetTitle}>You’re Priya, the student</h2>
+            <ol className={s.log} ref={log} aria-live="polite" tabIndex={0} aria-label="Conversation">
+              {list.slice(0, stage + 1).flatMap((x, i) => [
+                <li key={`${i}w`} className={s.when}>{x.when}</li>,
+                x.open && <li key={`${i}o`} className={s.student}><span className={s.who}>Priya: </span>{x.open}</li>,
+                <li key={`${i}s`} className={s.assistant}><span className={s.who}>Assistant: </span>{x.say}</li>,
+                answers[i] && <li key={`${i}t`} className={s.student}><span className={s.who}>Priya: </span>{answers[i].tap}</li>,
+                answers[i] && !(i === stage && typing) && <li key={`${i}r`} className={s.assistant}><span className={s.who}>Assistant: </span>{answers[i].say}</li>,
+              ])}
+              {typing && <li className={s.typing} aria-hidden="true"><i /><i /><i /></li>}
+            </ol>
+            <div className={s.taps}>
+              <p>{finished ? "That’s the whole course." : answer ? "What happens next?" : "Tap what Priya says"}</p>
+              <div>
+                {!answer && now.replies.map((r) => <button key={r.tap} type="button" onClick={() => tap(r)}>{r.tap}</button>)}
+                {answer && !last && <button type="button" className={s.onward} aria-disabled={typing} onClick={onward}>{list[stage + 1].when}</button>}
+                {finished && <button type="button" onClick={() => go(0)}>Start again</button>}
+              </div>
+            </div>
+          </div>
+          <div className={s.copies}>
+            <article className={`${shared.copy} ${s.flat}`} data-sheet="yellow">
+              <h2 className={s.sheetTitle}>What your team sees</h2>
+              {shown
+                ? <dl className={shared.fields}>{shown.team.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={shared.hand}><span className={s.ink}>{v}</span></dd></div>)}</dl>
+                : <p className={s.empty}>This fills in when Priya answers.</p>}
+            </article>
+            <article className={`${shared.copy} ${s.flat}`} data-sheet="pink">
+              <h2 className={s.sheetTitle}>What happens by itself</h2>
+              {shown ? <p className={`${shared.hand} ${s.auto}`}><span className={s.ink}>{shown.next}</span></p> : <p className={s.empty}>Nobody has to remember the next step.</p>}
+            </article>
+          </div>
+        </div>
       </section>
 
       <section className={s.part} aria-labelledby="monday-title">
         <h2 id="monday-title">On Monday, you get one page</h2>
-        <p>It tells you who to call, who’s still deciding and who said no.</p>
+        <p>Everything above, for every student, in one place.</p>
         <ReportPage
-          heading="Old enquiries"
-          total={TOTAL}
-          totalLabel="people asked again"
+          heading="Last week"
+          total={18}
+          totalLabel={`people asked about ${course}`}
           groups={[
-            { key: "joined", count: count("call"), label: "want to talk", text: "Your counsellors call them today." },
-            { key: "deciding", count: count("later"), label: "not yet", text: "Grace said March. Dev gets one reminder." },
-            { key: "no", count: count("no"), label: "said no", text: "Hana isn’t messaged again." },
+            { key: "joined", count: 4, label: "joined", text: "1 of them came back after a follow-up." },
+            { key: "deciding", count: 9, label: "still deciding", text: "Each one has a next message and a date." },
+            { key: "no", count: 5, label: "said no", text: "3 because of the fee, 2 because of the timing." },
           ]}
           notes={[
-            { title: "Call list", lines: [priya, "Omar: wants to pay in two parts", "Sam: wants an evening class"] },
-            { title: "Worth knowing", lines: ["If all 3 join, that’s AED 4,200 in fees at AED 1,400 each."] },
+            { title: "Fees", lines: [fees ?? "Priya: second payment due Friday", "2 other people are late"] },
+            { title: "Classes", lines: ["Saturday: 12 of 14 came"] },
           ]}
           sample="Made-up people and numbers."
         />

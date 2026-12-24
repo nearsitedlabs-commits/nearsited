@@ -1,16 +1,18 @@
 # NearSited Labs
 
-> For training institutes in Dubai. We ask old course enquiries again, politely, and your counsellors call the ones who reply. Then the same system looks after every new enquiry.
+> One system for training institutes in Dubai. It answers enquiries, follows up, enrols students, chases fees and runs class reminders. Take all of it, or only the parts you need.
 
-## What it does
+## The parts
 
-- Asks old enquiries again: one polite message, one reminder, then it stops
-- Answers new enquiries on WhatsApp and email, using the institute's own fees and dates
-- Follows up students who go quiet
-- Collects enrolment details and passes them to a counsellor
-- Sends fee and class reminders
-- Gives the owner one page every Monday: who joined, who's still deciding, who said no and why
-- Hands complaints, refunds and course advice to a person
+- Enquiries: WhatsApp, Instagram, email and missed calls in one list, all answered with the institute's own fees and dates
+- Follow-ups: people who went quiet are asked again, politely, until they say yes or no
+- Enrolment: forms, documents, seat booking and the payment link
+- Fees: instalment reminders, receipts and a list of who owes what
+- Classes: reminders, timetable changes, attendance and recordings
+- After the course: certificates, reviews and the next course
+- Monday page: enquiries, sign-ups, fees and attendance on one page
+
+Complaints, refunds, discounts and course advice always go to a person.
 
 ## Terms
 

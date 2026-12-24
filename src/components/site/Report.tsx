@@ -38,10 +38,10 @@ export function Report({ title, text }: { title: string; text: string }) {
       <ReportPage
         heading="Last week"
         total={REPORT.asked}
-        totalLabel="people asked or came back"
+        totalLabel="people asked about a course"
         groups={REPORT.groups}
-        notes={[{ title: "Call today", lines: [REPORT.call] }, { title: "Worth knowing", lines: [REPORT.idea] }]}
-        sample="Made-up numbers. Yours would come from your own enquiries."
+        notes={REPORT.notes}
+        sample="Made-up numbers. Yours would come from your own records."
       />
     </section>
   );

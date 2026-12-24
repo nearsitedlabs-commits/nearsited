@@ -24,7 +24,7 @@ export function Header() {
       <Link href="/" className={s.brand}><Mark />NearSited Labs</Link>
       <nav aria-label="Main">
         <a href="#jobs">What it does</a>
-        <a href="#report">Monday report</a>
+        <a href="#parts">Pick your parts</a>
         <a href="#start">How we start</a>
         <a href="#questions">Questions</a>
         <a className={s.navButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>

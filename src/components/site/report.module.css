@@ -5,7 +5,7 @@
 .section .page h3 { padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
 .total { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; font-size: 19px; font-weight: 600; line-height: 1.2; }
 .total b, .groups dt b { font-family: var(--font-condensed), sans-serif; font-weight: 400; }
-.total b { font-size: 84px; line-height: 0.85; }
+.total b { flex: none; overflow-wrap: normal; white-space: nowrap; font-size: 84px; line-height: 0.85; }
 .squares { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 20px 0 8px; }
 .squares i { aspect-ratio: 1; }
 .page i { border: 2px solid var(--ink); }
