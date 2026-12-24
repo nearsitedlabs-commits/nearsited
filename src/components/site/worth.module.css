@@ -1,0 +1,19 @@
+/* Pink, because this is what the follow-ups are for. */
+.worth { display: grid; gap: 36px; padding: 88px var(--gutter); background: var(--pink); }
+.worth > div { min-width: 0; }
+.worth h2 { max-width: 12em; overflow-wrap: anywhere; }
+.fields { display: grid; gap: 10px; margin-top: 32px; }
+.fields label { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 16px; font-size: 18px; font-weight: 600; line-height: 1.3; }
+.fields output { font-family: var(--font-condensed), sans-serif; font-size: 34px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+.fields input { grid-column: 1 / -1; appearance: none; width: 100%; height: 48px; background: none; cursor: grab; color: inherit; touch-action: pan-y; }
+.fields input:active { cursor: grabbing; }
+.fields input::-webkit-slider-runnable-track { height: 3px; background: currentColor; }
+.fields input::-moz-range-track { height: 3px; background: currentColor; }
+.fields input::-webkit-slider-thumb { appearance: none; width: 24px; height: 38px; margin-top: -17px; background: var(--white); border: 2px solid var(--ink); }
+.fields input::-moz-range-thumb { width: 20px; height: 34px; border-radius: 0; background: var(--white); border: 2px solid var(--ink); }
+.answer { align-self: end; }
+.answer p:first-child { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+.answer b { display: block; font-family: var(--font-condensed), sans-serif; font-size: clamp(58px, 8vw, 116px); font-weight: 400; line-height: 0.95; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.answer span { font-size: 19px; font-weight: 600; }
+.answer p:last-child { max-width: 28em; }
+@media (min-width: 1000px) { .worth { grid-template-columns: 1fr 1fr; gap: 80px; } }

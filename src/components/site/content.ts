@@ -6,46 +6,51 @@ export const CONTACT = {
 } as const;
 
 export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
-  "Hi, I saw nearsited.io. We run a training institute and want help following up enquiries.",
+  "Hi, I saw nearsited.io. We run a training institute and have old enquiries nobody followed up.",
 )}`;
 
-/** The night runs from 6pm to 9am. Times are minutes after 6pm. */
-export const NIGHT_LENGTH = 900;
+/** Hero: people who asked and never joined. `group` is where each one ends up after a polite message. */
+export type OldEnquiry = { name: string; asked: string; group: "call" | "later" | "leave"; quote?: string };
 
-export type NightMessage = {
-  at: number;
-  name: string;
-  text: string;
-  /** What the front desk finds next to it in the morning. */
-  result: string;
-  /** Needs a person before anything else. */
-  first?: boolean;
-};
-
-export const NIGHT: NightMessage[] = [
-  { at: 25, name: "Arjun", text: "Fee for the IELTS course?", result: "Fee sent. Call him today." },
-  { at: 100, name: "Fatima", text: "When is the next batch?", result: "Wants the weekend batch." },
-  { at: 165, name: "Joseph", text: "Which course is right for me?", result: "Needs advice. Call him first.", first: true },
-  { at: 240, name: "Meera", text: "Can I pay in two parts?", result: "Payment plan sent." },
-  { at: 330, name: "Hassan", text: "Is the class online?", result: "Answered. Wants a trial." },
-  { at: 420, name: "Lin", text: "I missed today’s class", result: "Recording link sent." },
-  { at: 765, name: "Nadia", text: "Can a person call me?", result: "Wants a call, not a chat.", first: true },
-  { at: 850, name: "Ravi", text: "Where are you located?", result: "Map sent. Nothing to do." },
+export const OLD_ENQUIRIES: OldEnquiry[] = [
+  { name: "Arjun", asked: "IELTS, June", group: "later" },
+  { name: "Fatima", asked: "Accounting, August", group: "call", quote: "Is there a weekend class now?" },
+  { name: "Yusuf", asked: "Excel, May", group: "leave" },
+  { name: "Lin", asked: "English, October", group: "later" },
+  { name: "Omar", asked: "AutoCAD, July", group: "leave" },
+  { name: "Joseph", asked: "IELTS, October", group: "call", quote: "Can I pay in two parts?" },
+  { name: "Nadia", asked: "Barista, April", group: "leave" },
+  { name: "Sara", asked: "Arabic, August", group: "later" },
+  { name: "Tom", asked: "PMP, June", group: "leave" },
+  { name: "Meera", asked: "Excel, November", group: "call", quote: "Can someone call me?" },
+  { name: "Ravi", asked: "Revit, October", group: "later" },
+  { name: "Aisha", asked: "Makeup, May", group: "leave" },
 ];
 
-/** Hero: one Monday's list at an institute. `person` marks the jobs that stay with the team. */
-export const MONDAY: { text: string; person?: boolean }[] = [
-  { text: "Send Arjun the IELTS fee" },
-  { text: "Tell Fatima the new dates" },
-  { text: "Ask Hassan if he’s joining" },
-  { text: "Help Joseph choose", person: true },
-  { text: "Remind Meera: fee due" },
-  { text: "Send Arjun the fee again" },
-  { text: "Send Lin the recording" },
-  { text: "Call Nadia, she’s upset", person: true },
-  { text: "Remind Saturday’s batch" },
-  { text: "Count this week’s sign-ups" },
+/** The timeline: the same student at a busy front desk and with the system. `kind` picks the paper colour. */
+export type Moment = { text: string; kind: "student" | "follow" | "team" | "gap" };
+
+export const TWO_WAYS: { when: string; busy: Moment | null; system: Moment }[] = [
+  { when: "Thursday, 9:40pm", busy: { text: "“How much is the evening course?”", kind: "student" }, system: { text: "“How much is the evening course?” Fee and dates sent in a minute.", kind: "student" } },
+  { when: "Friday", busy: { text: "Gets the fee at 11am. “I’ll think about it.”", kind: "student" }, system: { text: "“I’ll think about it.”", kind: "student" } },
+  { when: "Day 3", busy: { text: "Everyone’s busy. Nobody asks again.", kind: "gap" }, system: { text: "“Any questions I can answer?”", kind: "follow" } },
+  { when: "Day 7", busy: null, system: { text: "“Would you like to try a class?” He says yes.", kind: "follow" } },
+  { when: "Day 8", busy: null, system: { text: "Your counsellor calls him. He’s ready to talk.", kind: "team" } },
+  { when: "Day 10", busy: null, system: { text: "He pays. Joining details sent.", kind: "student" } },
+  { when: "Day 20", busy: { text: "Nobody knows why he didn’t join.", kind: "gap" }, system: { text: "“See you tomorrow at 6pm. Here’s the map.”", kind: "follow" } },
 ];
+
+/** The owner's Monday page. The three groups add up to `asked`. */
+export const REPORT = {
+  asked: 46,
+  groups: [
+    { key: "joined", count: 8, label: "joined", text: "3 of them first asked last summer." },
+    { key: "deciding", count: 23, label: "still deciding", text: "Each one has a next message and a date." },
+    { key: "no", count: 15, label: "said no", text: "6 because of the fee, 5 because of the timing, 4 went elsewhere." },
+  ],
+  call: "Joseph, Meera and Fatima",
+  idea: "5 people wanted a weekend class. You don’t have one yet.",
+} as const;
 
 /** The job picker. White = what the other person gets, yellow = your team, pink = later. */
 export type Task = {
@@ -59,56 +64,49 @@ export type Task = {
 
 export const TASKS: Task[] = [
   {
-    name: "Enquiries",
+    name: "Old enquiries",
+    ask: "“I’ll think about it”, last August",
+    whiteTitle: "The student is asked again",
+    reply: "Hi Fatima, you asked about our accounting course in August. We’ve added a weekend class. Would that suit you better?",
+    team: [["Name", "Fatima"], ["Course", "Accounting"], ["Left because", "Timing"], ["To do", "Call today"]],
+    next: [["No answer", "One more message, then it stops"], ["If she says no", "She’s never messaged again"]],
+  },
+  {
+    name: "New enquiries",
     ask: "What’s the fee for the IELTS course?",
     whiteTitle: "The student gets a reply",
     reply: "Hi! The 6-week IELTS course is AED 1,400. Is this for study, work or moving abroad?",
     team: [["Name", "Arjun"], ["Course", "IELTS"], ["Goal", "Study in Canada"], ["To do", "Call today"]],
-    next: [["If he goes quiet", "One polite message in 3 days"], ["Before the next batch", "New start date"]],
+    next: [["If he goes quiet", "One polite message in 3 days"], ["Before the next class starts", "New start date"]],
   },
   {
     name: "Enrolment",
-    ask: "I want to join the weekend batch",
+    ask: "I want to join the weekend class",
     whiteTitle: "The student gets the next step",
-    reply: "Great! The weekend batch starts on 16 January. Please send your full name and email, and I’ll hold a seat.",
-    team: [["Name", "Fatima"], ["Course", "Accounting"], ["Batch", "Weekend"], ["To do", "Confirm the seat"]],
+    reply: "Great! The next weekend class starts in two weeks. Please send your full name and email, and I’ll hold a seat.",
+    team: [["Name", "Sara"], ["Course", "Arabic"], ["Class", "Weekend"], ["To do", "Confirm the seat"]],
     next: [["After she pays", "Joining details"], ["The day before", "Class reminder"]],
   },
   {
     name: "Fees",
-    ask: "Second payment, due 1 January",
+    ask: "Second payment, due on the 1st",
     whiteTitle: "The student gets a nudge",
-    reply: "Hi Meera, your second payment of AED 700 is due on 1 January. Would you like the payment link?",
-    team: [["Name", "Meera"], ["Owes", "AED 700"], ["Due", "1 January"], ["To do", "Nothing yet"]],
+    reply: "Hi Meera, your second payment of AED 700 is due on the 1st. Would you like the payment link?",
+    team: [["Name", "Meera"], ["Owes", "AED 700"], ["Due", "The 1st"], ["To do", "Nothing yet"]],
     next: [["3 days late", "A second reminder"], ["A week late", "Handed to your team"]],
   },
   {
-    name: "Gone quiet",
-    ask: "I’ll think about it",
-    whiteTitle: "The student isn’t forgotten",
-    reply: "Hi Hassan, you asked about the evening course last week. Would a free trial class help you decide?",
-    team: [["Name", "Hassan"], ["Course", "Digital marketing"], ["Last spoke", "7 days ago"], ["To do", "Call if he says yes"]],
-    next: [["In 10 days", "One last message"], ["If he says no", "It stops"]],
-  },
-  {
     name: "Class reminders",
-    ask: "Saturday batch, 10am",
+    ask: "Saturday class, 10am",
     whiteTitle: "The student turns up",
     reply: "Reminder: your class is tomorrow at 10am in Room 3. Can’t make it? Reply here and we’ll send the recording.",
-    team: [["Batch", "Saturday"], ["Reminded", "14 students"], ["Can’t come", "Lin"], ["To do", "Nothing"]],
+    team: [["Class", "Saturday"], ["Reminded", "14 students"], ["Can’t come", "Lin"], ["To do", "Nothing"]],
     next: [["After class", "Recording for Lin"], ["Course ends", "Certificate and next course"]],
-  },
-  {
-    name: "Reports",
-    ask: "How did this week go?",
-    whiteTitle: "You get the numbers",
-    reply: "This week: 46 enquiries, 11 trial classes booked and 6 students joined. 9 people are still deciding.",
-    team: [["Enquiries", "From WhatsApp"], ["Trials", "From your calendar"], ["Joined", "From your sheet"], ["To do", "Just read it"]],
-    next: [["Every morning", "Who to call today"], ["Every Sunday", "The week on one page"]],
   },
 ];
 
 export const DUTIES: { moment: string; system: string; team: string }[] = [
+  { moment: "A list of people who never joined", system: "Asks each one again, politely", team: "Calls the ones who reply" },
   { moment: "“What’s the fee?” for the tenth time", system: "Answers with your real fees and dates", team: "Nothing to do" },
   { moment: "A student who can’t choose a course", system: "Asks what they need, then books a call", team: "Gives the advice" },
   { moment: "Someone who went quiet", system: "Follows up politely, then stops", team: "Calls the ones worth calling" },
@@ -132,12 +130,14 @@ export const BUILT = [
 ];
 
 export const STEPS = [
-  { title: "Show us one enquiry", text: "On a short call, you show us what happens from the first message to a paid seat. We tell you honestly if automating it isn’t worth it." },
-  { title: "Try to break it", text: "We build it with your courses, fees and way of speaking. Your counsellors test it before it talks to a real student." },
-  { title: "Switch it on in stages", text: "Enquiries usually go first. We add fees and class reminders once that works well." },
+  { title: "Start with the old enquiries", text: "You show us the people who asked and never joined. They can be in WhatsApp, a spreadsheet or a notebook. We write the messages with you, and you approve every word." },
+  { title: "Count who comes back", text: "Your counsellors call the people who reply. We track replies, calls and sign-ups together, so you can see whether it was worth it." },
+  { title: "Switch on the rest", text: "If it works, the same system answers new enquiries, sends fee and class reminders, and gives you one page every Monday." },
 ];
 
 export const QUESTIONS = [
+  { q: "Won’t old enquiries be annoyed?", a: "We only message people who asked you first. They get one polite message and one reminder at most. Anyone who says no is never messaged again." },
+  { q: "Is this just a chatbot?", a: "No. The chat is one part. The system also goes back to old enquiries, chases the quiet ones, reminds people about fees and classes, and tells you who joined and who didn’t." },
   { q: "Will this replace my counsellors?", a: "No. Students still want a person’s advice before they pay. This takes the repeated typing, chasing and reminding off your counsellors’ hands." },
   { q: "We already have a CRM. Do we have to change it?", a: "Usually not. We try to work with the WhatsApp, email, spreadsheets and CRM you have. Some tools don’t allow it, so we check yours before you pay anything." },
   { q: "What if it gets something wrong?", a: "It doesn’t guess fees, offer discounts or promise exam results. When it isn’t sure, it stops and passes the student to your team with everything it knows." },

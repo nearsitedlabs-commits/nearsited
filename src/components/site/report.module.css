@@ -1,0 +1,31 @@
+/* Ink = joined, pink = follow-up still running, white = said no. */
+.section { display: grid; gap: 36px; padding: 96px var(--gutter); }
+.lead { max-width: 30em; margin-top: 20px; font-size: 19px; }
+.page { padding: 22px 20px 20px; background: var(--white); border: 2px solid var(--ink); }
+.section .page h3 { padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.total { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; font-size: 19px; font-weight: 600; line-height: 1.2; }
+.total b, .groups dt b { font-family: var(--font-condensed), sans-serif; font-weight: 400; }
+.total b { font-size: 84px; line-height: 0.85; }
+.squares { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 20px 0 8px; }
+.squares i { aspect-ratio: 1; }
+.page i { border: 2px solid var(--ink); }
+.page i[data-key="joined"] { background: var(--ink); }
+.page i[data-key="deciding"] { background: var(--pink); }
+.groups > div { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--ink); }
+.groups dt { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; }
+.groups dt b { font-size: 34px; line-height: 1; }
+.groups dt i { width: 18px; height: 18px; }
+.groups dd { font-size: 17px; }
+.notes { display: grid; gap: 12px; margin-top: 20px; }
+.notes p { padding: 12px 14px 14px; background: var(--yellow); border: 2px solid var(--ink); }
+.notes b { display: block; font-size: 16px; }
+.notes span { display: block; font-family: var(--font-hand), cursive; font-size: 23px; line-height: 1.2; }
+.sample { margin-top: 16px; font-size: 15px; }
+
+@media (min-width: 700px) {
+  .page { padding: 28px 32px 26px; }
+  .squares { grid-template-columns: repeat(23, 1fr); }
+  .groups > div { grid-template-columns: 13em 1fr; align-items: center; }
+  .notes { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1100px) { .section { grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; } }

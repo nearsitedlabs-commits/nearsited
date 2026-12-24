@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "NearSited Labs: enquiry follow-up for training institutes in Dubai",
-  description: "WhatsApp and email follow-up for training institutes in Dubai. Fees, dates and reminders go out on time, and your counsellors talk to people who are ready.",
+  description: "For training institutes in Dubai. We ask old course enquiries again, politely, and your counsellors call the ones who reply. Then the same system looks after every new enquiry.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "NearSited Labs: enquiry follow-up for training institutes in Dubai",
-    description: "WhatsApp and email follow-up for training institutes in Dubai. Fees, dates and reminders go out on time, and your counsellors talk to people who are ready.",
+    description: "For training institutes in Dubai. We ask old course enquiries again, politely, and your counsellors call the ones who reply. Then the same system looks after every new enquiry.",
     url: "https://nearsited.io",
     siteName: "NearSited Labs",
     locale: "en_US",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "NearSited Labs: enquiry follow-up for training institutes in Dubai",
-    description: "WhatsApp and email follow-up for training institutes in Dubai. Fees, dates and reminders go out on time, and your counsellors talk to people who are ready.",
+    description: "For training institutes in Dubai. We ask old course enquiries again, politely, and your counsellors call the ones who reply. Then the same system looks after every new enquiry.",
   },
   other: {
     "msvalidate.01": "2E11934A84FAB57D254458C58A88DA8D",
@@ -101,7 +101,7 @@ export default function RootLayout({
                 name: "NearSited Labs automation setup",
                 serviceType: "Business process automation",
                 areaServed: "Dubai",
-                description: "WhatsApp and email follow-up for training institutes in Dubai. Fees, dates and reminders go out on time, and your counsellors talk to people who are ready.",
+                description: "For training institutes in Dubai. We ask old course enquiries again, politely, and your counsellors call the ones who reply. Then the same system looks after every new enquiry.",
                 provider: { "@id": "https://nearsited.io/#organization" },
               },
             ]),
