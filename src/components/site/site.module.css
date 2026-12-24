@@ -231,3 +231,10 @@ body:has(.site) { background: #121a63; }
   .questions { grid-template-columns: 1fr 1.6fr; gap: 64px; }
   .footerEnd { grid-template-columns: 1fr auto; align-items: center; }
 }
+
+/* Small laptops and tablets: keep the header on one line. */
+.header nav a { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .header nav { gap: 18px; }
+  .header nav a { font-size: 15px; }
+}
