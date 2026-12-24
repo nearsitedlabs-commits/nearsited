@@ -44,15 +44,18 @@ const INSTITUTE_NIGHT: NightMessage[] = [
   { at: 850, name: "Ravi", text: "Where are you located?", result: "Map sent. Nothing to do." },
 ];
 
-/** Hero: mixed office jobs that go under the stamp, one by one. */
-export type DeskJob = { kind: string; text: string; outcome: string; needsYou?: boolean };
-
-export const DESK_JOBS: DeskJob[] = [
-  { kind: "WhatsApp", text: "How much is whitening?", outcome: "Price sent, Saturday slot offered." },
-  { kind: "Supplier invoice", text: "No. 2291, AED 3,150", outcome: "Entered and matched to the order." },
-  { kind: "Complaint", text: "It arrived broken", outcome: "Photos collected. Your turn to reply.", needsYou: true },
-  { kind: "Unpaid fee", text: "Due 1 January", outcome: "Polite reminder sent." },
-  { kind: "Quote request", text: "40 staff uniforms", outcome: "Drafted. Waiting for your OK.", needsYou: true },
+/** Home hero: one Monday's list. `person` marks the jobs that stay with the team. */
+export const MONDAY: { text: string; person?: boolean }[] = [
+  { text: "Send Priya the price list" },
+  { text: "Type in invoice 2291" },
+  { text: "Remind Omar: 10am tomorrow" },
+  { text: "Call Sara, she’s upset", person: true },
+  { text: "Chase the uniform quote" },
+  { text: "Send Priya the prices again" },
+  { text: "Type in invoice 2292" },
+  { text: "Remind Meera about her fee" },
+  { text: "Choose who to hire", person: true },
+  { text: "Add up yesterday’s sales" },
 ];
 
 /** The job picker. White = what the other person gets, yellow = your team, pink = later. */
