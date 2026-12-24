@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
 
+  // The lead finder is paused: no new sign-ups or paid plans. Remove to reopen it.
+  async redirects() {
+    return [
+      { source: "/pricing", destination: "/", permanent: false },
+      { source: "/signup", destination: "/", permanent: false },
+    ];
+  },
+
   async headers() {
     return [
       {
@@ -49,8 +57,8 @@ const nextConfig: NextConfig = {
               // (see next.config.ts experimental.strictCSP).
               "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
               // Google Fonts styles + inline styles (required by Framer Motion)
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "font-src 'self' https://fonts.gstatic.com",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com",
+              "font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com",
               // Google Maps tiles/static images + data/blob for images
               "img-src 'self' data: blob: https://*.googleapis.com https://*.googleusercontent.com https://maps.gstatic.com",
               // Supabase realtime, Google APIs, Dodo Payments, Upstash Redis

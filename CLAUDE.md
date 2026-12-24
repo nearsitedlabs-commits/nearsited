@@ -20,6 +20,17 @@ Goal: walk an agency rep into a prospect meeting with real scores, ranked issues
 
 ---
 
+## Home page: NearSited Labs (Dec 2026)
+nearsited.io is now the NearSited Labs automation site. The lead finder is paused and its old landing page is at `/lead-finder` (noindex).
+- Files: `src/app/page.tsx` and `src/components/site/`. All wording, sample data and contact details are in `content.ts`; all styling is in `site.module.css`.
+- **The design rules below do NOT apply to the home page.** They cover the lead-finder app only.
+- Look: a message pad with carbon copies. White = customer's copy, yellow = team's copy, pink = follow-up copy. Keep those meanings. Everything else is ink blue `#1b2a9b`. Square corners.
+- Type: Special Gothic, Special Gothic Condensed One for headlines, Gochi Hand only for things "written" on a slip. Self-hosted in `src/fonts/`.
+- Motion: the night plays once when seen; the copies tear apart when a message is picked. Don't add scroll fade-ins.
+- Copy: plain words, no prices for our service, no promised results, sample data labelled as made up.
+
+---
+
 ## Design System Rules — Do Not Violate
 
 > **Before generating UI in any session, read this section. Any new component or page must conform to these rules. Treatment variance, semantic color, and dense data rows are non-negotiable.**

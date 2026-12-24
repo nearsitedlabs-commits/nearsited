@@ -11,11 +11,13 @@ const geist = Geist({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   display: "swap",
+  preload: false, // the home page has its own fonts
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -25,8 +27,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "NearSited — Find businesses that need websites",
-  description: "Find local businesses with weak websites, discover website opportunities, and win redesign projects with personalised outreach.",
+  title: "NearSited Labs: WhatsApp replies and follow-ups for Dubai clinics and institutes",
+  description: "WhatsApp replies, follow-ups and reminders set up for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -37,25 +39,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://nearsited.io" },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/logo-icon.svg", type: "image/svg+xml" },
-      { url: "/logo-icon.png", sizes: "192x192", type: "image/png" },
+      { url: "/logo-labs.svg", type: "image/svg+xml" },
+      { url: "/logo-labs.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/logo-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/logo-labs.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "NearSited — Find businesses that need websites",
-    description: "Discover local businesses with weak or missing websites, get opportunity scores, and generate personalised outreach pitches in under 2 minutes.",
+    title: "NearSited Labs: WhatsApp replies and follow-ups for Dubai clinics and institutes",
+    description: "WhatsApp replies, follow-ups and reminders set up for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.",
     url: "https://nearsited.io",
-    siteName: "NearSited",
+    siteName: "NearSited Labs",
     locale: "en_US",
     type: "website",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630 }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NearSited — Find businesses that need websites",
-    description: "Discover local businesses with weak or missing websites, get opportunity scores, and generate personalised outreach pitches in under 2 minutes.",
+    title: "NearSited Labs: WhatsApp replies and follow-ups for Dubai clinics and institutes",
+    description: "WhatsApp replies, follow-ups and reminders set up for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.",
   },
   other: {
     "msvalidate.01": "2E11934A84FAB57D254458C58A88DA8D",
@@ -74,14 +75,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Switzer — hero display font (Fontshare CDN).
-            To self-host: download from fontshare.com/fonts/switzer, place in
-            /public/fonts/, and replace with next/font/local. */}
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap"
-        />
         <Script
           id="json-ld"
           type="application/ld+json"
@@ -92,11 +85,11 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@type": "Organization",
                 "@id": "https://nearsited.io/#organization",
-                name: "NearSited",
+                name: "NearSited Labs",
                 url: "https://nearsited.io",
                 logo: {
                   "@type": "ImageObject",
-                  url: "https://nearsited.io/logo-icon.png",
+                  url: "https://nearsited.io/logo-labs.png",
                   width: 192,
                   height: 192,
                 },
@@ -104,62 +97,14 @@ export default function RootLayout({
               },
               {
                 "@context": "https://schema.org",
-                "@type": "SoftwareApplication",
-                name: "NearSited",
-                applicationCategory: "BusinessApplication",
-                operatingSystem: "Web",
-                description: "Find local businesses with weak websites, discover website opportunities, and win redesign projects with personalised outreach.",
-                url: "https://nearsited.io",
-                publisher: { "@id": "https://nearsited.io/#organization" },
-                offers: {
-                  "@type": "Offer",
-                  price: "0",
-                  priceCurrency: "USD",
-                },
-                author: {
-                  "@type": "Organization",
-                  name: "Again Labs",
-                  url: "https://againlive.com",
-                },
+                "@type": "Service",
+                name: "NearSited Labs automation setup",
+                serviceType: "Business messaging automation",
+                areaServed: "Dubai",
+                description: "WhatsApp replies, follow-ups and reminders set up for clinics and training institutes in Dubai. Your team stays. The backlog doesn’t.",
+                provider: { "@id": "https://nearsited.io/#organization" },
               },
             ]),
-          }}
-        />
-        <Script
-          id="json-ld-faq"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: [
-                {
-                  "@type": "Question",
-                  name: "How does Nearsited find businesses?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Enter a city and business type. Nearsited searches Google Places to discover local businesses, classifies their website status (no website, social-only, platform-only, or weak website), and ranks them by opportunity score.",
-                  },
-                },
-                {
-                  "@type": "Question",
-                  name: "Is Nearsited free?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Yes, Nearsited is currently in free beta. You can audit up to 10 businesses per month at no cost. Paid plans with higher limits are coming soon.",
-                  },
-                },
-                {
-                  "@type": "Question",
-                  name: "How long does it take to get results?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Under 2 minutes from entering a city to having a ready-to-send pitch. Nearsited automates the research, audit, and pitch writing process.",
-                  },
-                },
-              ],
-            }),
           }}
         />
         <Script id="no-op-service-worker" strategy="beforeInteractive" dangerouslySetInnerHTML={{

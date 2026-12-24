@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "@/lib/motion";
 import { X } from "lucide-react";
 
@@ -9,6 +10,7 @@ const COOKIE_CONSENT_KEY = "nearsited_cookie_consent";
 type ConsentChoice = "accepted" | "declined" | "dismissed";
 
 export function CookieConsent() {
+  const pathname = usePathname();
   // null on SSR; populated by useEffect to avoid hydration mismatch
   const [consent, setConsent] = useState<ConsentChoice | null>(null);
   const [visible, setVisible] = useState(false);
@@ -42,7 +44,8 @@ export function CookieConsent() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {/* The home page has no analytics, so it needs no cookie notice. */}
+      {visible && pathname !== "/" && (
         <motion.div
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
