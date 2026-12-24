@@ -6,7 +6,7 @@ export const CONTACT = {
 } as const;
 
 export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
-  "Hi, I saw nearsited.io. We run a training institute and have old enquiries nobody followed up.",
+  "Hi, I saw nearsited.io. We run a training institute and want to try this with our old enquiries.",
 )}`;
 
 /** Hero: people who asked and never joined. `group` is where each one ends up after a polite message. */
