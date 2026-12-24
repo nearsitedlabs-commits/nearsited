@@ -4,7 +4,7 @@ import { FrontDesk } from "@/components/site/FrontDesk";
 import { JobPicker } from "@/components/site/JobPicker";
 import { Parts } from "@/components/site/Parts";
 import { Report } from "@/components/site/Report";
-import { Built, Duties, Footer, Header, Intro, Questions, Start, Team } from "@/components/site/Sections";
+import { Duties, Footer, Header, Intro, Questions, Start } from "@/components/site/Sections";
 import { SiteShell } from "@/components/site/SiteShell";
 import { TwoWays } from "@/components/site/TwoWays";
 import { Worth } from "@/components/site/Worth";
@@ -32,8 +32,6 @@ export default function Home() {
         />
         <Worth />
         <Duties />
-        <Team />
-        <Built />
         <Parts title="Take all of it, or only the parts you need." intro="Hi, I saw nearsited.io. We run a training institute." />
         <Start />
         <Questions />

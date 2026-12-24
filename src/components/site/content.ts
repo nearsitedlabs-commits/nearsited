@@ -134,21 +134,6 @@ export const DUTIES: { moment: string; system: string; team: string }[] = [
   { moment: "A complaint, or “a person, please”", system: "Alerts you and steps back", team: "Takes over" },
 ];
 
-export const TEAM = [
-  {
-    name: "Maya",
-    role: "AI assistant",
-    text: "Writes our emails and follow-ups. She’s software, not a person, and she’s an example of what we build.",
-    note: "Got an email from us? I probably wrote it, and Adin checked it first.",
-  },
-  { name: "Adin", role: "Manager", text: "Takes the calls, visits your institute and builds your system." },
-];
-
-export const BUILT = [
-  { name: "Rental Desk", text: "Answers car rental enquiries on WhatsApp. It works out the price from the firm’s own rate card, then hands the booking to staff. A course enquiry works the same way." },
-  { name: "NearSited", text: "Finds local businesses, checks how well their websites work and drafts a pitch for each one." },
-];
-
 export const STEPS = [
   { title: "Pick what takes the most time", text: "On a short call, you show us how a student goes from first message to certificate. We tell you honestly which parts aren’t worth automating." },
   { title: "Try to break it", text: "We build it with your courses, fees and way of speaking. Your team tests it before it talks to a real student." },

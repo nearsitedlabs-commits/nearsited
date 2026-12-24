@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BUILT, CONTACT, DUTIES, QUESTIONS, STEPS, TEAM, WHATSAPP_URL } from "./content";
+import { CONTACT, DUTIES, QUESTIONS, STEPS, WHATSAPP_URL } from "./content";
 import { DubaiTime } from "./DubaiTime";
 import s from "./site.module.css";
 
@@ -42,35 +42,6 @@ export function Intro({ title, text }: { title: string[]; text: string }) {
         <WhatsAppLink>Message us on WhatsApp</WhatsAppLink>
       </div>
     </div>
-  );
-}
-
-export function Team() {
-  return (
-    <section className={s.built} aria-labelledby="team-title">
-      <h2 id="team-title">Who you’ll hear from</h2>
-      <div>
-        {TEAM.map((t) => (
-          <div key={t.name}>
-            <h3>{t.name}, {t.role}</h3>
-            <p>{t.text}</p>
-            {t.note && <p className={s.memberNote}>{t.note}</p>}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function Built() {
-  return (
-    <section className={s.built} aria-labelledby="built-title">
-      <h2 id="built-title">Already built</h2>
-      <div>
-        {BUILT.map((b) => <div key={b.name}><h3>{b.name}</h3><p>{b.text}</p></div>)}
-        <p className={s.note}>These are our own products, not client work.</p>
-      </div>
-    </section>
   );
 }
 

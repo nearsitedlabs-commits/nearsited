@@ -30,7 +30,7 @@ nearsited.io is now the NearSited Labs automation site. The lead finder is pause
 - Look: a message pad with carbon copies. White = customer's copy, yellow = team's copy, pink = follow-up copy. Keep those meanings. Everything else is ink blue `#1b2a9b`. Square corners.
 - Type: Special Gothic, Special Gothic Condensed One for headlines, Gochi Hand only for things "written" on a slip. Self-hosted in `src/fonts/`.
 - Motion: GSAP. Each animation explains something: a morning's messages are handled one by one until only the ones that need a person are left, the copies show who gets what, the timeline follows one student to the next course, by hand and with the system. Plays once, can be replayed or skipped, respects reduced motion. Don't add scroll fade-ins.
-- Team shown on the site: Maya (AI assistant, always described as software) and Adin (manager). Never present invented people as real staff.
+- There is no team section and no list of our other products on the site (removed 25 Dec 2026). Wherever Maya appears, she is described as an AI assistant. Never present invented people as real staff.
 - Copy: British spelling, plain words, no prices for our service, British "counsellor" and "enrolment", no promised results, sample data labelled as made up.
 
 ---

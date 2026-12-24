@@ -81,15 +81,6 @@ body:has(.site) { background: #121a63; }
 .later { display: grid; gap: 16px; padding-top: 14px; }
 .copies > .note { margin-top: 28px; }
 
-/* Already built */
-.built { display: grid; gap: 28px; padding: 0 var(--gutter) 104px; background: var(--white); }
-.built > div > div { padding: 20px 0 22px; border-top: var(--rule) solid var(--ink); }
-.built h3 { font-family: var(--font-condensed), sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; }
-.built p { max-width: 40em; }
-.built > div > div:last-child { border-bottom: var(--rule) solid var(--ink); }
-.built .memberNote { width: fit-content; margin-top: 14px; padding: 12px 18px 14px; background: var(--yellow); border: var(--rule) solid var(--ink); font-family: var(--font-hand), cursive; font-size: 22px; line-height: 1.25; transform: rotate(-1deg); }
-.built .note { padding-top: 16px; border-top: var(--rule) solid var(--ink); max-width: none; }
-
 /* Who does what */
 .duties { padding: 96px var(--gutter) 104px; background: var(--white); }
 .duties table { width: 100%; margin-top: 32px; border-collapse: collapse; text-align: left; border-top: var(--rule) solid var(--ink); }
@@ -155,7 +146,6 @@ body:has(.site) { background: #121a63; }
   .intro p { max-width: none; margin-bottom: 0; }
   .intro .button { display: none; }
   .header .navButton { display: inline-flex; padding: 0 20px; background: var(--fill, var(--ink)); color: var(--on-fill, var(--white)); font-weight: 700; transition: background-color 700ms, color 700ms; }
-  .built { grid-template-columns: 1fr 1.6fr; gap: 64px; }
   .duties thead { position: static; width: auto; height: auto; clip-path: none; }
   .duties tr { grid-template-columns: 1fr 1.25fr 0.9fr; gap: 32px; align-items: baseline; }
   .duties thead tr { padding: 12px 0; }
