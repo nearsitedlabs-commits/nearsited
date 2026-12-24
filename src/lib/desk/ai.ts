@@ -41,6 +41,8 @@ coming: will come to a class
 person: wants to speak to a person or get a call
 complaint: unhappy about something
 stop: wants no more messages
+who: asks who is writing, or whether this is a robot
+change: wants to change their class, day or course
 thanks: only thanks
 yes: only agrees
 happy: says the course was good
@@ -118,7 +120,7 @@ export function tidy(raw: unknown, institute: Institute): Meaning {
   };
 }
 
-const PERSON = ["refund", "complaint", "person", "discount", "delay"] as const;
+const PERSON = ["refund", "complaint", "person", "discount", "delay", "change"] as const;
 /** The word rules can only make the AI more careful: a stop, a complaint or a refund they spot is never dropped. */
 export function combine(rules: Meaning, ai: Meaning): Meaning {
   if (rules.intents.includes("stop")) return { ...rules, language: ai.language };

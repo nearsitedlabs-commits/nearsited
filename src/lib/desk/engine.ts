@@ -32,7 +32,7 @@ function feeText(institute: Institute, course?: Course) {
 function dateLine(desk: Desk, s: Student) {
   const line = (slot: "weekend" | "evening") => dateText(nextStart(desk.now, slot));
   if (s.slot) return `The next ${s.slot === "weekend" ? "Saturday" : "evening"} class starts on ${line(s.slot)}. It’s on ${SLOTS[s.slot].days}.`;
-  return `The next Saturday class starts on ${line("weekend")}, and the next evening class on ${line("evening")}.`;
+  return `Saturday classes run from 10am to 1pm, and the next one starts on ${line("weekend")}. Evening classes are on Mondays and Wednesdays, 6:30pm to 8pm, and the next one starts on ${line("evening")}.`;
 }
 const half = (fee: number) => [Math.ceil(fee / 2), Math.floor(fee / 2)] as const;
 const HALVES = "You can pay in two parts: half to hold your seat and half two weeks after the first class.";
@@ -78,8 +78,9 @@ function answer(desk: Desk, s: Student, m: Meaning, text: string): { text: strin
     s.handed = true;
     if (is("refund")) { need(desk, s, "Decide on a refund"); return { text: `I can’t decide on refunds, so I’ve passed this to the manager. Someone will contact you ${when}.${review}` }; }
     if (is("complaint")) { need(desk, s, "Call about a complaint"); return { text: `I’m sorry to hear that. I’ve told the manager, and someone will contact you ${when}.${review}` }; }
-    need(desk, s, "Call them");
-    return { text: `Of course. Someone will call you ${when}, and they’ll have this chat in front of them.` };
+    const time = /\b(tomorrow|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|after|before|at)\b.*\d|\d ?(am|pm)\b|\btomorrow\b/i.test(text);
+    need(desk, s, time ? `Call them: “${text.slice(0, 80)}”` : "Call them");
+    return { text: time ? "Of course. I’ve passed that on, with the time you asked for. They’ll have this chat in front of them." : `Of course. Someone will call you ${when}, and they’ll have this chat in front of them.` };
   }
   if (is("absent")) {
     s.asked = undefined;
@@ -90,6 +91,11 @@ function answer(desk: Desk, s: Student, m: Meaning, text: string): { text: strin
     s.asked = undefined;
     s.came = "yes";
     return { text: s.start ? `Great. See you on ${dayName(s.start)} at ${clockText(s.start)}.` : "Great. See you in class." };
+  }
+  if (is("change")) {
+    need(desk, s, `Wants to change something: “${text.slice(0, 80)}”`);
+    if (s.stage === "enrolled" || s.stage === "joining") return { text: `I’ve asked the team to look at that. Someone will write to you ${when}. Your seat stays as it is until then.` };
+    return { text: `I’ve asked the team, and someone will write to you ${when}.` };
   }
   if (is("which")) {
     s.asked = "goal";
@@ -121,6 +127,7 @@ function answer(desk: Desk, s: Student, m: Meaning, text: string): { text: strin
 
   const out: string[] = [];
   let info = false;
+  if (is("who")) out.push(`I’m the AI assistant at ${desk.institute.name}, so I’m software, not a person. If you’d like a person, just ask.`);
   if (is("discount")) { need(desk, s, "Decide on a discount"); out.push(`I can’t change the fee myself, so I’ve asked the team. Someone will tell you ${when}.`); if (c && s.stage === "asking") out.push(partsText(c)); }
   if (is("delay")) { if (s.jobs.some((j) => j.kind === "fee-late" || j.kind === "fee-due")) { drop(s, ["fee-due"]); plan(s, "fee-late", atTime(desk.now, 8, 10)); } need(desk, s, "Say yes or no to paying later"); out.push(`I can’t move the date myself, so I’ve asked the team. Someone will tell you ${when}.`); }
   if (is("courses")) { out.push(`We have ${join(desk.institute.courses.map((x) => `${x.name} (${money(x.fee)})`))}.`); if (!m.course && s.stage === "asking") { s.asked = "course"; return { text: [...out, "Which one would you like to know about?"].join(" ") }; } }
@@ -129,7 +136,6 @@ function answer(desk: Desk, s: Student, m: Meaning, text: string): { text: strin
   if (is("dates") && !(is("join") && c && s.slot)) { out.push(s.stage === "enrolled" && s.start ? `Your first class is on ${dateText(s.start)} at ${clockText(s.start)}.` : dateLine(desk, s)); info = true; }
   if (is("instalments") && !is("discount")) { out.push(c ? partsText(c) : HALVES); info = true; }
   if (is("fact")) for (const f of desk.institute.facts) if (m.facts?.includes(f.id)) { out.push(f.answer); info = true; }
-  if (info && is("unknown")) { need(desk, s, askTeam(text)); out.push("I’m not sure about the other part, so I’ve asked the team."); }
   if (is("trial") || (asked === "trial" && is("yes"))) {
     need(desk, s, "Pick a day for a free trial class");
     s.asked = undefined;
@@ -140,7 +146,12 @@ function answer(desk: Desk, s: Student, m: Meaning, text: string): { text: strin
 
   if (s.stage === "enrolled" || s.stage === "joining" || s.stage === "finished") {
     const due = unpaid(s);
-    if (is("pay") && due) return { text: `Here’s your link for ${money(due.amount)}. If you’ve already paid another way, tell me and the team will check.`, pay: due.amount };
+    if (is("join") && m.course && m.course !== s.course) {
+      const more = desk.institute.courses.find((x) => x.id === m.course);
+      need(desk, s, `Wants another course: ${more?.name}`);
+      return { text: `Great! I’ve told the team you’d like ${more?.name} too. Someone will write to you ${when}.` };
+    }
+    if (is("pay") && due) return { text: `Your next payment is ${money(due.amount)}, due on ${dateText(due.due)}. Here’s the link. If you’ve already paid another way, tell me and the team will check.`, pay: due.amount };
     if (is("pay") && !due) return { text: "You’ve paid everything, thank you. If something looks wrong, tell me and the team will check." };
     if (asked === "next" && (is("yes") || is("join") || is("hello") || info)) {
       s.stage = "asking"; Object.assign(s, { course: m.course, slot: m.slot, start: undefined, payments: [], came: undefined });
@@ -196,7 +207,10 @@ export function receive(before: Desk, id: string, text: string, m: Meaning): Des
   if (s.handed) { need(desk, s, "Reply to a new message"); return desk; }
 
   const out = answer(desk, s, m, text);
-  if (out) say(desk, s, hello ? `${hi(s)}! I’m the AI assistant at ${desk.institute.name}. ${out.text.replace(/^(Great! )/, "")}` : out.text, out.pay ? { pay: out.pay } : {});
+  // Two questions, one understood: answer that one and pass the other on.
+  if (out && !s.handed && m.intents.includes("unknown") && !s.needs.some((n) => n.what === askTeam(text))) { need(desk, s, askTeam(text)); out.text += " I wasn’t sure about the rest, so I’ve asked the team."; }
+  const introduced = out?.text.startsWith("I’m the AI assistant");
+  if (out) say(desk, s, hello && introduced ? `${hi(s)}! ${out.text}` : hello ? `${hi(s)}! I’m the AI assistant at ${desk.institute.name}. ${out.text.replace(/^(Great! )/, "")}` : out.text, out.pay ? { pay: out.pay } : {});
   planAsk(desk, s);
   return desk;
 }

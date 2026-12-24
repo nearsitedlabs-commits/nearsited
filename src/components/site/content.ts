@@ -12,7 +12,7 @@ export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIC
 /** The parts of the system. An institute can take all of them or only some. */
 export const PARTS = [
   { name: "Enquiries", text: "WhatsApp and email answered, all in one list. Instagram and missed calls too, if your setup allows it" },
-  { name: "Follow-ups", text: "People who went quiet are asked again, politely, until they say yes or no" },
+  { name: "Follow-ups", text: "People who went quiet are asked again, politely, and never more than twice" },
   { name: "Enrolment", text: "Forms, documents, seat booking and the payment link" },
   { name: "Fees", text: "Instalment reminders, receipts and a list of who owes what" },
   { name: "Classes", text: "Reminders, timetable changes and an attendance list. Recordings too, for online classes" },

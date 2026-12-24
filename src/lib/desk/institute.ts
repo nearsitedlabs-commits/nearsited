@@ -46,10 +46,12 @@ export const SAMPLE: Institute = {
     { id: "parking", words: ["parking", "park my car", "park the car"], answer: "There’s paid parking on the street and a car park behind the building." },
     { id: "certificate", words: ["certificate", "certification", "khda", "attest", "attested", "recognised", "recognized"], answer: "You get our certificate when you finish the course. If you need it attested, the team can explain how that works." },
     { id: "online", words: ["online", "zoom", "from home", "remote", "virtual"], answer: "All our classes are in person at the moment." },
-    { id: "hours", words: ["opening hours", "open today", "are you open", "open now", "what time do you open", "timing of office"], answer: "The office is open Monday to Saturday, 9am to 7pm." },
+    { id: "hours", words: ["opening hours", "open today", "are you open", "open now", "what time do you open", "what time do you close", "timing of office"], answer: "The office is open Monday to Saturday, 9am to 7pm." },
     { id: "size", words: ["how many students", "class size", "group size", "how many people"], answer: "There are up to 14 students in a class." },
+    { id: "paying", words: ["card", "cash", "tabby", "tamara", "bank transfer", "apple pay"], answer: "You can pay by card with a payment link, by bank transfer, or in cash at the office." },
+    { id: "exam", words: ["exam", "exam fee", "test fee"], answer: "The fee covers the classes. An official exam is booked and paid for separately." },
     { id: "level", words: ["level", "requirement", "requirements", "qualification", "experience", "beginner", "beginners", "basics", "do i need"], answer: "You don’t need any experience. We do a short level check before the first class." },
-    { id: "bring", words: ["bring", "laptop", "books", "materials"], answer: "Bring a notebook and a pen. We give you everything else." },
+    { id: "bring", words: ["what should i bring", "what do i bring", "to bring", "need to bring", "laptop", "books", "materials"], answer: "Bring a notebook and a pen. We give you everything else." },
   ],
 };
 

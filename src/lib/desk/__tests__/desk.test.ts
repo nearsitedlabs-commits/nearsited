@@ -22,6 +22,19 @@ describe("understanding", () => {
     ["do you teach underwater basket weaving", ["unknown"]], ["hi", ["hello"]], ["Can I get a trial class?", ["trial"]],
   ];
   it.each(cases)("%s", (text, intents) => { expect(understand(text, SAMPLE).intents.sort()).toEqual([...intents].sort()); });
+  it("asks a person about anything it only half understands", () => {
+    for (const t of ["whats the difference between autocad 2d and 3d", "what do i learn in autocad", "ielts academic or general?", "I want to book for 3 people", "can my wife also join with me", "I am a trainer looking for job", "can i bring a friend"]) expect([t, understand(t, SAMPLE).intents]).toEqual([t, ["unknown"]]);
+    for (const t of ["IELTS", "hi, I'm interested in the IELTS course", "ielts evening"]) expect([t, understand(t, SAMPLE).intents]).toEqual([t, ["hello"]]);
+    expect(understand("can i change to evening", SAMPLE)).toMatchObject({ intents: ["change"], slot: undefined });
+  });
+  it("reads everyday phrasing", () => {
+    const inSlot = tell(fresh(), "ielts fee").students[0];
+    const cases: [string, Intent][] = [["good evening sir what is course fee", "fee"], ["evening is better for me", "hello"], ["no weekend", "hello"], ["Do u have class on weekend", "dates"], ["ur price is very high", "no"], ["pls share details", "fee"], ["what should i bring", "fact"], ["when next batch start and what is the timing", "dates"]];
+    for (const [t, want] of cases) expect([t, understand(t, SAMPLE, inSlot).intents[0]]).toEqual([t, want]);
+    expect(last(tell(fresh(), "call me tomorrow at 4pm please")).text).toContain("the time you asked for");
+  });
+  it("introduces itself once", () => { expect(last(tell(fresh(), "are you a robot?")).text.match(/AI assistant/g)?.length).toBe(1); });
+  it("says it's an AI when asked", () => { expect(last(tell(fresh(), "how much is ielts", "are you a robot?")).text).toContain("software, not a person"); });
   it("reads names and emails", () => {
     const s = { ...newStudent("x", NOW), asked: "details" as const };
     expect(understand("Sara Khan, sara.k@example.com", SAMPLE, s)).toMatchObject({ name: "Sara Khan", email: "sara.k@example.com" });
@@ -114,6 +127,11 @@ describe("smaller things", () => {
   it("answers two questions at once", () => {
     const text = last(tell(fresh(), "ielts", "do you have parking and is there a certificate?")).text;
     expect(text).toContain("parking"); expect(text).toContain("certificate");
+  });
+  it("passes on the half it didn't understand", () => {
+    const d = receive(tell(fresh(), "ielts"), "you", "how much is it and is the trainer from the UK?", { intents: ["fee", "unknown"] });
+    expect(last(d).text).toContain("AED 1,400"); expect(last(d).text).toContain("I’ve asked the team");
+    expect(you(d).needs.length).toBe(1);
   });
   it("waits for the team before chasing someone who asked to pay later", () => {
     let d = pay(tell(fresh(), "ielts evening", "join", "Rahul Dev r@x.com"), "you");

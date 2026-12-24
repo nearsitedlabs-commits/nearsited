@@ -6,7 +6,7 @@ export type Institute = { name: string; area: string; courses: Course[]; facts: 
 
 export const INTENTS = [
   "hello", "courses", "fee", "dates", "length", "which", "fact", "instalments", "join", "think", "no", "details", "pay",
-  "absent", "coming", "trial", "person", "complaint", "discount", "refund", "delay", "stop", "thanks", "yes", "happy", "unknown",
+  "absent", "coming", "trial", "person", "complaint", "discount", "refund", "delay", "stop", "who", "change", "thanks", "yes", "happy", "unknown",
 ] as const;
 export type Intent = (typeof INTENTS)[number];
 export type Reason = "fee" | "timing" | "elsewhere" | "other";

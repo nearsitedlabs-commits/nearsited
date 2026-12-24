@@ -34,7 +34,7 @@ function isTrustedOrigin(request: NextRequest): boolean {
   const extra = process.env.CSRF_ALLOWED_ORIGINS;
   if (extra) {
     const allowed = extra.split(",").map((s) => s.trim().replace(/\/+$/, ""));
-    if (allowed.some((a) => origin.startsWith(a))) return true;
+    if (allowed.includes(origin)) return true;
   }
 
   return false;
