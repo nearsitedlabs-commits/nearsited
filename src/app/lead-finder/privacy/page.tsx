@@ -184,14 +184,14 @@ export default function PrivacyPage() {
         </LegalSubSection>
 
         <LegalSubSection heading="6.2 UAE users (PDPL)">
-          <p>If you are in the UAE, the Personal Data Protection Law 2021 applies. You have the right to access, correct, and request deletion of your personal data. Contact us at nearsitedlabs@gmail.com to exercise these rights. We will respond within 30 days.</p>
+          <p>If you are in the UAE, the Personal Data Protection Law 2021 applies. You have the right to access, correct, and request deletion of your personal data. Contact us at maya@nearsited.io to exercise these rights. We will respond within 30 days.</p>
         </LegalSubSection>
 
         <LegalSubSection heading="6.3 California users (CCPA)">
-          <p>We do not sell personal information as defined by the CCPA. California residents have the right to know what personal information we collect, request its deletion, and opt out of any sale (there is none). To exercise these rights, email <a href="mailto:nearsitedlabs@gmail.com" className="text-[var(--color-accent)] hover:underline">nearsitedlabs@gmail.com</a>.</p>
+          <p>We do not sell personal information as defined by the CCPA. California residents have the right to know what personal information we collect, request its deletion, and opt out of any sale (there is none). To exercise these rights, email <a href="mailto:maya@nearsited.io" className="text-[var(--color-accent)] hover:underline">maya@nearsited.io</a>.</p>
         </LegalSubSection>
 
-        <p className="mt-4">To exercise any of these rights, email <a href="mailto:nearsitedlabs@gmail.com" className="text-[var(--color-accent)] hover:underline">nearsitedlabs@gmail.com</a>. We will respond within 30 days. Account deletion is available immediately from your account settings.</p>
+        <p className="mt-4">To exercise any of these rights, email <a href="mailto:maya@nearsited.io" className="text-[var(--color-accent)] hover:underline">maya@nearsited.io</a>. We will respond within 30 days. Account deletion is available immediately from your account settings.</p>
       </LegalSection>
 
       <LegalSection id="international" heading="7. International Transfers">
@@ -213,7 +213,7 @@ export default function PrivacyPage() {
       <div className="border-t border-[var(--color-border-subtle)] pt-8">
         <p className="text-base lg:text-body text-[var(--color-text-secondary)]">
           <strong className="text-[var(--color-text-primary)]">Privacy questions or data requests?</strong>{" "}
-          Email <a href="mailto:nearsitedlabs@gmail.com" className="text-[var(--color-accent)] hover:underline">nearsitedlabs@gmail.com</a> — we aim to respond within 2 business days.
+          Email <a href="mailto:maya@nearsited.io" className="text-[var(--color-accent)] hover:underline">maya@nearsited.io</a> — we aim to respond within 2 business days.
         </p>
         <p className="mt-3 text-base lg:text-body text-[var(--color-text-secondary)]">
           See also:{" "}

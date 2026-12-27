@@ -29,10 +29,10 @@ export function ErrorState({ description, onRetry, className }: ErrorStateProps)
           </button>
         )}
         <a
-          href="mailto:nearsitedlabs@gmail.com"
+          href="mailto:maya@nearsited.io"
           className="text-[11px] text-[var(--color-text-tertiary)] hover:underline"
         >
-          nearsitedlabs@gmail.com
+          maya@nearsited.io
         </a>
       </div>
     </div>

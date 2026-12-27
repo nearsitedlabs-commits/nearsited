@@ -2,7 +2,7 @@
 export const CONTACT = {
   whatsapp: "971527966126",
   /** Switch to an @nearsited.io address once that mailbox exists. */
-  email: "nearsitedlabs@gmail.com",
+  email: "maya@nearsited.io",
 } as const;
 
 export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(

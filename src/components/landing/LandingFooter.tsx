@@ -136,7 +136,7 @@ export function LandingFooter() {
             <div className="mb-4 text-[0.7rem] uppercase tracking-[0.12em] text-[var(--color-text-tertiary)]">Company</div>
             <ul className="space-y-3 text-sm text-[var(--color-text-tertiary)]">
               <li><Link href="/#story" className="transition [@media(hover:hover)]:hover:text-[var(--color-text-primary)]">About</Link></li>
-              <li><a href="mailto:nearsitedlabs@gmail.com" className="transition [@media(hover:hover)]:hover:text-[var(--color-text-primary)]">Contact</a></li>
+              <li><a href="mailto:maya@nearsited.io" className="transition [@media(hover:hover)]:hover:text-[var(--color-text-primary)]">Contact</a></li>
             </ul>
           </div>
           <div>

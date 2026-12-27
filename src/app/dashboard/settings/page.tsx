@@ -883,7 +883,7 @@ export default function SettingsPage() {
             </p>
             <p className="mt-3 text-xs text-[var(--color-text-tertiary)]">
               If you experience issues with discovery, audits, or pitch generation, contact{" "}
-              <a href="mailto:nearsitedlabs@gmail.com" className="text-[var(--color-accent)] hover:underline">nearsitedlabs@gmail.com</a>.
+              <a href="mailto:maya@nearsited.io" className="text-[var(--color-accent)] hover:underline">maya@nearsited.io</a>.
             </p>
           </div>
         </FadeUp>

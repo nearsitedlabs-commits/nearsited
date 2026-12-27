@@ -237,7 +237,7 @@ export default function PricingPage() {
               <div className="flex items-center gap-6">
                 <button onClick={() => navigate("/")} className="transition hover:text-[var(--text-primary)]">Home</button>
                 <button onClick={() => navigate("/pricing")} className="transition hover:text-[var(--text-primary)]">Pricing</button>
-                <a href="mailto:nearsitedlabs@gmail.com" className="transition hover:text-[var(--text-primary)]">Contact</a>
+                <a href="mailto:maya@nearsited.io" className="transition hover:text-[var(--text-primary)]">Contact</a>
               </div>
             </div>
           </footer>

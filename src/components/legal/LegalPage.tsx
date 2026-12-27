@@ -125,10 +125,10 @@ export function LegalPage({ title, lastUpdated, dateModified = "2026-06-08", toc
               <p className="text-sm text-[var(--color-text-secondary)]">
                 Questions?{" "}
                 <a
-                  href="mailto:nearsitedlabs@gmail.com"
+                  href="mailto:maya@nearsited.io"
                   className="text-[var(--color-accent)] hover:underline"
                 >
-                  nearsitedlabs@gmail.com
+                  maya@nearsited.io
                 </a>
               </p>
             </div>

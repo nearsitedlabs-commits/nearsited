@@ -41,7 +41,7 @@ export default function TermsPage() {
           <li>You must provide accurate information. We reserve the right to suspend accounts where information is found to be false.</li>
           <li>One account per person. Creating multiple accounts to circumvent free-tier limits is a breach of these Terms.</li>
           <li>You are responsible for maintaining the confidentiality of your credentials. All activity under your account is your responsibility.</li>
-          <li>Notify us immediately at nearsitedlabs@gmail.com if you suspect unauthorised access.</li>
+          <li>Notify us immediately at maya@nearsited.io if you suspect unauthorised access.</li>
         </ul>
       </LegalSection>
 
@@ -87,7 +87,7 @@ export default function TermsPage() {
 
       <LegalSection id="refunds" heading="5. Refund Policy">
         <p>
-          We offer a 14-day money-back guarantee on the first payment for any paid plan. If the service does not work as described, email <a href="mailto:nearsitedlabs@gmail.com" className="text-[var(--color-accent)] hover:underline">nearsitedlabs@gmail.com</a> within 14 days of your first charge and we will refund the full amount, no questions asked.
+          We offer a 14-day money-back guarantee on the first payment for any paid plan. If the service does not work as described, email <a href="mailto:maya@nearsited.io" className="text-[var(--color-accent)] hover:underline">maya@nearsited.io</a> within 14 days of your first charge and we will refund the full amount, no questions asked.
         </p>
         <p>
           Refunds are not available for second or subsequent billing periods, annual plans after 14 days, or free-tier accounts (no charge was made).
@@ -177,7 +177,7 @@ export default function TermsPage() {
       <div className="border-t border-[var(--color-border-subtle)] pt-8">
         <p className="text-base lg:text-body text-[var(--color-text-secondary)]">
           <strong className="text-[var(--color-text-primary)]">Questions about these Terms?</strong>{" "}
-          Email <a href="mailto:nearsitedlabs@gmail.com" className="text-[var(--color-accent)] hover:underline">nearsitedlabs@gmail.com</a> — we aim to respond within 2 business days.
+          Email <a href="mailto:maya@nearsited.io" className="text-[var(--color-accent)] hover:underline">maya@nearsited.io</a> — we aim to respond within 2 business days.
         </p>
         <p className="mt-3 text-base lg:text-body text-[var(--color-text-secondary)]">
           See also:{" "}
