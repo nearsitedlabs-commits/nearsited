@@ -71,7 +71,7 @@ export function Demo({ start }: { start: Details }) {
           </div>
         </div>
       )}
-      <p className={s.note}>No real messages are sent, and closing the page clears the demo. Google’s AI helps read what you type, so please don’t use real people’s details. Every fee and date comes from the price list, never from the AI.</p>
+      <p className={s.note}>No real messages are sent, and closing the page clears the demo. An AI helps read what you type, so please don’t use real people’s details. Every fee and date comes from the price list, never from the AI.</p>
       {d.owner && d.by && <p className={s.note}><b>Only you see this line:</b> {d.by === "ai" ? "the AI is reading the messages." : "the AI didn’t answer, so the simple word rules are reading. English still works, other languages go to the team."}</p>}
     </section>
   );

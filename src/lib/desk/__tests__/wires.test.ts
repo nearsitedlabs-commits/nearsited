@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { combine, readWithAI, sameNumbers, tidy } from "../ai";
+import { aiPass, combine, readWithAI, sameNumbers, tidy } from "../ai";
 import { hasKey } from "../access";
 import { SAMPLE } from "../institute";
 import type { Desk } from "../types";
@@ -26,14 +26,24 @@ describe("the AI's labels", () => {
   });
 });
 
-describe("when Google changes something", () => {
-  it("asks again without the schema, then still checks every label", async () => {
+describe("when the AI service refuses an option", () => {
+  it("asks again without the extras, then still checks every label", async () => {
     const calls: string[] = [];
-    vi.stubGlobal("fetch", async (_: string, init: { body: string }) => { calls.push(init.body); return calls.length === 1 ? new Response("bad schema", { status: 400 }) : Response.json({ candidates: [{ content: { parts: [{ text: '```json\n{"intents":["fee","nonsense"],"course":"ielts","language":"Arabic"}\n```' }] } }] }); });
+    vi.stubGlobal("fetch", async (_: string, init: { body: string }) => { calls.push(init.body); return calls.length === 1 ? new Response("bad schema", { status: 400 }) : Response.json({ choices: [{ message: { content: '```json\n{"intents":["fee","nonsense"],"course":"ielts","language":"Arabic"}\n```' } }] }); });
     const m = await readWithAI("k", "كم السعر؟", SAMPLE, { stage: "asking" }, "");
     vi.unstubAllGlobals();
     expect(calls.length).toBe(2);
+    expect(calls[0]).toContain("json_schema"); expect(calls[1]).not.toContain("json_schema");
+    for (const c of calls) expect(JSON.parse(c).providerOptions.gateway.disallowPromptTraining).toBe(true);
     expect(m).toMatchObject({ intents: ["fee"], course: "ielts", language: "Arabic" });
+  });
+});
+
+describe("the pass for the AI", () => {
+  it("comes from Vercel's request, unless a key is set", () => {
+    const none = {} as NodeJS.ProcessEnv, h = new Headers({ "x-vercel-oidc-token": "pass" });
+    expect(aiPass(h, none)).toBe("pass"); expect(aiPass(new Headers(), none)).toBeUndefined();
+    expect(aiPass(h, { AI_GATEWAY_API_KEY: "key" } as unknown as NodeJS.ProcessEnv)).toBe("key");
   });
 });
 

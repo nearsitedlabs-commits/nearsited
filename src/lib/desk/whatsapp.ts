@@ -11,7 +11,7 @@ export type Settings = { token: string; phoneId: string; secret: string; verify:
 export function settings(env: NodeJS.ProcessEnv = process.env): Settings | undefined {
   const { WHATSAPP_TOKEN: token, WHATSAPP_PHONE_NUMBER_ID: phoneId, WHATSAPP_APP_SECRET: secret, WHATSAPP_VERIFY_TOKEN: verify } = env;
   if (!token || !phoneId || !secret || !verify) return;
-  return { token, phoneId, secret, verify, ai: env.GEMINI_API_KEY, graph: env.WHATSAPP_GRAPH_URL ?? "https://graph.facebook.com/v27.0" };
+  return { token, phoneId, secret, verify, graph: env.WHATSAPP_GRAPH_URL ?? "https://graph.facebook.com/v27.0" };
 }
 
 export const same = (a: string, b: string) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };

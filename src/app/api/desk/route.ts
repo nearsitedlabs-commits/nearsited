@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { mayUseAI } from "@/lib/desk/access";
-import { combine, readWithAI, translate } from "@/lib/desk/ai";
+import { aiPass, combine, readWithAI, translate } from "@/lib/desk/ai";
 import { newStudent } from "@/lib/desk/engine";
 import { withDetails } from "@/lib/desk/institute";
 import type { Student } from "@/lib/desk/types";
@@ -24,7 +24,7 @@ const Body = z.discriminatedUnion("do", [
 export async function POST(request: NextRequest) {
   const body = Body.safeParse(await request.json().catch(() => null));
   if (!body.success) return NextResponse.json({ error: "Bad request" }, { status: 400 });
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = aiPass(request.headers);
   const ai = Boolean(apiKey) && (await mayUseAI(request, request.headers.get("x-demo-key")));
 
   if (body.data.do === "translate") {

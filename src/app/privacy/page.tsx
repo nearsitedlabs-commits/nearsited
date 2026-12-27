@@ -21,15 +21,15 @@ export default function PrivacyPage() {
       <p>Emails signed “Maya” are drafted with AI help. A person reads and approves each one before it’s sent. We keep a note of when we wrote to you and whether you replied, so we don’t bother you twice.</p>
       <h2>On this website</h2>
       <p>There are no accounts and no advertising or tracking cookies on the pages about our work. What you tap on the example page stays in your browser.</p>
-      <p>On the demo page, what you type goes to our server and to Google’s Gemini AI, which works out what it means. We don’t save it. Google may use it to improve its products, so please don’t type real people’s details there.</p>
+      <p>On the demo page, what you type goes to our server and to an AI by OpenAI, through Vercel. It works out what you mean. We don’t save it, and we only allow AI companies that don’t train on it. Still, please don’t type real people’s details there.</p>
       <h2>If we build something for you</h2>
       <p>Your students’ details belong to you. Before we start, a written agreement says what the system stores, where, who can see it, and how it’s deleted when you leave.</p>
       <h2>Who helps us run this</h2>
       <ul>
-        <li><b>Vercel</b>Hosts this website, and keeps short technical logs of visits.</li>
+        <li><b>Vercel</b>Hosts this website, passes demo messages to the AI, and keeps short technical logs of visits.</li>
         <li><b>WhatsApp, Lark and Gmail</b>Carry and keep the messages between us.</li>
         <li><b>Claude, by Anthropic</b>Helps draft our answers to emails.</li>
-        <li><b>Google Gemini</b>Reads what’s typed on the demo page.</li>
+        <li><b>OpenAI</b>Reads what’s typed on the demo page.</li>
       </ul>
       <h2>Your choice</h2>
       <p>To see, correct or delete what we have about you, email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>

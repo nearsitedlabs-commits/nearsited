@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { cleanGeminiJson, GEMINI_URL } from "@/lib/gemini";
+import { cleanGeminiJson as cleanJson } from "@/lib/gemini";
 import type { Institute, Meaning, Student } from "./types";
 import { INTENTS } from "./types";
 import { EMAIL } from "./understand";
@@ -62,27 +62,40 @@ const schema = (institute: Institute) => ({
     reason: { type: "string", enum: ["", "fee", "timing", "elsewhere", "other"], description: "Why they said no" },
     language: { type: "string", description: "English name of the language they wrote in, such as English, Arabic or Hindi. For Hindi in Latin letters, say Hindi in Latin letters." },
   },
-  required: ["intents", "language"],
+  // OpenAI wants every key listed. Empty text means "not given".
+  required: ["intents", "course", "slot", "facts", "name", "email", "goal", "reason", "language"],
+  additionalProperties: false,
 });
 
-async function ask(key: string, prompt: string, shape: object | undefined, ms: number): Promise<string> {
-  const deadline = AbortSignal.timeout(ms);
-  const call = (strict: boolean) => fetch(GEMINI_URL, {
+const GATEWAY = "https://ai-gateway.vercel.sh/v1/chat/completions";
+// On the free credit list (27 Dec 2026). Claude Haiku 5.5 is cheaper but needs bought credit.
+export const MODEL = "openai/gpt-5.4-nano";
+
+/** Vercel gives every request to the live site a short-lived pass for its AI service, so there's no key to keep. On a laptop, set AI_GATEWAY_API_KEY. */
+export const aiPass = (headers: Headers, env: NodeJS.ProcessEnv = process.env): string | undefined =>
+  env.AI_GATEWAY_API_KEY?.trim() || headers.get("x-vercel-oidc-token") || env.VERCEL_OIDC_TOKEN?.trim() || undefined;
+
+async function ask(pass: string, prompt: string, shape: object | undefined, ms: number): Promise<string> {
+  const signal = AbortSignal.timeout(ms);
+  const call = (full: boolean) => fetch(GATEWAY, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${pass}` },
     body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      ...(shape && strict ? { generationConfig: { responseMimeType: "application/json", responseJsonSchema: shape } } : {}),
+      model: MODEL, max_tokens: 1000, stream: false,
+      messages: [{ role: "user", content: prompt }],
+      // Only companies that don't train their AI on what students write.
+      providerOptions: { gateway: { disallowPromptTraining: true } },
+      ...(full ? { reasoning: { effort: "none" } } : {}),
+      ...(full && shape ? { response_format: { type: "json_schema", json_schema: { name: "labels", strict: true, schema: shape } } } : {}),
     }),
-    signal: deadline,
+    signal,
   });
   let response = await call(true);
-  // If Google ever changes how a schema is sent, ask once more without it. tidy() checks the labels either way.
-  if (response.status === 400 && shape) response = await call(false);
-  if (!response.ok) throw new Error(`Gemini ${response.status}: ${(await response.text()).slice(0, 200)}`);
-  const data = await response.json();
-  const text = data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("");
-  if (!text) throw new Error("Gemini sent no text");
+  // If an option is ever refused, ask once more without the extras. tidy() checks the labels either way.
+  if (response.status === 400) response = await call(false);
+  if (!response.ok) throw new Error(`AI ${response.status}: ${(await response.text()).slice(0, 300)}`);
+  const text = (await response.json())?.choices?.[0]?.message?.content;
+  if (typeof text !== "string" || !text.trim()) throw new Error("The AI sent no text");
   return text;
 }
 
@@ -95,8 +108,8 @@ STUDENT IS: ${student.stage}
 LAST QUESTION: ${JSON.stringify(lastQuestion.slice(-300))}
 MESSAGE: ${JSON.stringify(text)}
 
-Reply with JSON only, with these keys: intents (list), course, slot, facts (list), name, email, goal, reason (fee, timing, elsewhere or other), language. Leave out what doesn't apply.`;
-  return tidy(JSON.parse(cleanGeminiJson(await ask(key, prompt, schema(institute), ms))), institute);
+Reply with JSON only, with these keys: intents (list), course, slot, facts (list), name, email, goal, reason (fee, timing, elsewhere or other), language. Use empty text for what doesn't apply.`;
+  return tidy(JSON.parse(cleanJson(await ask(key, prompt, schema(institute), ms))), institute);
 }
 
 /** Keeps only what's on the lists, whatever the AI sent. */

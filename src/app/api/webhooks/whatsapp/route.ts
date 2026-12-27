@@ -1,5 +1,6 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import type { Desk } from "@/lib/desk/types";
+import { aiPass } from "@/lib/desk/ai";
 import { openRedis } from "@/lib/redis";
 import { handle, letters, same, send, settings, signed, type Store } from "@/lib/desk/whatsapp";
 
@@ -29,8 +30,9 @@ export function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const set = settings();
-  if (!set) return new NextResponse(null, { status: 404 });
+  const found = settings();
+  if (!found) return new NextResponse(null, { status: 404 });
+  const set = { ...found, ai: aiPass(request.headers) };
   const raw = await request.text();
   if (!signed(raw, request.headers.get("x-hub-signature-256"), set.secret)) return new NextResponse(null, { status: 401 });
   let body: unknown;
