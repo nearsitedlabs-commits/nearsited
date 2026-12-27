@@ -86,20 +86,20 @@ export async function readFull(since: number, set: MailSettings): Promise<Arrive
   try {
     await box.connect();
     await eachFolder(box, async (spam) => {
-    const ids = ((await box.search({ since: new Date(since - 86_400_000) }, { uid: true })) || []).slice(spam ? -50 : -200);
-    if (!ids.length) return;
-    for await (const m of box.fetch(ids, { internalDate: true, source: { start: 0, maxLength: 400_000 } }, { uid: true })) {
-      const raw = m.source ?? Buffer.alloc(0), mail = await simpleParser(raw, { skipImageLinks: true }), from = mail.from?.value[0];
-      const failed = /^(mailer-daemon|postmaster)@/i.test(from?.address ?? "") || FAILURE.test(`${from?.name ?? ""} ${mail.subject ?? ""}`);
-      const refs = [mail.inReplyTo ?? "", ...[mail.references ?? []].flat()].join(" ").match(/<[^<>\s]+>/g) ?? [], replyTo = mail.replyTo?.value[0]?.address ?? "";
-      const auto = String(mail.headers.get("auto-submitted") ?? "no"), bulk = String(mail.headers.get("precedence") ?? "");
-      out.push({
-        about: [...new Set(refs)].slice(-20), replyTo,
-        automatic: !/^no\b/i.test(auto) || /auto_reply|bulk|junk|list/i.test(bulk) || mail.headers.has("x-autoreply") || mail.headers.has("list") || AWAY.test(mail.subject ?? ""),
-        id: mail.messageId ?? "", from: from?.address ?? "", name: from?.name ?? "", subject: mail.subject ?? "", text: mail.text ?? "",
-        at: new Date(m.internalDate ?? mail.date ?? Date.now()).getTime(), files: mail.attachments.map((f) => f.filename ?? "").filter(Boolean), ...(failed ? { failure: raw.toString("utf8") } : {}), ...(spam ? { spam } : {}),
-      });
-    }
+      const ids = ((await box.search({ since: new Date(since - 86_400_000) }, { uid: true })) || []).slice(spam ? -50 : -200);
+      if (!ids.length) return;
+      for await (const m of box.fetch(ids, { internalDate: true, source: { start: 0, maxLength: 400_000 } }, { uid: true })) {
+        const raw = m.source ?? Buffer.alloc(0), mail = await simpleParser(raw, { skipImageLinks: true }), from = mail.from?.value[0];
+        const failed = /^(mailer-daemon|postmaster)@/i.test(from?.address ?? "") || FAILURE.test(`${from?.name ?? ""} ${mail.subject ?? ""}`);
+        const refs = [mail.inReplyTo ?? "", ...[mail.references ?? []].flat()].join(" ").match(/<[^<>\s]+>/g) ?? [], replyTo = mail.replyTo?.value[0]?.address ?? "";
+        const auto = String(mail.headers.get("auto-submitted") ?? "no"), bulk = String(mail.headers.get("precedence") ?? "");
+        out.push({
+          about: [...new Set(refs)].slice(-20), replyTo,
+          automatic: !/^no\b/i.test(auto) || /auto_reply|bulk|junk|list/i.test(bulk) || mail.headers.has("x-autoreply") || mail.headers.has("list") || AWAY.test(mail.subject ?? ""),
+          id: mail.messageId ?? "", from: from?.address ?? "", name: from?.name ?? "", subject: mail.subject ?? "", text: mail.text ?? "",
+          at: new Date(m.internalDate ?? mail.date ?? Date.now()).getTime(), files: mail.attachments.map((f) => f.filename ?? "").filter(Boolean), ...(failed ? { failure: raw.toString("utf8") } : {}), ...(spam ? { spam } : {}),
+        });
+      }
     });
     return out;
   } finally { try { await box.logout(); } catch { box.close(); } }
@@ -112,27 +112,27 @@ export async function readInbox(since: number, set: MailSettings): Promise<Incom
   try {
     await box.connect();
     await eachFolder(box, async (spam) => {
-    const found = await box.search({ since: new Date(since - 86_400_000) }, { uid: true });
-    const ids = (found || []).slice(spam ? -50 : -300);
-    if (!ids.length) return;
-    const failed: { uid: number; index: number }[] = [];
-    for await (const m of box.fetch(ids, { envelope: true, internalDate: true, headers: ["references", "auto-submitted", "x-autoreply", "x-auto-response-suppress", "precedence"] }, { uid: true })) {
-      const from = m.envelope?.from?.[0], head = (m.headers?.toString("utf8") ?? "").replace(/\r?\n[ \t]+/g, " "), subject = m.envelope?.subject ?? "";
-      const about = `${m.envelope?.inReplyTo ?? ""} ${/^references:(.*)$/im.exec(head)?.[1] ?? ""}`.match(/<[^<>\s]+>/g) ?? [];
-      const item: Incoming = {
-        from: from?.address ?? "", subject, about, at: new Date(m.internalDate ?? m.envelope?.date ?? Date.now()).getTime(),
-        automatic: /^auto-submitted:\s*(?!no\b)\S/im.test(head) || /^x-autoreply:/im.test(head) || /^precedence:\s*(auto_reply|bulk|junk)/im.test(head) || AWAY.test(subject),
-      };
-      if (/^(mailer-daemon|postmaster)@/i.test(item.from) || (FAILURE.test(`${from?.name ?? ""} ${subject}`) && item.automatic)) failed.push({ uid: m.uid, index: out.length });
-      out.push(item);
-    }
-    for (const f of failed) {
-      const m = await box.fetchOne(String(f.uid), { source: { start: 0, maxLength: 60_000 } }, { uid: true });
-      const raw = m ? m.source?.toString("utf8") ?? "" : "";
-      // "Delayed, still trying" is not a failure.
-      if (/^action:\s*(delayed|delivered|relayed|expanded)/im.test(raw)) { out[f.index].automatic = true; out[f.index].from = ""; }
-      else out[f.index].failure = raw;
-    }
+      const found = await box.search({ since: new Date(since - 86_400_000) }, { uid: true });
+      const ids = (found || []).slice(spam ? -50 : -300);
+      if (!ids.length) return;
+      const failed: { uid: number; index: number }[] = [];
+      for await (const m of box.fetch(ids, { envelope: true, internalDate: true, headers: ["references", "auto-submitted", "x-autoreply", "x-auto-response-suppress", "precedence"] }, { uid: true })) {
+        const from = m.envelope?.from?.[0], head = (m.headers?.toString("utf8") ?? "").replace(/\r?\n[ \t]+/g, " "), subject = m.envelope?.subject ?? "";
+        const about = `${m.envelope?.inReplyTo ?? ""} ${/^references:(.*)$/im.exec(head)?.[1] ?? ""}`.match(/<[^<>\s]+>/g) ?? [];
+        const item: Incoming = {
+          from: from?.address ?? "", subject, about, at: new Date(m.internalDate ?? m.envelope?.date ?? Date.now()).getTime(),
+          automatic: /^auto-submitted:\s*(?!no\b)\S/im.test(head) || /^x-autoreply:/im.test(head) || /^precedence:\s*(auto_reply|bulk|junk)/im.test(head) || AWAY.test(subject),
+        };
+        if (/^(mailer-daemon|postmaster)@/i.test(item.from) || (FAILURE.test(`${from?.name ?? ""} ${subject}`) && item.automatic)) failed.push({ uid: m.uid, index: out.length });
+        out.push(item);
+      }
+      for (const f of failed) {
+        const m = await box.fetchOne(String(f.uid), { source: { start: 0, maxLength: 60_000 } }, { uid: true });
+        const raw = m ? m.source?.toString("utf8") ?? "" : "";
+        // "Delayed, still trying" is not a failure.
+        if (/^action:\s*(delayed|delivered|relayed|expanded)/im.test(raw)) { out[f.index].automatic = true; out[f.index].from = ""; }
+        else out[f.index].failure = raw;
+      }
     });
     return out;
   } finally { try { await box.logout(); } catch { box.close(); } }
