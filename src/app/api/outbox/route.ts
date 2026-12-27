@@ -60,7 +60,8 @@ export async function POST(request: NextRequest) {
     });
     return give({ batch: begun.batch, running: true });
   } catch (error) {
-    console.error("[OUTBOX] Request failed:", error instanceof Error ? error.message : error);
-    return say("The site's storage didn't answer. Nothing new was sent. Try again in a minute.", 502);
+    const cause = (error as { cause?: { code?: string } } | null)?.cause?.code;
+    console.error("[OUTBOX] Request failed:", error instanceof Error ? error.message : error, cause ?? "");
+    return say(cause === "ENOTFOUND" ? "The site's storage no longer exists, so nothing can be sent. Create a new one in Vercel, under Storage." : "The site's storage didn't answer. Nothing new was sent. Try again in a minute.", 502);
   }
 }

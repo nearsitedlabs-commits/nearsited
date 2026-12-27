@@ -12,15 +12,16 @@
  * TTL: 24 hours (well beyond any realistic duplicate delivery window).
  */
 
-import { Redis } from "@upstash/redis";
+import type { Redis } from "@upstash/redis";
+import { openRedis, redisSettings } from "@/lib/redis";
 
 const IDEMPOTENCY_TTL = 86_400; // 24 hours in seconds
 
 let redisClient: Redis | null = null;
 
-if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
+if (redisSettings()) {
   try {
-    redisClient = Redis.fromEnv();
+    redisClient = openRedis();
   } catch (e) {
     console.warn(
       "⚠️  [WEBHOOK_IDEMPOTENCY] Failed to create Redis client — idempotency will be a no-op fallback",

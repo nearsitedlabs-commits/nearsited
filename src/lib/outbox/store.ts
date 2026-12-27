@@ -1,4 +1,4 @@
-import { Redis } from "@upstash/redis";
+import { openRedis } from "@/lib/redis";
 
 export type Store = {
   get<T>(key: string): Promise<T | null>;
@@ -11,8 +11,8 @@ export type Store = {
 
 /** Without storage nothing is sent: we couldn't tell who has already had an email. */
 export function openStore(): Store | null {
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) return null;
-  const redis = Redis.fromEnv();
+  const redis = openRedis();
+  if (!redis) return null;
   const k = (key: string) => `outbox:${key}`;
   return {
     get: (key) => redis.get(k(key)),

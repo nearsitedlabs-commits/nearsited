@@ -1,6 +1,7 @@
 import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import type { Redis } from "@upstash/redis";
 import { NextRequest } from "next/server";
+import { openRedis, redisSettings } from "@/lib/redis";
 
 // ── No-op fallback for when Redis is unreachable ─────────────────────────────
 // Instead of crashing, rate limiting degrades gracefully (allows all requests).
@@ -8,9 +9,9 @@ const FALLBACK_LIMIT = { success: true, limit: Infinity, remaining: Infinity, re
 
 // ── Redis client with error resilience ───────────────────────────────────────
 let redisClient: Redis | null = null;
-if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
+if (redisSettings()) {
   try {
-    redisClient = Redis.fromEnv();
+    redisClient = openRedis();
   } catch (e) {
     console.warn("⚠️  Failed to create Redis client — rate limiting will be a no-op fallback", e);
   }
