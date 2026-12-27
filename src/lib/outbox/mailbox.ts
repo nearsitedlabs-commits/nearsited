@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { ImapFlow } from "imapflow";
+import { simpleParser } from "mailparser";
 import nodemailer from "nodemailer";
+import type { Arrived } from "./copy";
 import type { Incoming, Letter } from "./rules";
 
 export type MailSettings = { user: string; password: string; name: string; smtp: { host: string; port: number }; imap: { host: string; port: number }; plain: boolean };
@@ -55,13 +57,38 @@ export const wrongPassword = (error: unknown) => Boolean((error as { authenticat
 
 const FAILURE = /mailer-daemon|postmaster|mail delivery|undeliver|delivery (status|failure|has failed)|returned mail/i;
 
-/** Everything that arrived since a moment. Read only: nothing is marked as read, moved or deleted. */
-export async function readInbox(since: number, set: MailSettings): Promise<Incoming[]> {
+function openBox(set: MailSettings) {
   const box = new ImapFlow({
     host: set.imap.host, port: set.imap.port, secure: !set.plain, auth: { user: set.user, pass: set.password },
     logger: false, connectionTimeout: 15_000, greetingTimeout: 15_000, socketTimeout: 25_000, ...(set.plain ? { doSTARTTLS: false } : {}),
   });
-  box.on("error", () => { /* the awaited call below reports it */ });
+  box.on("error", () => { /* the awaited call reports it */ });
+  return box;
+}
+
+/** The same mail with its words, for the owner's copy. Read only too. */
+export async function readFull(since: number, set: MailSettings): Promise<Arrived[]> {
+  const box = openBox(set), out: Arrived[] = [];
+  try {
+    await box.connect();
+    await box.mailboxOpen("INBOX", { readOnly: true });
+    const ids = ((await box.search({ since: new Date(since - 86_400_000) }, { uid: true })) || []).slice(-200);
+    if (!ids.length) return out;
+    for await (const m of box.fetch(ids, { internalDate: true, source: { start: 0, maxLength: 400_000 } }, { uid: true })) {
+      const raw = m.source ?? Buffer.alloc(0), mail = await simpleParser(raw, { skipImageLinks: true }), from = mail.from?.value[0];
+      const failed = /^(mailer-daemon|postmaster)@/i.test(from?.address ?? "") || FAILURE.test(`${from?.name ?? ""} ${mail.subject ?? ""}`);
+      out.push({
+        id: mail.messageId ?? "", from: from?.address ?? "", name: from?.name ?? "", subject: mail.subject ?? "", text: mail.text ?? "",
+        at: new Date(m.internalDate ?? mail.date ?? Date.now()).getTime(), files: mail.attachments.map((f) => f.filename ?? "").filter(Boolean), ...(failed ? { failure: raw.toString("utf8") } : {}),
+      });
+    }
+    return out;
+  } finally { try { await box.logout(); } catch { box.close(); } }
+}
+
+/** Everything that arrived since a moment. Read only: nothing is marked as read, moved or deleted. */
+export async function readInbox(since: number, set: MailSettings): Promise<Incoming[]> {
+  const box = openBox(set);
   const out: Incoming[] = [];
   try {
     await box.connect();

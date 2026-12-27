@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.220.33", "*.local", "localhost"],
 
   // The mail libraries open plain network connections, so they stay outside the bundle.
-  serverExternalPackages: ["nodemailer", "imapflow"],
+  serverExternalPackages: ["nodemailer", "imapflow", "mailparser"],
 
   experimental: {
     // Tree-shake icon and animation imports so only used components are bundled
