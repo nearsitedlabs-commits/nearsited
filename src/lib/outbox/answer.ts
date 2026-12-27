@@ -9,7 +9,7 @@ import type { Store } from "./store";
 export type Waiting = { id: string; to: string; name: string; institute: string; subject: string; text: string; at: number; messageId: string; about: string[]; mine: boolean };
 type Queue = { id: string; tries: number }[];
 
-const KEEP = 60 * 86_400, PER_DAY = 20, TRIES = 3;
+const KEEP = 60 * 86_400, PER_DAY = 20, TRIES = 5;
 export const answerSchema = z.object({ id: z.string().regex(/^[\w-]{10,40}$/), text: z.string().trim().min(10).max(5000) });
 
 /** Real mail from a person. Newsletters, automatic replies and failures only get the copy. */

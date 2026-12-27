@@ -29,9 +29,9 @@ describe("drafting an answer", () => {
     await queue(mail({ from: ME }), k.t.store, ME); expect((await wakeAll(k.t)).woken).toBe(1);
     k.at(MON10); expect((await wakeAll(k.t)).woken).toBe(1);
   });
-  it("tries three times, then says it's stuck", async () => {
+  it("tries five times, then says it's stuck", async () => {
     const k = kit(); k.up(false); await queue(mail(), k.t.store, ME);
-    await wakeAll(k.t); await wakeAll(k.t); expect((await wakeAll(k.t)).stuck).toBe(1); k.up(true); expect(await wakeAll(k.t)).toEqual({ woken: 0, stuck: 1 });
+    for (let i = 0; i < 4; i++) await wakeAll(k.t); expect((await wakeAll(k.t)).stuck).toBe(1); k.up(true); expect(await wakeAll(k.t)).toEqual({ woken: 0, stuck: 1 });
   });
 });
 describe("sending an approved answer", () => {
