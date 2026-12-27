@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.220.33", "*.local", "localhost"],
 
+  // The mail libraries open plain network connections, so they stay outside the bundle.
+  serverExternalPackages: ["nodemailer", "imapflow"],
+
   experimental: {
     // Tree-shake icon and animation imports so only used components are bundled
     optimizePackageImports: ["lucide-react", "framer-motion"],
@@ -20,6 +23,7 @@ const nextConfig: NextConfig = {
 
   async headers() {
     return [
+      { source: "/outbox", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       {
         source: "/(.*)",
         headers: [
