@@ -1,3 +1,4 @@
+import { LEAD_FINDER_PAUSED } from "@/lib/paused";
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimiter, checkRateLimit, getRateLimitIdentifier } from "@/lib/rate-limit";
 
@@ -16,6 +17,7 @@ import { rateLimiter, checkRateLimit, getRateLimitIdentifier } from "@/lib/rate-
 const RESEND_CONTACTS_URL_BASE = "https://api.resend.com/audiences";
 
 export async function POST(request: NextRequest) {
+  if (LEAD_FINDER_PAUSED) return new NextResponse(null, { status: 404 });
   try {
     const identifier = getRateLimitIdentifier(request);
     const blocked = await checkRateLimit(request, rateLimiter, identifier);

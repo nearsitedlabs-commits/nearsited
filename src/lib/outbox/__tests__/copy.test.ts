@@ -31,6 +31,19 @@ describe("copies of Maya's inbox", () => {
     expect(await copyNew(k.t)).toEqual({ copied: 0, failed: 1, left: 2 });
     k.rest(); expect(await copyNew(k.t)).toEqual({ copied: 2, failed: 0, left: 0 });
   });
+  it("puts a reply in line once, even when something fails on the way", async () => {
+    const k = kit([mail(1)], (n) => n > 1), lined: string[] = []; let broken = true;
+    k.t.arrived = async (m) => { if (broken) throw new Error("storage"); lined.push(m.id); };
+    expect(await copyNew(k.t)).toMatchObject({ copied: 0, failed: 1 }); broken = false;
+    k.rest(); expect(await copyNew(k.t)).toMatchObject({ copied: 0, failed: 1 });
+    k.rest(); expect(await copyNew(k.t)).toMatchObject({ copied: 1, failed: 0 });
+    expect(lined).toEqual(["<1@x>"]);
+  });
+  it("fetches from spam only people we wrote to", async () => {
+    const k = kit([mail(1, { spam: true }), mail(2, { spam: true })]);
+    await k.t.store.set("people", { "info@school1.ae": { id: "a", name: "School 1", sent: [{ step: 0, at: NOW - 5000, messageId: "<o>", subject: "Courses" }] } });
+    expect((await copyNew(k.t))?.copied).toBe(1); expect(k.went[0].text).toContain("spam folder");
+  });
   it("keeps to a few at a time", async () => {
     const k = kit(Array.from({ length: 40 }, (_, i) => mail(i)));
     expect(await copyNew(k.t)).toEqual({ copied: 15, failed: 0, left: 25 });

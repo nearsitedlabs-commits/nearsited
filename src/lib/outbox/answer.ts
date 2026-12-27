@@ -6,7 +6,7 @@ import { closed, dayOf, hasGap, matchReplies, type People } from "./rules";
 import type { Store } from "./store";
 
 /** Someone's email waiting for an answer. The address always comes from here, never from the drafted answer. */
-export type Waiting = { id: string; to: string; name: string; institute: string; subject: string; text: string; at: number; messageId: string; about: string[]; mine: boolean };
+export type Waiting = { id: string; to: string; name: string; institute: string; place?: string; subject: string; text: string; at: number; messageId: string; about: string[]; mine: boolean };
 type Queue = { id: string; tries: number }[];
 
 const KEEP = 60 * 86_400, PER_DAY = 20, TRIES = 5;
@@ -21,14 +21,14 @@ export async function queue(m: Arrived, store: Store, owner: string): Promise<vo
   const people = (await store.get<People>("people")) ?? {};
   const hit = Object.keys(matchReplies(people, {}, [{ from: m.from, subject: m.subject, at: m.at, about: m.about, automatic: false }]))[0];
   const id = randomBytes(15).toString("base64url");
-  const w: Waiting = { id, to: (m.replyTo || m.from).toLowerCase(), name: m.name, institute: hit ? people[hit].name : "", subject: m.subject, text: m.text.slice(0, 20_000), at: m.at, messageId: m.id, about: m.about, mine: m.from.toLowerCase() === owner };
+  const w: Waiting = { id, to: (m.replyTo || m.from).toLowerCase(), name: m.name, institute: hit ? people[hit].name : "", ...(hit && people[hit].place ? { place: people[hit].place } : {}), subject: m.subject, text: m.text.slice(0, 20_000), at: m.at, messageId: m.id, about: m.about, mine: m.from.toLowerCase() === owner };
   await store.set(`waiting:${id}`, w, KEEP);
   if (hit) await store.set(`wrote:${id}`, (await store.get<string>(`letter:${hit}`)) ?? "", KEEP);
   await store.set("wake", [...((await store.get<Queue>("wake")) ?? []), { id, tries: 0 }]);
 }
 
 export const brief = (w: Waiting, wrote: string) => [
-  `ANSWER ID: ${w.id}`, `INSTITUTE: ${w.institute || "(not on our list)"}`, `FROM: ${w.name} ${w.to}`, `SUBJECT: ${w.subject}`,
+  `ANSWER ID: ${w.id}`, `INSTITUTE: ${w.institute || "(not on our list)"}${w.place ? ` (in ${w.place}, so Adin offers a video call, not a phone call)` : ""}`, `FROM: ${w.name} ${w.to}`, `SUBJECT: ${w.subject}`,
   "", "THEIR EMAIL:", w.text.trim() || "(no text)", "", "OUR LAST EMAIL TO THEM:", wrote || "(not stored, look at what they quoted)",
 ].join("\n");
 

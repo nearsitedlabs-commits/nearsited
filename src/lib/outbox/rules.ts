@@ -20,6 +20,8 @@ export const letterSchema = z.object({
   text: z.string().trim().min(20).max(5000),
   /** 0 = first email, 1 = second, 2 = last. */
   step: z.number().int().min(0).max(2),
+  /** Outside the UAE: a video call, not a phone call. */
+  place: z.string().trim().max(40).optional(),
 });
 export type Letter = z.infer<typeof letterSchema>;
 export const lettersSchema = z.array(letterSchema).min(1).max(DAILY);
@@ -29,7 +31,7 @@ export const hasGap = (l: Pick<Letter, "subject" | "text">) => /\[[^\]\n]{2,}\]/
 
 export type Reply = { name: string; at: number; from: string; subject: string; kind: "reply" | "automatic" | "bounced" };
 export type Sent = { step: number; at: number; messageId: string; subject: string };
-export type Person = { id: string; name: string; sent: Sent[] };
+export type Person = { id: string; name: string; sent: Sent[]; place?: string };
 /** Keyed by email address. */
 export type People = Record<string, Person>;
 export type Replies = Record<string, Reply>;

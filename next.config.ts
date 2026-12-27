@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     return [
       // Visitors in the UK get the UK home page. Vercel adds the country header. "/?site=uae" switches back.
       { source: "/", has: [{ type: "header", key: "x-vercel-ip-country", value: "GB" }], missing: [{ type: "query", key: "site" }], destination: "/uk", permanent: false },
+      // Only its privacy page and terms stay, for people who used it.
+      { source: "/lead-finder", destination: "/", permanent: false },
       { source: "/pricing", destination: "/", permanent: false },
       { source: "/signup", destination: "/", permanent: false },
       { source: "/training-institutes", destination: "/", permanent: false },

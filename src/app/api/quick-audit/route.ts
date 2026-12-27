@@ -1,3 +1,4 @@
+import { LEAD_FINDER_PAUSED } from "@/lib/paused";
 import { NextRequest, NextResponse } from "next/server";
 import { anonymousAuditLimiter, checkRateLimit, getRateLimitIdentifier } from "@/lib/rate-limit";
 
@@ -123,6 +124,7 @@ async function runPageSpeed(url: string, apiKey: string): Promise<PageSpeedResul
 }
 
 export async function POST(request: NextRequest) {
+  if (LEAD_FINDER_PAUSED) return new NextResponse(null, { status: 404 });
   // ── Rate limit by IP ────────────────────────────────────────────────────
   const ipLimit = await checkRateLimit(request, anonymousAuditLimiter, getRateLimitIdentifier(request));
   if (ipLimit) {

@@ -20,6 +20,10 @@ describe("drafting an answer", () => {
     expect(await wakeAll(k.t)).toEqual({ woken: 1, stuck: 0 }); expect(await wakeAll(k.t)).toEqual({ woken: 0, stuck: 0 });
     expect(k.woke[0]).toContain("School 1"); expect(k.woke[0]).toContain("2. Fees"); expect(k.woke[0]).toContain(k.id());
   });
+  it("says when someone needs a video call", async () => {
+    const k = kit(); await k.t.store.set("people", { "info@school1.ae": { id: "l1", name: "School 1", place: "London", sent: [{ step: 0, at: MON10 - 5000, messageId: "<ours@nearsited.io>", subject: "Courses" }] } });
+    await queue(mail(), k.t.store, ME); await wakeAll(k.t); expect(k.woke[0]).toContain("in London, so Adin offers a video call");
+  });
   it("leaves newsletters, automatic replies and failures alone", async () => {
     const k = kit(); for (const m of [mail({ automatic: true }), mail({ failure: "x" }), mail({ from: "no-reply@x.com" }), mail({ from: "" })]) await queue(m, k.t.store, ME);
     expect((await wakeAll(k.t)).woken).toBe(0);

@@ -5,7 +5,7 @@ import { mailSettings, readFull, sendLetter } from "@/lib/outbox/mailbox";
 import { openStore } from "@/lib/outbox/store";
 import { wake } from "@/lib/outbox/wake";
 
-export const maxDuration = 120;
+export const maxDuration = 95;
 export const dynamic = "force-dynamic";
 
 const give = (data: object, status = 200) => NextResponse.json(data, { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });

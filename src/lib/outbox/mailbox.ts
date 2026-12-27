@@ -68,14 +68,26 @@ function openBox(set: MailSettings) {
   return box;
 }
 
+/** The inbox, then the spam folder if there is one. A spam folder that can't be read never stops the inbox. */
+async function eachFolder(box: ImapFlow, read: (spam: boolean) => Promise<void>): Promise<void> {
+  await box.mailboxOpen("INBOX", { readOnly: true });
+  await read(false);
+  try {
+    const junk = (await box.list()).find((f) => f.specialUse === "\\Junk" || /^(spam|junk)( e-?mail)?$/i.test(f.name));
+    if (!junk) return;
+    await box.mailboxOpen(junk.path, { readOnly: true });
+    await read(true);
+  } catch (error) { console.warn("[OUTBOX] Spam folder not read:", error instanceof Error ? error.message : error); }
+}
+
 /** The same mail with its words, for the owner's copy. Read only too. */
 export async function readFull(since: number, set: MailSettings): Promise<Arrived[]> {
   const box = openBox(set), out: Arrived[] = [];
   try {
     await box.connect();
-    await box.mailboxOpen("INBOX", { readOnly: true });
-    const ids = ((await box.search({ since: new Date(since - 86_400_000) }, { uid: true })) || []).slice(-200);
-    if (!ids.length) return out;
+    await eachFolder(box, async (spam) => {
+    const ids = ((await box.search({ since: new Date(since - 86_400_000) }, { uid: true })) || []).slice(spam ? -50 : -200);
+    if (!ids.length) return;
     for await (const m of box.fetch(ids, { internalDate: true, source: { start: 0, maxLength: 400_000 } }, { uid: true })) {
       const raw = m.source ?? Buffer.alloc(0), mail = await simpleParser(raw, { skipImageLinks: true }), from = mail.from?.value[0];
       const failed = /^(mailer-daemon|postmaster)@/i.test(from?.address ?? "") || FAILURE.test(`${from?.name ?? ""} ${mail.subject ?? ""}`);
@@ -85,9 +97,10 @@ export async function readFull(since: number, set: MailSettings): Promise<Arrive
         about: [...new Set(refs)].slice(-20), replyTo,
         automatic: !/^no\b/i.test(auto) || /auto_reply|bulk|junk|list/i.test(bulk) || mail.headers.has("x-autoreply") || mail.headers.has("list") || AWAY.test(mail.subject ?? ""),
         id: mail.messageId ?? "", from: from?.address ?? "", name: from?.name ?? "", subject: mail.subject ?? "", text: mail.text ?? "",
-        at: new Date(m.internalDate ?? mail.date ?? Date.now()).getTime(), files: mail.attachments.map((f) => f.filename ?? "").filter(Boolean), ...(failed ? { failure: raw.toString("utf8") } : {}),
+        at: new Date(m.internalDate ?? mail.date ?? Date.now()).getTime(), files: mail.attachments.map((f) => f.filename ?? "").filter(Boolean), ...(failed ? { failure: raw.toString("utf8") } : {}), ...(spam ? { spam } : {}),
       });
     }
+    });
     return out;
   } finally { try { await box.logout(); } catch { box.close(); } }
 }
@@ -98,10 +111,10 @@ export async function readInbox(since: number, set: MailSettings): Promise<Incom
   const out: Incoming[] = [];
   try {
     await box.connect();
-    await box.mailboxOpen("INBOX", { readOnly: true });
+    await eachFolder(box, async (spam) => {
     const found = await box.search({ since: new Date(since - 86_400_000) }, { uid: true });
-    const ids = (found || []).slice(-300);
-    if (!ids.length) return out;
+    const ids = (found || []).slice(spam ? -50 : -300);
+    if (!ids.length) return;
     const failed: { uid: number; index: number }[] = [];
     for await (const m of box.fetch(ids, { envelope: true, internalDate: true, headers: ["references", "auto-submitted", "x-autoreply", "x-auto-response-suppress", "precedence"] }, { uid: true })) {
       const from = m.envelope?.from?.[0], head = (m.headers?.toString("utf8") ?? "").replace(/\r?\n[ \t]+/g, " "), subject = m.envelope?.subject ?? "";
@@ -120,6 +133,7 @@ export async function readInbox(since: number, set: MailSettings): Promise<Incom
       if (/^action:\s*(delayed|delivered|relayed|expanded)/im.test(raw)) { out[f.index].automatic = true; out[f.index].from = ""; }
       else out[f.index].failure = raw;
     }
+    });
     return out;
   } finally { try { await box.logout(); } catch { box.close(); } }
 }
