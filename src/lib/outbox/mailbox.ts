@@ -27,7 +27,8 @@ export type Outcome =
   /** "refused": this one didn't go. "down": nothing will go, so stop. "unsure": it may have gone, so never try again by itself. */
   | { ok: false; kind: "refused" | "down" | "unsure"; reason: string };
 
-export async function sendLetter(l: Pick<Letter, "to" | "subject" | "text">, set: MailSettings): Promise<Outcome> {
+export type Post = Pick<Letter, "to" | "subject" | "text"> & { answers?: { id: string; about: string[] } };
+export async function sendLetter(l: Post, set: MailSettings): Promise<Outcome> {
   const messageId = `<${randomUUID()}@${set.user.split("@")[1]}>`;
   const post = nodemailer.createTransport({
     host: set.smtp.host, port: set.smtp.port, secure: !set.plain && set.smtp.port === 465, requireTLS: !set.plain && set.smtp.port !== 465, ignoreTLS: set.plain,
@@ -36,7 +37,7 @@ export async function sendLetter(l: Pick<Letter, "to" | "subject" | "text">, set
   try {
     await post.sendMail({
       from: { name: set.name, address: set.user }, to: l.to, subject: l.subject, text: l.text, messageId,
-      headers: { "List-Unsubscribe": `<mailto:${set.user}?subject=no>` },
+      ...(l.answers ? { inReplyTo: l.answers.id, references: [...l.answers.about, l.answers.id] } : { headers: { "List-Unsubscribe": `<mailto:${set.user}?subject=no>` } }),
     });
     return { ok: true, messageId };
   } catch (error) {
@@ -55,6 +56,7 @@ export async function sendLetter(l: Pick<Letter, "to" | "subject" | "text">, set
 /** The mailbox answered, but not to this password. */
 export const wrongPassword = (error: unknown) => Boolean((error as { authenticationFailed?: boolean } | null)?.authenticationFailed);
 
+const AWAY = /^(automatic reply|auto(matic)?[- ]?(reply|response)|out of office)/i;
 const FAILURE = /mailer-daemon|postmaster|mail delivery|undeliver|delivery (status|failure|has failed)|returned mail/i;
 
 function openBox(set: MailSettings) {
@@ -77,7 +79,11 @@ export async function readFull(since: number, set: MailSettings): Promise<Arrive
     for await (const m of box.fetch(ids, { internalDate: true, source: { start: 0, maxLength: 400_000 } }, { uid: true })) {
       const raw = m.source ?? Buffer.alloc(0), mail = await simpleParser(raw, { skipImageLinks: true }), from = mail.from?.value[0];
       const failed = /^(mailer-daemon|postmaster)@/i.test(from?.address ?? "") || FAILURE.test(`${from?.name ?? ""} ${mail.subject ?? ""}`);
+      const refs = [mail.inReplyTo ?? "", ...[mail.references ?? []].flat()].join(" ").match(/<[^<>\s]+>/g) ?? [], replyTo = mail.replyTo?.value[0]?.address ?? "";
+      const auto = String(mail.headers.get("auto-submitted") ?? "no"), bulk = String(mail.headers.get("precedence") ?? "");
       out.push({
+        about: [...new Set(refs)].slice(-20), replyTo,
+        automatic: !/^no\b/i.test(auto) || /auto_reply|bulk|junk|list/i.test(bulk) || mail.headers.has("x-autoreply") || mail.headers.has("list") || AWAY.test(mail.subject ?? ""),
         id: mail.messageId ?? "", from: from?.address ?? "", name: from?.name ?? "", subject: mail.subject ?? "", text: mail.text ?? "",
         at: new Date(m.internalDate ?? mail.date ?? Date.now()).getTime(), files: mail.attachments.map((f) => f.filename ?? "").filter(Boolean), ...(failed ? { failure: raw.toString("utf8") } : {}),
       });
@@ -102,7 +108,7 @@ export async function readInbox(since: number, set: MailSettings): Promise<Incom
       const about = `${m.envelope?.inReplyTo ?? ""} ${/^references:(.*)$/im.exec(head)?.[1] ?? ""}`.match(/<[^<>\s]+>/g) ?? [];
       const item: Incoming = {
         from: from?.address ?? "", subject, about, at: new Date(m.internalDate ?? m.envelope?.date ?? Date.now()).getTime(),
-        automatic: /^auto-submitted:\s*(?!no\b)\S/im.test(head) || /^x-autoreply:/im.test(head) || /^precedence:\s*(auto_reply|bulk|junk)/im.test(head) || /^(automatic reply|auto(matic)?[- ]?(reply|response)|out of office)/i.test(subject),
+        automatic: /^auto-submitted:\s*(?!no\b)\S/im.test(head) || /^x-autoreply:/im.test(head) || /^precedence:\s*(auto_reply|bulk|junk)/im.test(head) || AWAY.test(subject),
       };
       if (/^(mailer-daemon|postmaster)@/i.test(item.from) || (FAILURE.test(`${from?.name ?? ""} ${subject}`) && item.automatic)) failed.push({ uid: m.uid, index: out.length });
       out.push(item);

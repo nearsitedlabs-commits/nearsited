@@ -28,6 +28,7 @@ export default function PrivacyPage() {
       <ul>
         <li><b>Vercel</b>Hosts this website, and keeps short technical logs of visits.</li>
         <li><b>WhatsApp, Lark and Gmail</b>Carry and keep the messages between us.</li>
+        <li><b>Claude, by Anthropic</b>Helps draft our answers to emails.</li>
         <li><b>Google Gemini</b>Reads what’s typed on the demo page.</li>
       </ul>
       <h2>Your choice</h2>

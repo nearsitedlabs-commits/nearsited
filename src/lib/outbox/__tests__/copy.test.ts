@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { asCopy, copyNew, type Arrived, type CopyTools } from "../copy";
 
 const NOW = Date.UTC(2026, 11, 28, 6), ME = "me@example.com", MAYA = "maya@nearsited.io";
-const mail = (n: number, over: Partial<Arrived> = {}): Arrived => ({ id: `<${n}@x>`, from: `info@school${n}.ae`, name: "School", subject: "Re: Courses", at: NOW - 1000 + n, text: "2 please", files: [], ...over });
+const mail = (n: number, over: Partial<Arrived> = {}): Arrived => ({ id: `<${n}@x>`, from: `info@school${n}.ae`, name: "School", subject: "Re: Courses", at: NOW - 1000 + n, text: "2 please", files: [], about: [], replyTo: "", automatic: false, ...over });
 function kit(inbox: Arrived[], ok: (n: number) => boolean = () => true) {
   const m = new Map<string, unknown>(), went: { to: string; subject: string; text: string }[] = []; let tries = 0;
   const t: CopyTools = {

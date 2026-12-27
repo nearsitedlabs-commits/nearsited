@@ -1,5 +1,6 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { answer, answerSchema, lookAt } from "@/lib/outbox/answer";
 import { mailSettings, readInbox, sendLetter, wrongPassword } from "@/lib/outbox/mailbox";
 import { blocked, closed, DAILY, dayOf, hasOutboxKey, lettersSchema, letterSchema, sentToday, TESTS } from "@/lib/outbox/rules";
 import { batch, checkInbox, people, replies, run, running, start, type Tools } from "@/lib/outbox/run";
@@ -12,6 +13,8 @@ const bodySchema = z.discriminatedUnion("do", [
   z.object({ do: z.literal("status") }),
   z.object({ do: z.literal("send"), letters: lettersSchema }),
   z.object({ do: z.literal("stop") }),
+  z.object({ do: z.literal("read"), id: answerSchema.shape.id }),
+  z.object({ do: z.literal("answer"), ...answerSchema.shape }),
   z.object({ do: z.literal("test"), to: z.email().max(200), letter: letterSchema }),
 ]);
 const say = (error: string, status = 400) => NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
@@ -29,6 +32,7 @@ export async function POST(request: NextRequest) {
   try {
     if (body.do === "status") return give({ batch: await batch(store), running: await running(store) });
     if (body.do === "stop") { await store.set("stop", 1, 600); return give({ ok: true }); }
+    if (body.do === "read") { const found = await lookAt(body.id, store, Date.now()); return found ? give(found) : say("This email isn’t stored any more. Answer it in Lark.", 410); }
     const t: Tools | null = set && { store, set, send: sendLetter, read: readInbox, now: Date.now, wait: (ms) => new Promise((r) => setTimeout(r, ms)) };
 
     if (body.do === "look") {
@@ -47,6 +51,7 @@ export async function POST(request: NextRequest) {
     }
     if (!t) return say("Maya's mailbox password isn't saved on the site yet.", 503);
 
+    if (body.do === "answer") { const no = await answer(body, { store, now: Date.now, send: (l) => sendLetter(l, t.set) }); return no ? say(no, 409) : give({ ok: true }); }
     if (body.do === "test") {
       if ((await store.add(`tests:${dayOf(Date.now())}`, 172_800)) > TESTS) return say(`That's ${TESTS} tests today. Try again tomorrow.`, 429);
       const done = await sendLetter({ ...body.letter, to: body.to }, t.set);

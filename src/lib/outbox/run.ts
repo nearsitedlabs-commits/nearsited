@@ -81,6 +81,7 @@ export async function run(b: Batch, token: string, t: Tools): Promise<Batch> {
         const at = t.now();
         all[row.to] = { id: row.id, name: row.name, sent: [...(all[row.to]?.sent ?? []), { step: row.step, at, messageId: done.messageId, subject: row.subject }] };
         await t.store.set("people", all);
+        await t.store.set(`letter:${row.to}`, row.text, 90 * 86_400);
         row.state = "sent"; row.at = at; sent++;
       } else {
         row.state = done.kind === "unsure" ? "unsure" : "failed"; row.note = done.reason;

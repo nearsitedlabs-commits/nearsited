@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Batch, Letter, Reply, State } from "@/lib/outbox/rules";
-import { openLink, type Opened } from "./link";
+import { Answer } from "./Answer";
+import { askOutbox, keepKey, openDraft, openLink, type Draft, type Opened } from "./link";
 import s from "./outbox.module.css";
 
 type Look = {
@@ -16,6 +17,7 @@ const emails = (n: number) => `${n} ${n === 1 ? "email" : "emails"}`;
 
 export function Outbox() {
   const [opened, setOpened] = useState<Opened | null | undefined>(undefined);
+  const [draft, setDraft] = useState<Draft | null>(null);
   const [look, setLook] = useState<Look | null>(null);
   const [off, setOff] = useState<Record<string, boolean>>({});
   const [problem, setProblem] = useState("");
@@ -25,28 +27,20 @@ export function Outbox() {
   const top = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    const read = () => void openLink(window.location.hash).then(setOpened);
+    const read = () => { setDraft(openDraft(window.location.hash)); void openLink(window.location.hash).then(setOpened); };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
 
   const key = opened?.key;
-  const ask = useCallback(async (body: object): Promise<Record<string, unknown>> => {
-    let r: Response;
-    try { r = await fetch("/api/outbox", { method: "POST", headers: { "Content-Type": "application/json", "x-outbox-key": key ?? "" }, body: JSON.stringify(body) }); }
-    catch { throw new Error("Couldn’t reach the site. Check your connection, then try again."); }
-    if (r.status === 404) throw new Error("This link isn’t valid. Open it again from the control app.");
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.error ?? "Something went wrong. Reload the page before you try again.");
-    return data;
-  }, [key]);
+  const ask = useCallback((body: object) => askOutbox(key ?? "", body), [key]);
 
   const refresh = useCallback(async (letters: Letter[]) => {
     setProblem("");
-    try { setLook((await ask({ do: "look", letters })) as unknown as Look); }
+    try { setLook((await ask({ do: "look", letters })) as unknown as Look); if (key) keepKey(key); }
     catch (e) { setProblem((e as Error).message); }
-  }, [ask]);
+  }, [ask, key]);
 
   const letters = opened?.letters;
   useEffect(() => { if (letters) void refresh(letters); }, [letters, refresh]);
@@ -65,6 +59,7 @@ export function Outbox() {
   }, [live, letters, ask, refresh]);
 
   if (opened === undefined) return <main className={s.main}><p>Opening…</p></main>;
+  if (draft) return <Answer key={draft.id} draft={draft} />;
   if (!opened) return <main className={s.main}><h1>Open this from the control app</h1><p>This page needs the link behind “Review and send” on the Today tab.</p></main>;
   if (!look) return <main className={s.main}><h1>{problem ? "Couldn’t open the outbox" : "Checking for replies…"}</h1>{problem && <><p role="alert">{problem}</p><button className={s.plain} onClick={() => void refresh(opened.letters)}>Try again</button></>}</main>;
 
@@ -105,7 +100,7 @@ export function Outbox() {
         <section className={s.replies}>
           <h2>What came back</h2>
           <ul>{look.answers.map((a) => <li key={a.to}><b>{a.name}</b> {a.kind === "reply" ? "replied" : a.kind === "bounced" ? "didn’t get it: the address doesn’t work" : "sent an automatic reply"}<br /><span>{time(a.at)}{a.kind === "reply" ? `, ${a.subject || "no subject"}` : ""}</span></li>)}</ul>
-          <p>Read and answer them in Maya’s mailbox in Lark.</p>
+          <p>A drafted answer to each reply comes to you from Claude. You can also answer in Lark.</p>
         </section>
       )}
 

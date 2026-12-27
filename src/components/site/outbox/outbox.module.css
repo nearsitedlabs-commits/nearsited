@@ -43,3 +43,9 @@
 .bar p { margin-bottom: 10px; font-weight: 600; }
 .go { width: 100%; min-height: 56px; background: var(--ink); color: var(--white); font-size: 19px; }
 .go:disabled { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+
+.theirs { max-height: 260px; margin-top: 8px; overflow-y: auto; white-space: pre-line; overflow-wrap: anywhere; }
+.small { margin-top: 10px; font-size: 16px; overflow-wrap: anywhere; }
+.draft { margin-top: 24px; }
+.draft label { display: block; font-weight: 600; }
+.draft textarea { width: 100%; margin-top: 6px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 0; background: var(--white); color: inherit; font: inherit; font-size: 17px; line-height: 1.5; resize: vertical; }
