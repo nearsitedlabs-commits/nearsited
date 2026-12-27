@@ -47,6 +47,9 @@ export async function wakeAll(t: { store: Store; now: () => number; wake: (text:
   return { woken, stuck: rest.filter((q) => q.tries >= TRIES).length };
 }
 
+/** For the backup check: how many never got a draft. */
+export const stuckNow = async (store: Store) => ((await store.get<Queue>("wake")) ?? []).filter((q) => q.tries >= TRIES).length;
+
 const quoted = (w: Waiting) => `On ${new Date(w.at).toLocaleString("en-GB", { timeZone: "Asia/Dubai", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}, ${w.name || w.to} wrote:\n${w.text.trim().slice(0, 4000).split("\n").map((l) => `> ${l}`).join("\n")}`;
 
 export type AnswerLook = { to: string; name: string; subject: string; text: string; at: number; closed: string | null; answered: boolean };
