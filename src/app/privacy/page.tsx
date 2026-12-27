@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <Plain title="Privacy" updated="25 December 2026">
+    <Plain title="Privacy" updated="27 December 2026">
       <h2>If you write to us</h2>
       <p>We get your contact details and what you write. We use them to answer you and to do the work you ask for. We don’t sell them.</p>
       <h2>If we wrote to you first</h2>
       <p>We took your work contact details from your website, your Google listing, a job ad or a business directory. Reply “no” and we won’t contact you again. If you ask, we’ll delete your details too.</p>
-      <p>Our first emails are drafted by Maya, who is an AI assistant. A person checks them before they’re sent.</p>
+      <p>Emails signed “Maya” come from our AI assistant. A person reads and approves each one before it’s sent. We keep a note of when we wrote to you and whether you replied, so we don’t bother you twice.</p>
       <h2>On this website</h2>
       <p>There are no accounts and no advertising or tracking cookies on the pages about our work. What you tap on the example page stays in your browser.</p>
       <p>On the demo page, what you type goes to our server and to Google’s Gemini AI, which works out what it means. We don’t save it. Google may use it to improve its products, so please don’t type real people’s details there.</p>
