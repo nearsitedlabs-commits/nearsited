@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   // The lead finder is paused: no new sign-ups or paid plans. Remove to reopen it.
   async redirects() {
     return [
+      // Visitors in the UK get the UK home page. Vercel adds the country header. "/?site=uae" switches back.
+      { source: "/", has: [{ type: "header", key: "x-vercel-ip-country", value: "GB" }], missing: [{ type: "query", key: "site" }], destination: "/uk", permanent: false },
       { source: "/pricing", destination: "/", permanent: false },
       { source: "/signup", destination: "/", permanent: false },
       { source: "/training-institutes", destination: "/", permanent: false },

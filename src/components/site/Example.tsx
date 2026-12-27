@@ -2,13 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type Reply, stages } from "./example";
+import type { Region } from "./region";
 import { ReportPage } from "./Report";
 import shared from "./site.module.css";
 import s from "./example.module.css";
 
 /** The visitor plays one student through every stage. What the team sees fills in beside it. */
-export function Example({ name, course }: { name: string; course: string }) {
-  const list = useMemo(() => stages(name, course), [name, course]);
+export function Example({ name, course, region }: { name: string; course: string; region: Region }) {
+  const list = useMemo(() => stages(name, course, region), [name, course, region]);
   const [stage, setStage] = useState(0);
   const [answers, setAnswers] = useState<(Reply | undefined)[]>([]);
   const [typing, setTyping] = useState(false);

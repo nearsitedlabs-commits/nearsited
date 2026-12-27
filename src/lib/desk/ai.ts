@@ -136,6 +136,6 @@ const numbers = (t: string) => (LATIN_DIGITS(t).replace(/(\d)[,٬](?=\d{3})/g, "
 export const sameNumbers = (english: string, other: string) => numbers(english) === numbers(other);
 
 export async function translate(key: string, text: string, language: string, ms = 6000): Promise<string | undefined> {
-  const out = (await ask(key, `Translate this WhatsApp message from a training institute into ${language}. Keep it short, friendly and plain. Keep course names, people's names, links and "AED" as they are, and write every number in the digits 0 to 9. Reply with the translation only.\n\n${text}`, undefined, ms)).trim();
+  const out = (await ask(key, `Translate this WhatsApp message from a training institute into ${language}. Keep it short, friendly and plain. Keep course names, people's names, links, "AED" and "£" as they are, and write every number in the digits 0 to 9. Reply with the translation only.\n\n${text}`, undefined, ms)).trim();
   return out && sameNumbers(text, out) && out.length < text.length * 4 + 80 ? out : undefined;
 }

@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
-import { DESK } from "./content";
+import type { DeskMessage } from "./content";
 import s from "./desk.module.css";
 
 gsap.registerPlugin(Flip);
 
-const TOTAL = DESK.length;
-const PEOPLE = DESK.filter((m) => !m.part).length;
 /** Hand-placed tilts, so the slips look dropped on a desk. */
 const TILT = [-2.5, 2, 1.5, -2, -1.5, 2.5, 2, -2.5];
 /** Long enough to read each message and what happened to it. */
@@ -18,7 +16,8 @@ const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matche
 const all = (root: HTMLElement, selector: string) => gsap.utils.toArray<HTMLElement>(selector, root);
 
 /** Home hero: a morning's messages are handled one by one, then sorted into what's done and what needs a person. */
-export function FrontDesk() {
+export function FrontDesk({ messages: DESK }: { messages: DeskMessage[] }) {
+  const TOTAL = DESK.length, PEOPLE = DESK.filter((m) => !m.part).length;
   const pad = useRef<HTMLDivElement>(null);
   const run = useRef<gsap.core.Timeline | null>(null);
   const [left, setLeft] = useState(TOTAL);

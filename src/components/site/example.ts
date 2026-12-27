@@ -1,3 +1,5 @@
+import { inRegion, type Region } from "./region";
+
 /** /example: one made-up student, from first message to next course. Each stage has one message and two or three answers to tap. */
 export type Reply = { tap: string; say: string; team: [label: string, value: string][]; next: string; monday?: string };
 export type Stage = { part: string; when: string; open?: string; say: string; replies: Reply[] };
@@ -11,14 +13,15 @@ export function readLink(params: Record<string, string | string[] | undefined>) 
   return { name: tidy(one("for"), "your institute", 48), course: tidy(one("course"), "English", 32), named: Boolean(one("for")) };
 }
 
-export function stages(name: string, course: string): Stage[] {
+export function stages(name: string, course: string, region: Region = "ae"): Stage[] {
   const title = course[0].toUpperCase() + course.slice(1);
+  const money = (text: string) => inRegion(text, region);
   return [
     {
       part: "Enquiries",
       when: "Monday, 9:40pm",
       open: `Hi, how much is your ${course} course?`,
-      say: `Hi Priya! I’m the AI assistant at ${name}. It’s AED 1,400 for 6 weeks, and you can pay in two parts. Which suits you better, Saturday mornings or weekday evenings?`,
+      say: money(`Hi Priya! I’m the AI assistant at ${name}. It’s AED 1,400 for 6 weeks, and you can pay in two parts. Which suits you better, Saturday mornings or weekday evenings?`),
       replies: [
         { tap: "Saturday mornings", say: "Good choice. The next one starts in two weeks. Would you like me to send the course details?", team: [["Name", "Priya"], ["Course", title], ["Class", "Saturday mornings"]], next: "If she goes quiet, she’s asked again in 3 days" },
         { tap: "Weekday evenings", say: "Good choice. The next one starts in two weeks. Would you like me to send the course details?", team: [["Name", "Priya"], ["Course", title], ["Class", "Weekday evenings"]], next: "If she goes quiet, she’s asked again in 3 days" },
@@ -37,9 +40,9 @@ export function stages(name: string, course: string): Stage[] {
     {
       part: "Enrolment",
       when: "The next week",
-      say: "To hold your seat, I need your full name, your email and the first payment of AED 700. Here’s the form and the payment link.",
+      say: money("To hold your seat, I need your full name, your email and the first payment of AED 700. Here’s the form and the payment link."),
       replies: [
-        { tap: "Done, I’ve paid", say: "Thank you, Priya. Your seat is held and your receipt is in your email. See you in class!", team: [["Form", "Complete"], ["Paid", "AED 700 of 1,400"], ["Seat", "Held"]], next: "Joining details, a map and what to bring" },
+        { tap: "Done, I’ve paid", say: "Thank you, Priya. Your seat is held and your receipt is in your email. See you in class!", team: [["Form", "Complete"], ["Paid", money("AED 700 of 1,400")], ["Seat", "Held"]], next: "Joining details, a map and what to bring" },
         { tap: "Can I get a discount?", say: "I can’t change the fee myself, so I’ve asked the manager. Someone will tell you today.", team: [["Form", "Complete"], ["To do", "Decide on a discount"]], next: "Your answer goes to her as soon as you give it" },
       ],
     },
@@ -55,10 +58,10 @@ export function stages(name: string, course: string): Stage[] {
     {
       part: "Fees",
       when: "Week 3",
-      say: "Hi Priya, your second payment of AED 700 is due on Friday. Here’s the link.",
+      say: money("Hi Priya, your second payment of AED 700 is due on Friday. Here’s the link."),
       replies: [
-        { tap: "Paid", say: "Thank you! Your receipt is in your email.", team: [["Paid", "AED 1,400 of 1,400"], ["To do", "Nothing"]], next: "Her name comes off the fees list", monday: "Priya: paid in full" },
-        { tap: "Can I pay next week?", say: "I’ve asked the team, because I can’t move the date myself. Someone will tell you today.", team: [["Paid", "AED 700 of 1,400"], ["To do", "Say yes or no to next week"]], next: "A reminder on the new date, if you agree", monday: "Priya: wants to pay next week" },
+        { tap: "Paid", say: "Thank you! Your receipt is in your email.", team: [["Paid", money("AED 1,400 of 1,400")], ["To do", "Nothing"]], next: "Her name comes off the fees list", monday: "Priya: paid in full" },
+        { tap: "Can I pay next week?", say: "I’ve asked the team, because I can’t move the date myself. Someone will tell you today.", team: [["Paid", money("AED 700 of 1,400")], ["To do", "Say yes or no to next week"]], next: "A reminder on the new date, if you agree", monday: "Priya: wants to pay next week" },
       ],
     },
     {

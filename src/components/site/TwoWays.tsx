@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { TWO_WAYS } from "./content";
+import type { Moment } from "./content";
 import s from "./ways.module.css";
 
 /** Long enough to read both notes before the next day arrives. */
 const STEP_MS = 2100;
 
 /** One student, from first message to next course: by hand on the left (or top), with the system on the right (or below). */
-export function TwoWays() {
+export function TwoWays({ days: TWO_WAYS }: { days: { when: string; hand: string; system: Moment }[] }) {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const list = useRef<HTMLOListElement>(null);

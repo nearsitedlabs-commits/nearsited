@@ -50,6 +50,8 @@ body:has(.site) { background: #121a63; }
   transition: background-color 700ms, color 700ms, transform 120ms;
 }
 .header .navButton { display: none; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.second { display: inline-flex; align-items: center; min-height: 56px; font-weight: 700; font-size: 18px; text-decoration: underline; text-underline-offset: 5px; }
 .button:active { transform: translateY(2px); }
 
 /* Intro */
@@ -144,7 +146,7 @@ body:has(.site) { background: #121a63; }
   .intro { gap: 18px; padding-top: 20px; }
   .intro h1 { font-size: clamp(76px, 7vw, 120px); }
   .intro p { max-width: none; margin-bottom: 0; }
-  .intro .button { display: none; }
+  .intro .contact { display: none; }
   .header .navButton { display: inline-flex; padding: 0 20px; background: var(--fill, var(--ink)); color: var(--on-fill, var(--white)); font-weight: 700; transition: background-color 700ms, color 700ms; }
   .duties thead { position: static; width: auto; height: auto; clip-path: none; }
   .duties tr { grid-template-columns: 1fr 1.25fr 0.9fr; gap: 32px; align-items: baseline; }

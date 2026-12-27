@@ -5,20 +5,31 @@ export const CONTACT = {
   email: "maya@nearsited.io",
 } as const;
 
-export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
-  "Hi, I saw nearsited.io. We run a training institute and want help with the admin around our students.",
+export const whatsappUrl = (region: "ae" | "uk") => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
+  `Hi, I saw nearsited.io. We run a training ${region === "uk" ? "centre in the UK" : "institute"} and want help with the admin around our students.`,
 )}`;
 
 /** The parts of the system. An institute can take all of them or only some. */
 export const PARTS = [
-  { name: "Enquiries", text: "WhatsApp and email answered, all in one list. Instagram and missed calls too, if your setup allows it" },
+  { name: "Enquiries", text: "WhatsApp, email and website forms answered, all in one list. Missed calls too, if your phone system can share them" },
   { name: "Follow-ups", text: "People who went quiet are asked again, politely, and never more than twice" },
-  { name: "Enrolment", text: "Forms, documents, seat booking and the payment link" },
+  { name: "Enrolment", text: "Forms, seat booking and the payment link" },
   { name: "Fees", text: "Instalment reminders, receipts and a list of who owes what" },
   { name: "Classes", text: "Reminders, timetable changes and an attendance list. Recordings too, for online classes" },
   { name: "After the course", text: "Certificates ready to sign, review requests and the next course" },
   { name: "Monday page", text: "Enquiries, sign-ups, fees and attendance on one page" },
 ] as const;
+
+/** Work we take on but don't have ready-made. Move one up to PARTS only once it is built and tested. */
+type Extra = { name: string; text: string };
+const COMPANY: Extra = { name: "Company training", text: "Quotes for group bookings, one list for each company, and a follow-up on every quote" };
+const SOCIAL: Extra = { name: "Instagram and Facebook", text: "Messages from both, in the same list as WhatsApp and email" };
+const BACK: Extra = { name: "Past students", text: "People who finished a course, or asked and never joined, are written to once. Your team checks the list first" };
+const LINKS: Extra = { name: "Your CRM or accounts", text: "New students and payments copied into the tools you already use, if they allow it" };
+export const EXTRAS: Record<"ae" | "uk", Extra[]> = {
+  ae: [SOCIAL, { name: "Arabic reminders", text: "Class, fee and follow-up messages in Arabic, checked by a native speaker" }, COMPANY, BACK, LINKS],
+  uk: [SOCIAL, { name: "Renewal reminders", text: "Students hear from you before a licence or first aid certificate runs out, with the dates of your next refresher" }, { name: "Practice clients", text: "For beauty, hair and barbering: models booked, reminded and matched to a class" }, COMPANY, BACK, LINKS],
+};
 
 /** Hero: one morning's messages at an institute. `part` is the job that handles it; without one, it needs a person. */
 export type DeskMessage = { name: string; text: string; part?: string; result: string; later?: boolean };
@@ -140,15 +151,23 @@ export const STEPS = [
   { title: "Add more when you’re ready", text: "Most institutes should start with two or three parts. Once those work well, we switch on the next one." },
 ];
 
-export const QUESTIONS = [
+export const QUESTIONS = {
+  both: [
   { q: "Do we have to take the whole system?", a: "No. Each part works alone. If you add more later, they share the same student list, so nobody types a name twice." },
   { q: "Is this just a chatbot?", a: "No. The chat is one part. The system also follows up, enrols students, chases fees, reminds people about classes, prepares certificates and tells you how the week went." },
   { q: "Can you follow up our old enquiries too?", a: "Yes, as an extra. With your permission, we can usually go back through the last six months of WhatsApp chats and ask the people who went quiet, once. Your team checks the list first." },
   { q: "Will this replace my counsellors?", a: "No. Students still want a person’s advice before they pay. This takes the repeated typing, chasing and reminding off your counsellors’ hands." },
-  { q: "We already have a CRM. Do we have to change it?", a: "Usually not. We try to work with the WhatsApp, email, spreadsheets and CRM you have. Some tools don’t allow it, so we check yours before you pay anything." },
+  { q: "We already have a CRM. Do we have to change it?", a: "No. The system can run next to it. Copying students across automatically is extra work, and some tools don’t allow it, so we check yours before you pay anything." },
   { q: "What if it gets something wrong?", a: "It doesn’t guess fees, offer discounts or promise exam results. When it isn’t sure, it stops and passes the student to your team with everything it knows." },
   { q: "Will students know it’s automated?", a: "Yes. It says so, and anyone can ask for a person at any time." },
   { q: "Do we need a new WhatsApp number?", a: "Usually not. We check your current WhatsApp setup first and tell you if anything has to change." },
-  { q: "Can it catch missed calls and Instagram messages?", a: "Often, but it depends on what you use. Missed calls need a phone system or business line that can share its call list. Instagram only allows automatic replies for a day after someone writes, so we ask for their WhatsApp number early. We check both before you pay anything." },
-  { q: "Which languages can it use?", a: "English first, then the languages your students write in. A native speaker checks the messages before they go live." },
-];
+  { q: "Can it catch missed calls and Instagram messages?", a: "Missed calls, yes, if your phone system can share its call list. Instagram isn’t ready-made yet. We can build it for you, but it only allows automatic replies for a day after someone writes, so we’d ask for their number early. We check both before you pay anything." },
+  ],
+  ae: [
+    { q: "Which languages can it use?", a: "It’s set up in English. If a student writes in another language, it can answer in that language or pass them to your team. Reminders in Arabic aren’t ready-made yet. We can build them for you, and a native speaker checks them before they go live." },
+  ],
+  uk: [
+    { q: "Where are you?", a: "In Dubai. We work with training centres in the UK by email and video call. You deal with the same people from the first call to the day it goes live." },
+    { q: "Where do our students’ details go?", a: "You get your own private copy with its own database, never shared with another centre. Before we touch any real student details, we agree in writing what we may use, where it’s kept and when it’s deleted." },
+  ],
+};

@@ -2,16 +2,18 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { handOver, mark, needDone, newStudent, nextFor, pay, receive, skipTo, startDesk, teamSay } from "@/lib/desk/engine";
-import { withDetails } from "@/lib/desk/institute";
+import { setPlace, withDetails } from "@/lib/desk/institute";
 import type { Desk, Meaning, Student } from "@/lib/desk/types";
+import type { Region } from "../region";
 import { understand } from "@/lib/desk/understand";
 
-export type Details = { name: string; courses: { name: string; fee: number }[] };
+export type Details = { name: string; courses: { name: string; fee: number }[]; region: Region };
 export const YOU = "you";
 
 const open = (details: Details): Desk => {
   const now = Date.now();
-  const desk = startDesk(now, withDetails(details.name, details.courses));
+  setPlace(details.region === "uk", now);
+  const desk = startDesk(now, withDetails(details.name, details.courses, details.region === "uk"));
   return { ...desk, students: [newStudent(YOU, now), ...desk.students] };
 };
 export const find = (desk: Desk, id: string) => desk.students.find((s) => s.id === id) as Student;

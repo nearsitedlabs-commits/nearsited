@@ -1,4 +1,4 @@
-import { REPORT } from "./content";
+import type { REPORT as Shape } from "./content";
 import s from "./report.module.css";
 
 type Group = { key: string; count: number; label: string; text: string };
@@ -28,7 +28,7 @@ export function ReportPage({ heading, total, totalLabel, groups, notes, sample }
   );
 }
 
-export function Report({ title, text }: { title: string; text: string }) {
+export function Report({ title, text, report: REPORT }: { title: string; text: string; report: typeof Shape }) {
   return (
     <section className={s.section} id="report" aria-labelledby="report-title">
       <div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CONTACT, DUTIES, QUESTIONS, STEPS, WHATSAPP_URL } from "./content";
+import { CONTACT, whatsappUrl } from "./content";
+import { contentFor, HOME, type Region } from "./region";
 import { DubaiTime } from "./DubaiTime";
 import s from "./site.module.css";
 
@@ -14,45 +15,51 @@ export function Mark() {
   );
 }
 
-function WhatsAppLink({ children }: { children: React.ReactNode }) {
-  return <a className={s.button} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{children}</a>;
+const emailUrl = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Help with our admin")}`;
+/** WhatsApp first in the UAE, email first in the UK. The other one is always next to it. */
+function ContactLinks({ region }: { region: Region }) {
+  const whatsapp = (className: string) => <a key="w" className={className} href={whatsappUrl(region)} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>;
+  const email = (className: string) => <a key="e" className={className} href={emailUrl}>Email us</a>;
+  return <div className={s.contact}>{region === "uk" ? [email(s.button), whatsapp(s.second)] : [whatsapp(s.button), email(s.second)]}</div>;
 }
 
-export function Header() {
+export function Header({ region }: { region: Region }) {
   return (
     <header className={s.header}>
-      <Link href="/" className={s.brand}><Mark />NearSited Labs</Link>
+      <Link href={HOME[region]} className={s.brand}><Mark />NearSited Labs</Link>
       <nav aria-label="Main">
         <a href="#jobs">What it does</a>
         <a href="#parts">Pick your parts</a>
         <a href="#start">How we start</a>
         <a href="#questions">Questions</a>
-        <a className={s.navButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+        {region === "uk"
+          ? <a className={s.navButton} href={emailUrl}>Email us</a>
+          : <a className={s.navButton} href={whatsappUrl(region)} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>}
       </nav>
     </header>
   );
 }
 
-export function Intro({ title, text }: { title: string[]; text: string }) {
+export function Intro({ title, text, region }: { title: string[]; text: string; region: Region }) {
   return (
     <div className={s.intro}>
       <h1>{title.map((line) => <span key={line}>{line} </span>)}</h1>
       <div>
         <p>{text}</p>
-        <WhatsAppLink>Message us on WhatsApp</WhatsAppLink>
+        <ContactLinks region={region} />
       </div>
     </div>
   );
 }
 
-export function Duties() {
+export function Duties({ region }: { region: Region }) {
   return (
     <section className={s.duties} aria-labelledby="duties-title">
       <h2 id="duties-title">Who does what</h2>
       <table>
         <thead><tr><th scope="col">When</th><th scope="col">The system</th><th scope="col">Your team</th></tr></thead>
         <tbody>
-          {DUTIES.map((d) => (
+          {contentFor(region).DUTIES.map((d) => (
             <tr key={d.moment}>
               <th scope="row">{d.moment}</th>
               <td data-label="The system">{d.system}</td>
@@ -65,14 +72,14 @@ export function Duties() {
   );
 }
 
-export function Start() {
+export function Start({ region }: { region: Region }) {
   return (
     <section className={s.start} id="start" aria-labelledby="start-title">
       <div className={s.startInner}>
         <div>
           <h2 id="start-title">How we start</h2>
           <ol className={s.steps}>
-            {STEPS.map((step) => (
+            {contentFor(region).STEPS.map((step) => (
               <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>
             ))}
           </ol>
@@ -90,12 +97,12 @@ export function Start() {
   );
 }
 
-export function Questions() {
+export function Questions({ region }: { region: Region }) {
   return (
     <section className={s.questions} id="questions" aria-labelledby="questions-title">
       <h2 id="questions-title">Fair questions</h2>
       <div>
-        {QUESTIONS.map(({ q, a }) => (
+        {contentFor(region).QUESTIONS.map(({ q, a }) => (
           <details key={q} name="questions"><summary>{q}</summary><p>{a}</p></details>
         ))}
       </div>
@@ -103,14 +110,14 @@ export function Questions() {
   );
 }
 
-export function Footer() {
+export function Footer({ region }: { region: Region }) {
   return (
     <footer className={s.footer}>
       <p className={s.footerLine}><DubaiTime /> <span>You can still message us.</span></p>
-      <WhatsAppLink>Message us on WhatsApp</WhatsAppLink>
+      <ContactLinks region={region} />
       <div className={s.footerEnd}>
-        <p>NearSited Labs, Dubai. Automation for training institutes.</p>
-        <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></p>
+        <p>NearSited Labs, Dubai. Automation for training {region === "uk" ? "centres" : "institutes"}.</p>
+        <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>{region === "uk" ? <Link href="/?site=uae" prefetch={false}>UAE site</Link> : <Link href="/uk">UK site</Link>}</p>
       </div>
     </footer>
   );
