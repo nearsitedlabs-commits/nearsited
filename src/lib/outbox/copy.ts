@@ -19,12 +19,13 @@ const PAUSE = 120, PER_RUN = 15, PER_DAY = 60, REMEMBER = 90 * 86_400, FIRST_LOO
 const mark = (m: Arrived) => `copied:${createHash("sha256").update(m.id || `${m.from}|${m.at}|${m.subject}`).digest("hex").slice(0, 32)}`;
 const when = (at: number) => new Date(at).toLocaleString("en-GB", { timeZone: "Asia/Dubai", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
-/** Our own mail, and failures of the copies themselves, would go round in a circle. */
+const TAG = "[Maya's inbox]";
+/** Our own mail, answers to a copy, and failures of the copies themselves would go round in a circle. */
 export const loops = (m: Arrived, to: string, self: string) =>
-  [to, self].includes(m.from.toLowerCase()) || Boolean(m.failure?.toLowerCase().includes(to));
+  m.from.toLowerCase() === self || m.subject.includes(TAG) || Boolean(m.failure?.toLowerCase().includes(to));
 
 export function asCopy(m: Arrived, to: string) {
-  const subject = `[Maya's inbox] ${m.subject || "(no subject)"}`.replace(/[\r\n]+/g, " ").slice(0, 200);
+  const subject = `${TAG} ${m.subject || "(no subject)"}`.replace(/[\r\n]+/g, " ").slice(0, 200);
   const text = [
     `From: ${m.name ? `${m.name} ` : ""}${m.from}`, `Arrived: ${when(m.at)}, Dubai time`, `Subject: ${m.subject || "(none)"}`,
     ...(m.files.length ? [`Attachments, only in Lark: ${m.files.join(", ")}`] : []),

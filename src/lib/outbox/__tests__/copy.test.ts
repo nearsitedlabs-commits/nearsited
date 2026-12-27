@@ -22,9 +22,10 @@ describe("copies of Maya's inbox", () => {
     expect(k.went.map((l) => l.to)).toEqual([ME, ME, ME]);
   });
   it("never goes round in a circle", async () => {
-    const k = kit([mail(1, { from: "Me@Example.com" }), mail(2, { from: MAYA }), mail(3, { from: "mailer-daemon@larksuite.com", failure: `Final-Recipient: rfc822; ${ME}` }), mail(4, { from: "mailer-daemon@larksuite.com", failure: "Final-Recipient: rfc822; info@school9.ae" })]);
+    const k = kit([mail(1, { from: ME, subject: "Out of office: [Maya's inbox] Re: Courses" }), mail(2, { from: MAYA }), mail(3, { from: "mailer-daemon@larksuite.com", failure: `Final-Recipient: rfc822; ${ME}` }), mail(4, { from: "mailer-daemon@larksuite.com", failure: "Final-Recipient: rfc822; info@school9.ae" })]);
     expect((await copyNew(k.t))?.copied).toBe(1);
   });
+  it("copies a test the owner sends himself", async () => { expect((await copyNew(kit([mail(1, { from: ME })]).t))?.copied).toBe(1); });
   it("tries again after a failure, and leaves old mail alone", async () => {
     const k = kit([mail(1), mail(2), mail(3, { at: NOW - 3 * 86_400_000 })], (n) => n !== 1);
     expect(await copyNew(k.t)).toEqual({ copied: 0, failed: 1, left: 2 });
